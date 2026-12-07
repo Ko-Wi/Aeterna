@@ -48,14 +48,14 @@ public class OfflineRewardManager : MonoBehaviour
 
         if (seconds < MinimumSeconds)
         {
-            Debug.Log("방치 보상은 5분 이상 누적되어야 받을 수 있습니다.");
+            //Debug.Log("방치 보상은 5분 이상 누적되어야 받을 수 있습니다.");
             return;
         }
 
         // int 재화의 저장 범위를 초과하는 경우 지급 중단
         if ((long)myChar.Orihalcon + orihalcon > int.MaxValue)
         {
-            Debug.LogWarning("오리할콘 보유량이 저장 가능한 범위를 초과합니다.");
+            //Debug.LogWarning("오리할콘 보유량이 저장 가능한 범위를 초과합니다.");
             return;
         }
 
@@ -72,7 +72,7 @@ public class OfflineRewardManager : MonoBehaviour
             myChar.Gold += gold;
             myChar.Orihalcon += orihalcon;
 
-            Debug.Log($"방치 보상 수령: 골드 {gold}, 오리할콘 {orihalcon}");
+            //Debug.Log($"방치 보상 수령: 골드 {gold}, 오리할콘 {orihalcon}");
         });
     }
 }

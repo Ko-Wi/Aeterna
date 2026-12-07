@@ -594,7 +594,6 @@ public class SpawnManager : MonoBehaviour
         uiManger.ClearBoss();
     }
 
-
     // 설정된 시간 간격마다 일반 몬스터 반복 소환
     private IEnumerator AutoSpawn()
     {

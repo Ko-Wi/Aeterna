@@ -98,8 +98,7 @@ public class DamageFont : MonoBehaviour
 
     private void UpdatePosition(float progress)
     {
-        Vector3 screenPosition =
-            mainCamera.WorldToScreenPoint(hitPosition);
+        Vector3 screenPosition = mainCamera.WorldToScreenPoint(hitPosition);
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             parentRect,

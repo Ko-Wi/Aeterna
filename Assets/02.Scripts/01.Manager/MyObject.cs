@@ -28,11 +28,14 @@ public class MyObject : MonoBehaviour
     /*************************************************************************************/
 
     public int ForgeLevel = 1;
+    public int CurrentUpgradeForgeCnt = 0;              // 등급 강화진행도
+    public long ForgeUpgradeStartedAtUtcMs;             // 등급 강화를 시작한 UTC 시간
 
     public double Gold;
     public int Gem;
     public int Orihalcon = 100;
 
+    public int LanguageNum = 0;
     [Header("스테이지")]
     [SerializeField] private int currentMonsterCount;           // 현재 살아 있는 몬스터 수
 
@@ -101,6 +104,7 @@ public class MyObject : MonoBehaviour
     public bool EffectSound = false;
 
     //==================== 엑셀관련 =====================
+    public TextDataTemplateMgr TextDataMgr;
     public UpgradeTemplateMgr UpgradeDataMgr;
     public EquipmentLvTierTemplateMgr LvTierDataMgr;
     public EquipmentValueTemplateMgr EquipmentValueDataMgr;
@@ -114,6 +118,7 @@ public class MyObject : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
 
+        TextDataMgr = new TextDataTemplateMgr();
         UpgradeDataMgr = new UpgradeTemplateMgr();
         LvTierDataMgr = new EquipmentLvTierTemplateMgr();
         EquipmentValueDataMgr = new EquipmentValueTemplateMgr();
@@ -124,6 +129,8 @@ public class MyObject : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        Gold = 1000000000;
+        Gem = 100000;
     }
 
     // Update is called once per frame
@@ -172,6 +179,8 @@ public class MyObject : MonoBehaviour
 
     void OnLoadDataMgr()
     {
+        string TextDataResource = "01_Excel/TextTable";
+        TextDataMgr.OnDataLoad(TextDataResource);
         string UpgradeResource = "01_Excel/UpgradeTable";
         UpgradeDataMgr.OnDataLoad(UpgradeResource);
         string LvTierResource = "01_Excel/EquipmentLvTier";
@@ -411,6 +420,12 @@ public class MyObject : MonoBehaviour
         });
     }
 
+
+    public string GetLocalizedText(int index)
+    {
+        var template = TextDataMgr.GetTemplate(index);
+        return template != null ? template.Content[LanguageNum].Replace("\\n", "\n") : string.Empty;
+    }
 }
 
 //단위 변환 코드

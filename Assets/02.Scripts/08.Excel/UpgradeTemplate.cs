@@ -3,9 +3,9 @@ using System;
 public class UpgradeTemplate
 {
     public int Index;
-    public int Cost;
+    public float Cost;
     public int UpgradeCnt;
-    public int TotalCost;
+    public float TotalCost;
     public float Time;
 
     public float Common, Magic, Rare, Heroic, Legendary, Unique, Mythic, Ancient, Abyssal, Genesis;
@@ -22,10 +22,10 @@ public class UpgradeTemplate
         ushort wCount = 0;
 
         Index = Convert.ToInt32(listValue[wCount++]);
-        Cost = Convert.ToInt32(listValue[wCount++]);
+        Cost = Convert.ToSingle(listValue[wCount++]);
         UpgradeCnt = Convert.ToInt32(listValue[wCount++]);
 
-        TotalCost = Convert.ToInt32(listValue[wCount++]);
+        TotalCost = Convert.ToSingle(listValue[wCount++]);
         Time = Convert.ToSingle(listValue[wCount++]);
 
         Common = Convert.ToSingle(listValue[wCount++]);

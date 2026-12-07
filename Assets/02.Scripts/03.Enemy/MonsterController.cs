@@ -296,6 +296,8 @@ public class MonsterController : MonoBehaviour, IEnemy
         isDead = true;
         isInitialized = false;
 
+        myChar.Gold += 4;
+
         // 사망 즉시 생존 몬스터 수 감소
         RemoveMonsterCount();
 

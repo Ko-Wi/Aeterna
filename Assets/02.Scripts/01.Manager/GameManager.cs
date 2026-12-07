@@ -89,16 +89,24 @@ public class GameManager : MonoBehaviour
             hpBarPool.Enqueue(obj);
         }
 
-        for (int i = 0; i < damageFontPoolSize; i++)
+        // 데미지 표시 UI가 연결된 경우에만 폰트 풀을 준비합니다.
+        if (Damage_UI != null && damageFontPrefab != null)
         {
-            var obj = Instantiate(damageFontPrefab, Damage_UI);
-            obj.SetActive(false);
-            damageFontPool.Enqueue(obj);
+            for (int i = 0; i < damageFontPoolSize; i++)
+            {
+                var obj = Instantiate(damageFontPrefab, Damage_UI);
+                obj.SetActive(false);
+                damageFontPool.Enqueue(obj);
+            }
         }
     }
     //데미지폰트 풀링부분
     public void ShowDamage(double damage, Vector3 position, bool critical = false)
     {
+        // 데미지 표시 UI가 없거나 닫혀 있으면 숫자 표시만 건너뜁니다.
+        if (Damage_UI == null || !Damage_UI.gameObject.activeInHierarchy || damageFontPrefab == null)
+            return;
+
         GameObject obj;
 
         if (damageFontPool.Count > 0)

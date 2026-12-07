@@ -1,4 +1,5 @@
-﻿using LayerLab.ArtMakerUnity;
+﻿using DG.Tweening;
+using LayerLab.ArtMakerUnity;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,7 +7,8 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
+using static UnityEngine.Rendering.DebugUI.Table;
+using Sequence = DG.Tweening.Sequence;
 
 public class UiManager : MonoBehaviour
 {
@@ -33,6 +35,7 @@ public class UiManager : MonoBehaviour
     MyObject myChar;
     private SpawnManager spawnManager;
     [SerializeField] private OfflineRewardManager offlineRewardManager;
+    private SoundManager soundManager;
     [Header("============UI 포지==========")]
     //뽑힌 장비 보여주는 Panel
     public GameObject SummonEquipment;
@@ -68,6 +71,7 @@ public class UiManager : MonoBehaviour
     public List<Sprite> bootsIcon;
     public List<Sprite> beltIcon;
     public List<Sprite> shieldIcon;
+    public List<Sprite> subItemIcon;
     [Header("===========날개===========")]
     public List<Sprite> WingIcon;
 
@@ -132,7 +136,40 @@ public class UiManager : MonoBehaviour
     public Color[] bgColor;
     public Color[] highLight1Color;
 
-    
+    [Header("단조 등업 관련")]
+    [SerializeField] private GameObject summonDropRate;
+    [SerializeField] private Transform forgeGradeGroup;
+    [SerializeField] private TMP_Text forgeCurrentLevelText;
+    [SerializeField] private TMP_Text forgeNextLevelText;
+
+    [SerializeField] private GameObject upgradeBtn;
+    [SerializeField] private GameObject noneUpgradeBtn;
+    [SerializeField] private Transform upgradeSlidePanel;
+
+    private UpgradeTemplate nextForgeUpgrade;                 // 팝업을 갱신할 때 다음 레벨 데이터를 보관합니다.
+
+    [SerializeField] private GameObject tierUpgradeBtn;
+    [SerializeField] private Slider forgeTimerSlider;
+    [SerializeField] private TMP_Text forgeTimeText;
+    [SerializeField] private GameObject skipUpgradeBtn;
+    [SerializeField] private GameObject noneSkipUpgradeBtn;
+    [SerializeField] private GameObject forgeUpgradeCompleteBtn;
+    [SerializeField] private TMP_Text skipUpgradeCostText;
+    [SerializeField] private TMP_Text noneSkipUpgradeCostText;
+
+    private const double ForgeSecondsPerGem = 77.0;
+    private int displayedForgeSkipCost = -1;
+    private int displayedForgeSeconds = -1;                     // 같은 초에 남은 시간 텍스트를 반복해서 갱신하지 않습니다.
+
+    private bool IsForgeUpgrading => myChar.ForgeUpgradeStartedAtUtcMs > 0;
+
+    [SerializeField] private GameObject summonEquipmentList;
+    [SerializeField] private Transform forgeTierBtn;
+
+    [SerializeField] private GameObject Summon_Equipment_Info;
+    [Header("자동 제작")]
+    [SerializeField] private GameObject Auto_Btn;
+
 
     [SerializeField] private Color optionUpColor = Color.green;
     [SerializeField] private Color optionDownColor = Color.red;
@@ -151,6 +188,7 @@ public class UiManager : MonoBehaviour
     {
         myChar = MyObject.MyChar;
         spawnManager = SpawnManager.Instance;
+        soundManager = SoundManager.Instance;
 
         // 에디터에서 배치한 현재 위치를 도착 위치로 저장
         sellTextRect = Sell_Text.rectTransform;
@@ -158,6 +196,8 @@ public class UiManager : MonoBehaviour
 
         Sell_Text.raycastTarget = false;
         Sell_Text.gameObject.SetActive(false);
+
+        BindForgeEquipmentInfoButtons(); 
     }
 
     // Update is called once per frame
@@ -178,11 +218,12 @@ public class UiManager : MonoBehaviour
     }
     private void LateUpdate()
     {
+        ForgeUISet();                //단조 관련 번역을위해 추가
         CostUISet();                        
-        StageUISet();                       // 전투 진행 값과 저장된 보스 참조를 읽어 UI 갱신
-        UpdateBossTimer();                  // 시간 초과 처리를 먼저 실행
-        OfflineUISet();                     //오프라인관련
-
+        StageUISet();                           // 전투 진행 값과 저장된 보스 참조를 읽어 UI 갱신
+        UpdateBossTimer();                      // 시간 초과 처리를 먼저 실행
+        OfflineUISet();                         //오프라인관련
+        UpdateForgeUpgrade();                   //포지 등급업그레이드창 강화버튼 체크부분
     }
    
     public void CostUISet()
@@ -202,7 +243,7 @@ public class UiManager : MonoBehaviour
         {
             displayedWave = myChar.CurrentWave;
 
-            WaveText.text = $"Wave {displayedWave}/30";
+            WaveText.text = $"{myChar.GetLocalizedText(18)} {displayedWave}/30";
         }
 
         // 라운드: 남은 소환 횟수 표시
@@ -219,7 +260,7 @@ public class UiManager : MonoBehaviour
             displayedStage = myChar.CurrentStage;
             displayedTier = myChar.CurrentStageTier;
 
-            StageText.text = $"{GetStageTierText(displayedTier)} - Stage {displayedStage}";
+            StageText.text = $"{GetStageTierText(displayedTier)} - {myChar.GetLocalizedText(19)} {displayedStage}";
         }
 
         // 보스가 살아 있고, 등록 당시와 같은 소환 개체인지 확인
@@ -398,6 +439,7 @@ public class UiManager : MonoBehaviour
         var Orihalcon = Top.Find("Orihalcon").GetComponentInChildren<TMP_Text>();
         //하단 ui 관련부분
         var Reward_Btn = OfflineReward.Find("Reward_Btn");
+        var NoneReward_Btn = OfflineReward.Find("NoneReward_Btn");
         var Reward_Btn_Alert = Reward_Btn.Find("Alert_Dot").gameObject;
         var Reward_Btn_Text = Reward_Btn.GetComponentInChildren<TMP_Text>();
         var Reward_Coin_Text = OfflineReward.Find("Coin").GetComponentInChildren<TMP_Text>();
@@ -405,43 +447,55 @@ public class UiManager : MonoBehaviour
 
         Reward_Btn_Alert.SetActive(canClaim);
 
-        OfflineReward_Text.text = "오프라인 보상";
+        Reward_Btn.gameObject.SetActive(canClaim);
+        NoneReward_Btn.gameObject.SetActive(!canClaim);
+
+        var visibleRewardBtn = canClaim ? Reward_Btn : NoneReward_Btn;
+        visibleRewardBtn.GetComponentInChildren<TMP_Text>().text = myChar.GetLocalizedText(153);
+
+        OfflineReward_Text.text = myChar.GetLocalizedText(150);
 
         int hours = seconds / 3600;
         int minutes = seconds / 60 % 60;
         int remainingSeconds = seconds % 60;
+        string durationText;
 
         if (hours > 0)
         {
-            OfflineTime_Text.text = minutes == 0
-                ? $"수집 시간 : <color=green>{hours}시</color>"
-                : $"수집 시간 : <color=green>{hours}시 {minutes:00}분</color>";
+            durationText = string.Format(myChar.GetLocalizedText(114), hours, minutes.ToString("00"));
         }
         else if (minutes > 0)
         {
             // 01분:05초
-            OfflineTime_Text.text = $"수집 시간 : <color=green>{minutes:00}분 {remainingSeconds:00}초</color>";
+            durationText = string.Format(myChar.GetLocalizedText(115), minutes.ToString("00"), remainingSeconds.ToString("00"));
         }
         else
         {
             // 0초, 1초, 59초
-            OfflineTime_Text.text = $"수집 시간 : <color=green>{remainingSeconds}초</color>";
+            durationText = $"{remainingSeconds}{myChar.GetLocalizedText(154)}";
         }
-        Coin_Text.text = "1/초";
-        Orihalcon.text = "1/분";
+
+        // 최대 보상시간을 계산
+        double maxHours = System.Math.Max(0d, (double)myChar.OfflineRewardMaxHours + myChar.OfflineRewardBonusHours);
+        // 계산된 최대보상시간을 초로변환
+        int maxSeconds = (int)System.Math.Floor(maxHours * 3600d);
+
+        // 현재 방치시간이 변환된 최대보상초보다 크다면 (최대)문구를 추가해줌
+        if (maxSeconds > 0 && seconds >= maxSeconds)
+            durationText += $" ({myChar.GetLocalizedText(152)})";
+        // 수집시간 : h시 (최대) 표시 부분
+        OfflineTime_Text.text = $"{myChar.GetLocalizedText(151)}: <color=green>{durationText}</color>";
+
+        Coin_Text.text = $"1/{myChar.GetLocalizedText(154)}";
+        Orihalcon.text = $"1/{myChar.GetLocalizedText(155)}";
 
         // 현재 받을 수 있는 보상
         Reward_Coin_Text.text = gold.ToCurrencyString();
         Reward_Orehalcon_Text.text = orihalcon.ToCurrencyString();
 
-        Reward_Btn_Text.text = "수령";
-
-        var Reward_Btn_Bg = Reward_Btn.Find("Bg").GetComponent<Image>();
-        var Reward_Btn_Light = Reward_Btn.Find("Light").gameObject;
-        var Reward_Btn_HighLight = Reward_Btn.Find("HighLight").gameObject;
-
-        SetRewardButtonState(Reward_Btn_Bg, Reward_Btn_Light, Reward_Btn_HighLight, canClaim);
+        Reward_Btn_Text.text = myChar.GetLocalizedText(153);
     }
+
     private void RefreshBossTimer(float remainingTime)
     {
         if (bossTimerSlider != null)
@@ -458,7 +512,7 @@ public class UiManager : MonoBehaviour
 
         displayedBossSeconds = seconds;
 
-        BossTimerText.text = $"{seconds}초";
+        BossTimerText.text = $"{seconds}{myChar.GetLocalizedText(154)}";
     }
 
     public void ClearBoss()
@@ -734,9 +788,9 @@ public class UiManager : MonoBehaviour
         IconUISet(icon, currentEquipment, EquipmentIconSet(currentEquipment));
 
         title_Text.text = currentEquipment.Grade.ToString();
-        itemName_Text.text = "장착 중인 아이템";
-        gearStats_Text.text = "장비 능력치";
-        usedTitle_Text.text = "착용중";
+        itemName_Text.text = GetForgeEquipmentName(currentEquipment.SlotType, currentEquipment.EquipmentIndex);
+        gearStats_Text.text = myChar.GetLocalizedText(16);
+        usedTitle_Text.text = myChar.GetLocalizedText(17);
         EquipmentOption(group_Buff, currentEquipment, newEquipment);
     }
 
@@ -761,8 +815,8 @@ public class UiManager : MonoBehaviour
         IconUISet(icon, currentEquipment, EquipmentIconSet(currentEquipment));
 
         title_Text.text = currentEquipment.Grade.ToString();
-        itemName_Text.text = "아이템 이름";
-        gearStats_Text.text = "장비 능력치";
+        itemName_Text.text = GetForgeEquipmentName(currentEquipment.SlotType, currentEquipment.EquipmentIndex);
+        gearStats_Text.text = myChar.GetLocalizedText(16);
         //equipment는 뽑힌 아이템
         EquipmentOption(group_Buff, currentEquipment, newEquipment);
     }
@@ -815,7 +869,15 @@ public class UiManager : MonoBehaviour
 
                     EquipmentOption compareOption = FindEquipmentOption(newEquipment, option.OptionType);
                     optionName.text = GetOptionName(option.OptionType);
-                    optionValue.text = $"{option.Value}";
+                    // 다중 공격 횟수와 방어력은 숫자만 표시하고, 나머지 추가 옵션에는 %를 붙입니다.
+                    if (option.OptionType == EquipmentOptionType.MultiShot || option.OptionType == EquipmentOptionType.Defense)
+                    {
+                        optionValue.text = $"{option.Value}";
+                    }
+                    else
+                    {
+                        optionValue.text = $"{option.Value} %";
+                    }
                     arrow.gameObject.SetActive(false);
 
                     // 비교할 동일 옵션이 있는지 확인
@@ -878,31 +940,31 @@ public class UiManager : MonoBehaviour
         switch (optionType)
         {
             case EquipmentOptionType.CriticalRate:
-                return "크리티컬 확률";
+                return myChar.GetLocalizedText(20);
             case EquipmentOptionType.CriticalDamage:
-                return "크리티컬 데미지";
+                return myChar.GetLocalizedText(21);
             case EquipmentOptionType.BlockRate:
-                return "블록 확률";
+                return myChar.GetLocalizedText(22);
             case EquipmentOptionType.DoubleAttack:
-                return "더블 어택";
+                return myChar.GetLocalizedText(23);
             case EquipmentOptionType.Damage:
-                return "공격력";
+                return myChar.GetLocalizedText(24);
             case EquipmentOptionType.ASPD:
-                return "공격속도";
+                return myChar.GetLocalizedText(25);
             case EquipmentOptionType.SkillCoolTime:
-                return "스킬 쿨타임";
+                return myChar.GetLocalizedText(26);
             case EquipmentOptionType.SkillDamage:
-                return "스킬 데미지";
+                return myChar.GetLocalizedText(27);
             case EquipmentOptionType.MultiShot:
-                return "다중 공격";
+                return myChar.GetLocalizedText(28);
             case EquipmentOptionType.MultiShotRate:
-                return "다중 공격 확률";
+                return myChar.GetLocalizedText(29);
             case EquipmentOptionType.StunRate:
-                return "기절 확률";
+                return myChar.GetLocalizedText(30);
             case EquipmentOptionType.Defense:
-                return "방어력";
+                return myChar.GetLocalizedText(31);
             case EquipmentOptionType.BasicDamage:
-                return "기본 공격 데미지";
+                return myChar.GetLocalizedText(32);
             default:
                 return "";
         }
@@ -1018,4 +1080,575 @@ public class UiManager : MonoBehaviour
         highlight.SetActive(canClaim);
     }
 
+
+    // 뒤끝과 동기화한 시각을 저장값과 같은 UTC 밀리초 단위로 가져옵니다.
+    private long GetForgeNowUtcMs()
+    {
+        return new System.DateTimeOffset(myChar.GetCurrentServerTime(), System.TimeSpan.Zero).ToUnixTimeMilliseconds();
+    }
+
+    // 등급업그레이드 버튼
+    public void OnClickForgeUpgrade()
+    {
+        if (IsForgeUpgrading || nextForgeUpgrade == null ||
+            myChar.CurrentUpgradeForgeCnt >= nextForgeUpgrade.UpgradeCnt ||
+            myChar.Gold < nextForgeUpgrade.Cost)
+            return;
+
+        myChar.Gold -= nextForgeUpgrade.Cost;
+        myChar.CurrentUpgradeForgeCnt++;
+        RefreshForgeUpgradeUI();
+    }
+    // 업그레이드동안 남은시간체크
+    public void OnClickForgeTierUpgrade()
+    {
+        if (IsForgeUpgrading || nextForgeUpgrade == null ||
+            myChar.CurrentUpgradeForgeCnt != nextForgeUpgrade.UpgradeCnt)
+            return;
+
+        long now = GetForgeNowUtcMs();
+
+        // 뒤끝 시간 동기화 전에는 시작 시각을 기록할 수 없습니다.
+        if (now <= 0)
+            return;
+
+        myChar.ForgeUpgradeStartedAtUtcMs = now;
+        displayedForgeSeconds = -1;
+
+        RefreshForgeUpgradeUI();
+        UpdateForgeUpgrade();
+    }
+
+    // 남은 시간을 모두 단축하는 데 필요한 보석 수를 계산합니다.
+    private int GetForgeSkipCost(double remaining)
+    {
+        return (int)System.Math.Ceiling(remaining / ForgeSecondsPerGem);
+    }
+
+    private double GetForgeRemainingSeconds(long now)
+    {
+        return nextForgeUpgrade.Time -
+               (now - myChar.ForgeUpgradeStartedAtUtcMs) / 1000.0;
+    }
+
+    // 보석으로 남은 시간을 끝냅니다. 등급은 완료 버튼을 눌렀을 때 올립니다.
+    public void OnClickSkipForgeUpgrade()
+    {
+        if (!IsForgeUpgrading || nextForgeUpgrade == null)
+            return;
+
+        long now = GetForgeNowUtcMs();
+        if (now <= 0)
+            return;
+
+        double remaining = GetForgeRemainingSeconds(now);
+        if (remaining <= 0)
+            return;
+
+        int cost = GetForgeSkipCost(remaining);
+        if (myChar.Gem < cost)
+            return;
+
+        myChar.Gem -= cost;
+
+        // 시작 시각을 당겨 기존 저장값만으로 완료 대기 상태를 표현합니다.
+        myChar.ForgeUpgradeStartedAtUtcMs =
+            now - (long)System.Math.Ceiling(nextForgeUpgrade.Time * 1000.0);
+        UpdateForgeUpgrade();
+    }
+
+    // 시간이 끝난 강화를 확정하고 실제 장비 뽑기 확률을 갱신합니다.
+    public void OnClickForgeUpgradeComplete()
+    {
+        if (!IsForgeUpgrading || nextForgeUpgrade == null ||
+            GetForgeRemainingSeconds(GetForgeNowUtcMs()) > 0)
+            return;
+
+        myChar.ForgeLevel = nextForgeUpgrade.Index;
+        myChar.CurrentUpgradeForgeCnt = 0;
+        myChar.ForgeUpgradeStartedAtUtcMs = 0;
+
+        GameManager.Instance.RefreshEquipmentGradeProbabilities();
+        RefreshForgeDropRate();
+        PlayForgeGradeUpgradeEffect();
+    }
+
+    //***************************************************************************
+    //**************************여기는 단조 등급업 관련****************************
+    //***************************************************************************
+
+    // 팝업을 열었을 때 저장된 시각으로 현재 강화 상태를 표시합니다.
+    private void UpdateForgeUpgrade()
+    {
+        if (!IsForgeUpgrading)
+        {
+            RefreshForgeTierButton(-2);
+
+            if (summonDropRate.activeInHierarchy)
+                RefreshForgeUpgradeButtons();
+
+            return;
+        }
+
+        long now = GetForgeNowUtcMs();
+        if (now <= 0)
+            return;
+
+        // 시작 시각을 복원한 뒤 팝업을 열기 전에도 남은 시간을 계산합니다.
+        if (nextForgeUpgrade == null)
+            nextForgeUpgrade = myChar.UpgradeDataMgr.GetTemplate(myChar.ForgeLevel + 1);
+
+        double remaining = GetForgeRemainingSeconds(now);
+        bool isComplete = remaining <= 0;
+        int seconds = isComplete ? 0 : (int)System.Math.Ceiling(remaining);
+
+        RefreshForgeTierButton(seconds);
+
+        if (!summonDropRate.activeInHierarchy)
+            return;
+
+        int skipCost = isComplete ? 0 : GetForgeSkipCost(remaining);
+        bool canSkip = !isComplete && myChar.Gem >= skipCost;
+
+        SetForgeButtonActive(skipUpgradeBtn, canSkip);
+        SetForgeButtonActive(noneSkipUpgradeBtn, !isComplete && !canSkip);
+        SetForgeButtonActive(forgeUpgradeCompleteBtn, isComplete);
+
+        // 완료 버튼을 누르기 전까지 진행 바를 채운 상태로 유지합니다.
+        if (isComplete)
+        {
+            forgeTimerSlider.SetValueWithoutNotify(1f);
+            return;
+        }
+
+        if (displayedForgeSkipCost != skipCost)
+        {
+            displayedForgeSkipCost = skipCost;
+
+            string costText = skipCost.ToCurrencyString();
+            skipUpgradeCostText.text = costText;
+            noneSkipUpgradeCostText.text = costText;
+        }
+
+        float progress = 1f - (float)(remaining / nextForgeUpgrade.Time);
+        forgeTimerSlider.SetValueWithoutNotify(Mathf.Clamp01(progress));
+    }
+
+    // ForgeTier_Btn을 눌렀을 때 최신 확률을 채우고 팝업을 엽니다.
+    public void OpenForgeDropRate()
+    {
+        RefreshForgeDropRate();
+        summonDropRate.SetActive(true);
+        UpdateForgeUpgrade();
+    }
+
+    public void RefreshForgeDropRate()
+    {
+        int level = myChar.ForgeLevel;
+        UpgradeTemplate current = myChar.UpgradeDataMgr.GetTemplate(level);
+        nextForgeUpgrade = myChar.UpgradeDataMgr.GetTemplate(level + 1);
+        var Title_Text = summonDropRate.transform.Find("Popup").Find("Title").GetComponentInChildren<TMP_Text>();
+        var info_text = summonDropRate.transform.Find("Popup").Find("Info_Text").GetComponent<TMP_Text>();
+        var Text_Level = forgeCurrentLevelText.transform.parent.Find("Text_Level").GetComponent<TMP_Text>();
+
+        Title_Text.text = myChar.GetLocalizedText(116);
+        Text_Level.text = myChar.GetLocalizedText(104);
+        forgeCurrentLevelText.text = $"{myChar.GetLocalizedText(104)} Lv.{level}";
+
+        // 마지막 레벨은 다음 레벨 데이터가 없습니다.
+        forgeNextLevelText.text = nextForgeUpgrade == null ? myChar.GetLocalizedText(112) : $"{myChar.GetLocalizedText(105)} Lv.{level + 1}";
+
+        float[] currentRates = GetForgeGradeRates(current);
+        float[] nextRates = nextForgeUpgrade == null ? null : GetForgeGradeRates(nextForgeUpgrade);
+
+        for (int i = 0; i < currentRates.Length; i++)
+        {
+            Transform row = forgeGradeGroup.Find(((EquipmentGrade)i).ToString());
+
+            row.Find("Text_Grade").GetComponent<TMP_Text>().text = myChar.GetLocalizedText(i);
+
+            row.Find("Text_Value").GetComponent<TMP_Text>().text = $"{currentRates[i]:0.00}%";
+
+            row.Find("Text_NextValue").GetComponent<TMP_Text>().text = nextRates == null ? "—" : $"{nextRates[i]:0.00}%";
+        }
+        info_text.text = myChar.GetLocalizedText(106);
+        RefreshForgeUpgradeUI();
+    }
+
+    // 장비 목록의 버튼에 상세 팝업 열기를 한 번만 연결합니다.
+    private void BindForgeEquipmentInfoButtons()
+    {
+        var content = summonEquipmentList.GetComponentInChildren<ScrollRect>(true).content;
+
+        foreach (Transform section in content)
+        {
+            // Common, Magic 등의 섹션 이름으로 장비 등급을 가져옵니다.
+            if (!System.Enum.TryParse<EquipmentGrade>(section.name, out var grade))
+                continue;
+
+            var group = section.Find("Group_Grade");
+
+            foreach (Transform item in group)
+            {
+                // Helmet_00 → Helmet, 0
+                var parts = item.name.Split('_');
+                if (parts.Length != 2 ||
+                    !System.Enum.TryParse<EquipmentSlotType>(parts[0], out var slotType) ||
+                    !int.TryParse(parts[1], out var equipmentIndex))
+                    continue;
+
+                var button = item.GetComponent<Button>();
+                var itemImage = item.Find("Image").GetComponent<Image>();
+
+                button.onClick.AddListener(() => OpenForgeEquipmentInfo(slotType, equipmentIndex, grade, itemImage.sprite));
+            }
+        }
+    }
+
+    private void OpenForgeEquipmentInfo(EquipmentSlotType slotType, int equipmentIndex, EquipmentGrade grade, Sprite sprite)
+    {
+        var popup = Summon_Equipment_Info.transform.Find("Popup");
+        var header = popup.Find("EquipmentHeader");
+        var nameText = header.Find("Text_EquipmentName").GetComponent<TMP_Text>();
+        var mainOptionText = header.Find("Text_MainOption").GetComponent<TMP_Text>();
+        var optionPanel = popup.Find("OptionPanel");
+
+        // 현재 언어로 등급명을 표시하고, 이름 전체에 등급 색상을 적용합니다.
+        var gradeIndex = (int)grade;
+        var gradeName = myChar.GetLocalizedText(gradeIndex);
+        var equipmentName = GetForgeEquipmentName(slotType, equipmentIndex);
+
+        nameText.text = $"[{gradeName}] {equipmentName}";
+        nameText.color = bgColor[gradeIndex];
+
+        // 실제 제작에 사용하는 계산식에 장비 레벨 1을 넘겨 기본 공격력을 표시합니다.
+        var attack = ForgeManager.Instance.GetMainStatusValue(slotType, grade, 1);
+        mainOptionText.text = $"{myChar.GetLocalizedText(24)} {attack.ToCurrencyString()}";
+
+        // 목록에서 클릭한 이미지와 팝업에 준비된 등급별 프레임을 사용합니다.
+        var equipSlot = header.Find("Icon/EquipSlot");
+        equipSlot.Find("Icon").GetComponent<Image>().sprite = sprite;
+
+        var frames = equipSlot.Find("NormalArea");
+        var frameName = $"ItemFrame_{grade}";
+        foreach (Transform frame in frames)
+            frame.gameObject.SetActive(frame.name == frameName);
+
+        int optionCount = ForgeManager.Instance.GetOptionCountByGrade(grade);
+
+        // 추가 옵션이 붙는 등급만 옵션 목록을 보여줍니다.
+        optionPanel.gameObject.SetActive(optionCount > 0);
+
+        if (optionCount > 0)
+        {
+            var countText = optionPanel.Find("Text_OptionCount").GetComponent<TMP_Text>();
+            countText.text = string.Format(myChar.GetLocalizedText(120), optionCount);
+
+            // 씬에 미리 배치한 13줄에 위에서부터 옵션명과 표시 범위를 입력합니다.
+            var optionList = optionPanel.Find("OptionList");
+
+            SetForgeOptionText(optionList.GetChild(0), EquipmentOptionType.CriticalRate, "1~12%");
+            SetForgeOptionText(optionList.GetChild(1), EquipmentOptionType.CriticalDamage, "1~80%");
+            SetForgeOptionText(optionList.GetChild(2), EquipmentOptionType.BlockRate, "1~5%");
+            SetForgeOptionText(optionList.GetChild(3), EquipmentOptionType.DoubleAttack, "1~20%");
+            SetForgeOptionText(optionList.GetChild(4), EquipmentOptionType.Damage, "1~15%");
+            SetForgeOptionText(optionList.GetChild(5), EquipmentOptionType.ASPD, "1~40%");
+            SetForgeOptionText(optionList.GetChild(6), EquipmentOptionType.SkillCoolTime, "1~7%");
+            SetForgeOptionText(optionList.GetChild(7), EquipmentOptionType.SkillDamage, "1~30%");
+            SetForgeOptionText(optionList.GetChild(8), EquipmentOptionType.MultiShot, "1~4");
+            SetForgeOptionText(optionList.GetChild(9), EquipmentOptionType.MultiShotRate, "1~20%");
+            SetForgeOptionText(optionList.GetChild(10), EquipmentOptionType.StunRate, "1~5%");
+            SetForgeOptionText(optionList.GetChild(11), EquipmentOptionType.Defense, "10~130");
+            SetForgeOptionText(optionList.GetChild(12), EquipmentOptionType.BasicDamage, "1~80%");
+        }
+
+        // 팝업의 기존 Layout Group과 Content Size Fitter가 높이를 다시 계산합니다.
+        popup.Find("OptionPanel").gameObject.SetActive(grade >= EquipmentGrade.Heroic);
+
+        Summon_Equipment_Info.SetActive(true);
+
+        // 옵션 패널이 켜지거나 꺼진 상태에 맞춰 팝업 높이를 갱신합니다.
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)popup);
+    }
+
+    // 옵션 한 줄에 이름과 수치 범위를 표시합니다.
+    private void SetForgeOptionText(Transform row, EquipmentOptionType optionType, string range)
+    {
+        var nameText = row.Find("Text_OptionName").GetComponent<TMP_Text>();
+        var rangeText = row.Find("Text_Range").GetComponent<TMP_Text>();
+
+        nameText.text = GetOptionName(optionType);
+        rangeText.text =$"{range}";
+    }
+    private string GetForgeEquipmentName(EquipmentSlotType slotType, int equipmentIndex)
+    {
+        // 장비 정보 시트의 일반 장비 번역 인덱스 대역입니다.
+        int startIndex = slotType switch
+        {
+            EquipmentSlotType.Staff => 1000,
+            EquipmentSlotType.Wand => 1100,
+            EquipmentSlotType.Chest => 1200,
+            EquipmentSlotType.Helmet => 1300,
+            EquipmentSlotType.Boots => 1400,
+            EquipmentSlotType.Belt => 1500,
+            EquipmentSlotType.Shield => 1600,
+            EquipmentSlotType.Amulet => 1700,
+            EquipmentSlotType.Ring => 1800,
+            _ => -1
+        };
+
+        if (startIndex >= 0)
+        {
+            var textIndex = startIndex + equipmentIndex;
+            var name = myChar.GetLocalizedText(textIndex);
+
+            if (!string.IsNullOrEmpty(name))
+                return name;
+
+            // 현재 언어의 번역이 비어 있으면 한국어 장비명을 사용합니다.
+            var template = myChar.TextDataMgr.GetTemplate(textIndex);
+            if (template != null && !string.IsNullOrEmpty(template.Content[0]))
+                return template.Content[0];
+        }
+
+        return string.Empty;
+    }
+
+    // CSV의 확률을 EquipmentGrade 순서에 맞춰 가져옵니다.
+    private float[] GetForgeGradeRates(UpgradeTemplate data)
+    {
+        return new float[]
+        {
+            data.Common, data.Magic, data.Rare, data.Heroic, data.Legendary,
+            data.Unique, data.Mythic, data.Ancient, data.Abyssal, data.Genesis
+        };
+    }
+
+    // 포지Info의 두 버튼의 문구와 비용을 채우고, 필요한 만큼 진행 칸을 표시합니다.
+    private void RefreshForgeUpgradeUI()
+    {
+        int requiredCount = nextForgeUpgrade == null ? 0 : nextForgeUpgrade.UpgradeCnt;
+        int completedCount = myChar.CurrentUpgradeForgeCnt;
+
+        string costText = nextForgeUpgrade == null
+            ? "—"
+            : nextForgeUpgrade.Cost.ToCurrencyString();
+
+        SetForgeUpgradeButtonText(upgradeBtn, costText);
+        SetForgeUpgradeButtonText(noneUpgradeBtn, costText);
+        SetForgeUpgradeButtonLabel(tierUpgradeBtn, 109);
+        SetForgeUpgradeButtonLabel(skipUpgradeBtn, 119);
+        SetForgeUpgradeButtonLabel(noneSkipUpgradeBtn, 119);
+        SetForgeUpgradeButtonLabel(forgeUpgradeCompleteBtn, 110);
+
+        bool isUpgrading = IsForgeUpgrading;
+
+        for (int i = 0; i < upgradeSlidePanel.childCount; i++)
+        {
+            Transform slot = upgradeSlidePanel.GetChild(i);
+
+            // 강화 전에는 필요한 칸을, 강화 중에는 첫 번째 슬라이더만 표시합니다.
+            bool showSlot = isUpgrading ? i == 0 : i < requiredCount;
+
+            slot.gameObject.SetActive(showSlot);
+
+            if (showSlot && !isUpgrading)
+            {
+                slot.GetComponent<Slider>().SetValueWithoutNotify(i < completedCount ? 1f : 0f);
+            }
+        }
+
+        forgeTimeText.gameObject.SetActive(isUpgrading);
+
+        RefreshForgeUpgradeButtons();
+    }
+    private void SetForgeUpgradeButtonText(GameObject button, string costText)
+    {
+        SetForgeUpgradeButtonLabel(button, 108);
+        button.transform.Find("Cost/Cost_Text").GetComponent<TMP_Text>().text = costText;
+    }
+
+    private void SetForgeUpgradeButtonLabel(GameObject button, int textId)
+    {
+        var label = button.transform.Find("Upgrade_Text").GetComponent<TMP_Text>();
+        label.text = myChar.GetLocalizedText(textId);
+    }
+
+    // 팝업이 열려 있는 동안 강화 가능 여부를 확인합니다.
+    private void RefreshForgeUpgradeButtons()
+    {
+        bool canFill = !IsForgeUpgrading &&
+                   nextForgeUpgrade != null &&
+                   myChar.CurrentUpgradeForgeCnt < nextForgeUpgrade.UpgradeCnt;
+
+        bool showUpgrade = canFill && myChar.Gold >= nextForgeUpgrade.Cost;
+        bool showNoneUpgrade = canFill && !showUpgrade;
+
+        // 모든 칸을 채우면 비용 버튼 대신 등급 강화 버튼을 표시합니다.
+        bool showTierUpgrade = !IsForgeUpgrading && nextForgeUpgrade != null &&
+                               myChar.CurrentUpgradeForgeCnt == nextForgeUpgrade.UpgradeCnt;
+
+        if (upgradeBtn.activeSelf != showUpgrade)
+            upgradeBtn.SetActive(showUpgrade);
+
+        if (noneUpgradeBtn.activeSelf != showNoneUpgrade)
+            noneUpgradeBtn.SetActive(showNoneUpgrade);
+
+        if (tierUpgradeBtn.activeSelf != showTierUpgrade)
+            tierUpgradeBtn.SetActive(showTierUpgrade);
+
+        if (!IsForgeUpgrading)
+        {
+            SetForgeButtonActive(skipUpgradeBtn, false);
+            SetForgeButtonActive(noneSkipUpgradeBtn, false);
+            SetForgeButtonActive(forgeUpgradeCompleteBtn, false);
+        }
+    }
+
+    private void SetForgeButtonActive(GameObject button, bool show)
+    {
+        if (button.activeSelf != show)
+            button.SetActive(show);
+    }
+
+    private Sequence forgeGradeUpgradeSequence;
+
+    // 등급 행을 위에서부터 차례로 키웠다가 원래 크기로 되돌립니다.
+    private void PlayForgeGradeUpgradeEffect()
+    {
+        // 이전 연출이 남아 있다면 원래 크기로 복구한 뒤 다시 시작합니다.
+        forgeGradeUpgradeSequence?.Complete();
+        forgeGradeUpgradeSequence = DOTween.Sequence();
+
+        for (int i = 0; i < forgeGradeGroup.childCount; i++)
+        {
+            Transform row = forgeGradeGroup.GetChild(i);
+            Vector3 originalScale = row.localScale;
+
+            Sequence rowEffect = DOTween.Sequence()
+                .Append(row.DOScale(originalScale * 1.06f, 0.08f)
+                    .SetEase(Ease.OutQuad))
+                .Append(row.DOScale(originalScale, 0.12f)
+                    .SetEase(Ease.InOutQuad));
+
+            // 각 행의 시작 시점을 0.1초씩 늦춥니다.
+            forgeGradeUpgradeSequence.Insert(i * 0.05f, rowEffect);
+        }
+        soundManager.PlaySfx(0);
+    }
+
+    // 장비 목록을 열 때 현재 단조 레벨의 확률 (버튼)
+    public void OpenForgeEquipmentList()
+    {
+        RefreshForgeEquipmentList();
+        SetForgeEquipmentListVisible(true);
+    }
+    //장비별 제작 확률 보여주는 부분
+    private void RefreshForgeEquipmentList()
+    {
+        var template = myChar.UpgradeDataMgr.GetTemplate(myChar.ForgeLevel);
+        var gradeRates = GetForgeGradeRates(template);
+        var Title_Text = summonEquipmentList.transform.Find("Popup").Find("Title").GetComponentInChildren<TMP_Text>();
+        var content = summonEquipmentList.GetComponentInChildren<ScrollRect>(true).content;
+        var Info_Text = content.Find("Info_Text").GetComponent<TMP_Text>();
+
+        Title_Text.text = myChar.GetLocalizedText(117);
+
+        for (int i = 0; i < gradeRates.Length; i++)
+        {
+            var grade = (EquipmentGrade)i;
+            var section = content.Find(grade.ToString());
+            var equipmentGrid = section.Find("Group_Grade");
+
+            // 등급 전체 확률을 표시합니다.
+            double gradeRate = gradeRates[i];
+            section.Find("Text_Panel/Tier_Text").GetComponent<TMP_Text>().text = myChar.GetLocalizedText(i); 
+            section.Find("Text_Panel/Rate_Text").GetComponent<TMP_Text>().text = $"{gradeRate:0.00}%";
+            // 같은 등급의 모든 장비에 동일한 확률을 표시합니다.
+            double itemRate = gradeRate / equipmentGrid.childCount;
+            string itemRateText = $"{itemRate:0.0000}%";
+
+            foreach (Transform item in equipmentGrid)
+            {
+                item.Find("Text (TMP)").GetComponent<TMP_Text>().text = itemRateText;
+            }
+        }
+        
+        Info_Text.text = myChar.GetLocalizedText(118);
+    }
+
+    // 장비 상세창의 표시 상태와 클릭 가능 여부를 함께 변경합니다.
+    public void SetForgeEquipmentListVisible(bool isOpen)
+    {
+        var group = summonEquipmentList.GetComponent<CanvasGroup>();
+
+        group.alpha = isOpen ? 1f : 0f;
+        group.interactable = isOpen;
+        group.blocksRaycasts = isOpen;
+        group.ignoreParentGroups = !isOpen;
+    }
+
+    // 마지막으로 표시한 언어와 단조 레벨을 기억합니다.
+    private void ForgeUISet()
+    {
+        var grade_Text = forgeTierBtn.Find("Grade_Text").GetComponent<TMP_Text>();
+        var lv_Text = forgeTierBtn.Find("Lv_Text").GetComponent<TMP_Text>();
+        var autoBtn_Text = Auto_Btn.transform.Find("Text (TMP)").GetComponent<TMP_Text>();
+
+        grade_Text.text = myChar.GetLocalizedText(101);
+        lv_Text.text = $"{myChar.GetLocalizedText(15)} {myChar.ForgeLevel}";
+        autoBtn_Text.text = myChar.GetLocalizedText(102);
+    }
+
+    // -2는 강화 대기, 0은 완료 버튼을 누르기 전, 양수는 남은 초입니다.
+    // 기존 displayedForgeSeconds의 초기값 -1로 첫 화면 갱신을 보장합니다.
+    private void RefreshForgeTierButton(int seconds)
+    {
+        // 표시할 상태나 초가 바뀐 경우에만 자식을 찾아 갱신합니다.
+        if (displayedForgeSeconds == seconds)
+            return;
+
+        displayedForgeSeconds = seconds;
+
+        var Grade_Text = forgeTierBtn.Find("Grade_Text").GetComponent<TMP_Text>();
+        var lvText = forgeTierBtn.Find("Lv_Text").GetComponent<TMP_Text>();
+        var timeText = forgeTierBtn.Find("Time_Text").GetComponent<TMP_Text>();
+        var alertDot = forgeTierBtn.Find("Alert_Dot_01_Red").gameObject;
+
+        SetForgeButtonActive(timeText.gameObject, seconds > 0);
+        SetForgeButtonActive(alertDot, seconds == 0);
+
+        if (seconds > 0)
+        {
+            // 팝업을 다시 열었을 때도 바로 최신 시간이 보이도록 함께 갱신합니다.
+            string remainingText = FormatForgeRemainingTime(seconds);
+            timeText.text = remainingText;
+            forgeTimeText.text = remainingText;
+        }
+        else if (seconds == 0)
+        {
+            forgeTimeText.text = myChar.GetLocalizedText(111);
+        }
+    }
+
+    // 상시 버튼과 팝업에서 같은 시간 형식을 사용합니다.
+    private string FormatForgeRemainingTime(int seconds)
+    {
+        var time = System.TimeSpan.FromSeconds(seconds);
+
+        // {0}, {1}에 시간 값을 순서대로 넣습니다.
+        // 나중에 형식 문자열을 번역 CSV에서 가져옵니다.
+        if (time.Days > 0)
+            return string.Format(myChar.GetLocalizedText(113), time.Days, time.Hours);
+
+        if (time.Hours > 0)
+            return string.Format(myChar.GetLocalizedText(114), time.Hours, time.Minutes);
+
+        return string.Format(myChar.GetLocalizedText(115), time.Minutes, time.Seconds);
+    }
+
+    //***************************************************************************
+    //***************************************************************************
+    //***************************************************************************
 }
+

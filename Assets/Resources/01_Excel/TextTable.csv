@@ -1,0 +1,411 @@
+Index	String_kr	String_en	String_ja	String_de	String_fr	String_es	String_pt	String_it	String_ru	String_tr
+0	일반	Common	コモン	Gewöhnlich	Commun	Común	Comum	Comune	Обычный	Yaygın
+1	매직	Magic	マジック	Magisch	Magique	Mágico	Mágico	Magico	Магический	Büyülü
+2	희귀	Rare	レア	Selten	Rare	Raro	Raro	Raro	Редкий	Nadir
+3	영웅	Heroic	ヒロイック	Heldenhaft	Héroïque	Heroico	Heroico	Eroico	Героический	Kahramansı
+4	전설	Legendary	レジェンド	Legendär	Légendaire	Legendario	Lendário	Leggendario	Легендарный	Efsanevi
+5	유니크	Unique	ユニーク	Einzigartig	Unique	Único	Único	Unico	Уникальный	Eşsiz
+6	신화	Mythic	ミシック	Mythisch	Mythique	Mítico	Mítico	Mitico	Мифический	Mitik
+7	고대	Ancient	エンシェント	Antik	Antique	Antiguo	Antigo	Antico	Древний	Kadim
+8	심연	Abyssal	アビス	Abgründig	Abyssal	Abisal	Abissal	Abissale	Бездонный	Uçurum
+9	창세	Genesis	ジェネシス	Genesis	Genèse	Génesis	Gênese	Genesi	Генезис	Yaratılış
+10										
+11										
+12										
+13										
+14										
+15	레벨	Level	レベル	Stufe	Niveau	Nivel	Nível	Livello	Уровень	Seviye
+16	장비 능력치	Equipment Stats	装備ステータス	Ausrüstungswerte	Stats d’équipement	Estadísticas de equipo	Atributos do equipamento	Statistiche equipaggiamento	Характеристики снаряжения	Ekipman Nitelikleri
+17	착용중	Equipped	装備中	Angelegt	Équipé	Equipado	Equipado	Equipaggiato	Надето	Kuşanıldı
+18	웨이브	Wave	ウェーブ	Welle	Vague	Oleada	Onda	Ondata	Волна	Dalga
+19	스테이지	Stage	ステージ	Abschnitt	Niveau	Etapa	Fase	Livello	Этап	Bölüm
+20	치명타 확률	Crit Chance	会心率	Krit-Chance	Chances de coup critique	Probabilidad de crítico	Chance de crítico	Probabilità di critico	Шанс критического удара	Kritik Vuruş Şansı
+21	치명타 데미지	Crit Damage	会心ダメージ	Krit-Schaden	Dégâts critiques	Daño crítico	Dano crítico	Danni critici	Критический урон	Kritik Hasar
+22	방어 확률	Block Chance	ガード率	Blockchance	Chances de blocage	Probabilidad de bloqueo	Chance de bloqueio	Probabilità di parata	Шанс блока	Blok Şansı
+23	더블 어택	Double Attack	ダブルアタック	Doppelangriff	Double attaque	Ataque doble	Ataque duplo	Attacco doppio	Двойная атака	Çifte Saldırı
+24	공격력	Attack	攻撃力	Angriffskraft	Puissance d’attaque	Poder de ataque	Poder de ataque	Potenza d’attacco	Сила атаки	Saldırı Gücü
+25	공격속도	ASPD	攻撃速度	Angriffsgeschwindigkeit	Vitesse d’attaque	Velocidad de ataque	Velocidade de ataque	Velocità d’attacco	Скорость атаки	Saldırı Hızı
+26	스킬 쿨타임 감소	Skill Cooldown Reduction	スキルクールタイム短縮	Abklingzeitreduktion für Fertigkeiten	Réduction du temps de recharge des compétences	Reducción del tiempo de recarga de habilidades	Redução do tempo de recarga das habilidades	Riduzione del tempo di ricarica delle abilità	Сокращение перезарядки умений	Beceri Bekleme Süresinde Azalma
+27	스킬 데미지	Skill Damage	スキルダメージ	Fertigkeitsschaden	Dégâts des compétences	Daño de habilidades	Dano de habilidades	Danni delle abilità	Урон умений	Beceri Hasarı
+28	멀티샷 발사 수	Multishot Count	マルチショット弾数	Mehrfachschuss: Anzahl	Projectiles par salve	Proyectiles por salva	Projéteis por rajada	Proiettili per raffica	Мультивыстрел: снаряды	Çoklu Atış Mermi Sayısı
+29	멀티샷 확률	Multishot Chance	マルチショット率	Mehrfachschuss: Chance	Chances de tir multiple	Prob. de disparo múltiple	Chance de disparo múltiplo	Prob. di tiro multiplo	Шанс мультивыстрела	Çoklu Atış Şansı
+30	기절 확률	Stun Chance	スタン確率	Betäubungschance	Chances d’étourdissement	Probabilidad de aturdir	Chance de atordoar	Probabilità di stordire	Шанс оглушения	Sersemletme Şansı
+31	방어력	Defense	防御力	Verteidigung	Défense	Defensa	Defesa	Difesa	Защита	Savunma
+32	기본 공격력	Base Attack	基礎攻撃力	Basisangriffskraft	Puissance d’attaque de base	Poder de ataque base	Poder de ataque base	Potenza d’attacco base	Базовая сила атаки	Temel Saldırı Gücü
+33										
+34										
+35										
+36										
+37										
+38										
+39										
+40										
+41										
+42										
+43										
+44										
+45										
+46										
+101	제작 등급	Crafting Tier	製作ランク	Herstellungsstufe	Palier de fabrication	Nivel de fabricación	Nível de fabricação	Livello di creazione	Уровень ремесла	Üretim Kademesi
+102	자동 제작	Auto-Craft	自動製作	Automatisch herstellen	Fabrication automatique	Fabricación automática	Fabricação automática	Creazione automatica	Автосоздание	Otomatik Üretim
+103	등급	Tier	ランク	Stufe	Palier	Nivel	Nível	Livello	Уровень	Kademe
+104	현재	Current	現在	Aktuell	Actuel	Actual	Atual	Attuale	Текущий	Mevcut
+105	다음	Next	次のランク	Nächste	Suivant	Siguiente	Próximo	Successivo	Следующий	Sonraki
+106	강화해서 더 높은 등급의 장비를 획득하세요	Enhance your anvil to craft higher-rarity gear.	金床を強化して、よりレア度の高い装備を作ろう。	Verstärke deinen Amboss, um seltenere Ausrüstung herzustellen.	Renforcez votre enclume pour fabriquer de l’équipement plus rare.	Refuerza tu yunque para fabricar equipo de mayor rareza.	Reforce sua bigorna para fabricar equipamentos de maior raridade.	Potenzia l’incudine per creare equipaggiamento più raro.	Усильте наковальню, чтобы создавать более редкое снаряжение.	Daha nadir ekipman üretmek için örsünü güçlendir.
+107	업그레이드 진행 중...	Upgrading…	アップグレード中…	Aufwertung läuft …	Amélioration en cours…	Mejorando…	Aprimorando…	Miglioramento in corso…	Идёт улучшение…	Yükseltiliyor…
+108	강화	Enhance	強化	Verstärken	Renforcer	Reforzar	Reforçar	Potenzia	Усилить	Güçlendir
+109	업그레이드	Upgrade	アップグレード	Aufwerten	Améliorer	Mejorar	Aprimorar	Migliora	Улучшить	Yükselt
+110	완료	Done	完了	Fertig	Terminé	Listo	Concluído	Fatto	Готово	Tamam
+111	강화 완료	Enhancement Complete	強化完了	Verstärkung abgeschlossen	Renforcement terminé	Refuerzo completado	Reforço concluído	Potenziamento completato	Усиление завершено	Güçlendirme tamamlandı
+112	최대 레벨	Max Level	最大レベル	Max. Stufe	Niveau max.	Nivel máx.	Nível máx.	Livello max	Макс. уровень	Maks. seviye
+113	{0}일 {1}시간	{0}d {1}h	{0}日{1}時間	{0} T {1} Std.	{0} j {1} h	{0} d {1} h	{0} d {1} h	{0} g {1} h	{0} д {1} ч	{0} gün {1} sa
+114	{0}시간 {1}분	{0}h {1}m	{0}時間{1}分	{0} Std. {1} Min.	{0} h {1} min	{0} h {1} min	{0} h {1} min	{0} h {1} min	{0} ч {1} мин	{0} sa {1} dk
+115	{0}분 {1}초	{0}m {1}s	{0}分{1}秒	{0} Min. {1} Sek.	{0} min {1} s	{0} min {1} s	{0} min {1} s	{0} min {1} s	{0} мин {1} с	{0} dk {1} sn
+116	등급 업그레이드	Tier Upgrade	ランクアップ	Stufenaufwertung	Amélioration du palier	Mejora de nivel	Aprimoramento de nível	Aumento di livello	Повышение уровня	Kademe Yükseltme
+117	모든 장비의 목록	All Gear	装備一覧	Alle Ausrüstungsgegenstände	Tous les équipements	Todo el equipo	Todos os equipamentos	Tutto l’equipaggiamento	Всё снаряжение	Tüm Ekipmanlar
+118	장비의 소환 정보는 소수점 네번째 자리까지 표시합니다.표시하지 않은 자리는 버림 처리하여 표시하므로, 확률의 합은 100%가 아닐 수 있습니다.	Gear summon rates are displayed to four decimal places. Extra digits are dropped, so the displayed rates may not add up to 100%.	装備の召喚確率は小数点以下第4位まで表示し、第5位以降は切り捨てています。そのため、表示される確率の合計が100％にならない場合があります。	Die Beschwörungsraten für Ausrüstung werden mit vier Nachkommastellen angezeigt. Weitere Stellen werden abgeschnitten, daher kann die Summe der angezeigten Raten von 100 % abweichen.	Les taux d’invocation des équipements sont affichés avec quatre décimales. Les décimales suivantes sont tronquées, si bien que le total affiché peut différer de 100 %.	Las probabilidades de invocar equipo se muestran con cuatro decimales. Los decimales restantes se truncan, por lo que la suma de las probabilidades mostradas puede no ser del 100 %.	As chances de invocação de equipamentos são exibidas com quatro casas decimais. As casas seguintes são descartadas, então a soma das chances exibidas pode não ser de 100%.	Le probabilità di evocazione dell’equipaggiamento sono mostrate con quattro cifre decimali. Le cifre successive vengono troncate, quindi la somma delle probabilità mostrate potrebbe non essere pari al 100%.	Вероятности призыва снаряжения отображаются с четырьмя знаками после запятой. Остальные знаки отбрасываются, поэтому сумма показанных вероятностей может отличаться от 100%.	Ekipman çağırma olasılıkları virgülden sonra dört basamakla gösterilir. Sonraki basamaklar atıldığı için gösterilen olasılıkların toplamı %100 olmayabilir.
+119	건너뛰기	Skip	スキップ	Überspringen	Passer	Omitir	Pular	Salta	Пропустить	Atla
+120	아래 옵션 중 {0}개가 부여됩니다.	The item gains {0} of the bonuses below.	以下の効果のうち{0}個が付与されます。	Der Gegenstand erhält {0} der folgenden Boni.	L’objet reçoit {0} des bonus ci-dessous.	El objeto obtiene {0} de las bonificaciones que aparecen a continuación.	O item recebe {0} dos bônus abaixo.	L’oggetto ottiene {0} dei seguenti bonus.	Количество бонусов из списка ниже, которые получит предмет: {0}.	Eşya aşağıdaki bonuslardan {0} tanesini kazanır.
+150	오프라인 보상	Offline Rewards	オフライン報酬	Offline-Belohnungen	Récompenses hors ligne	Recompensas sin conexión	Recompensas offline	Ricompense offline	Офлайн-награды	Çevrimdışı Ödüller
+151	수집 시간	Time Accrued	報酬の蓄積時間	Sammeldauer	Durée d’accumulation	Tiempo de acumulación	Tempo de acúmulo	Tempo di accumulo	Время накопления	Birikim Süresi
+152	최대	Max	最大	Max.	Max.	Máx.	Máx.	Max	Макс.	Maks.
+153	수령	Claim	受け取る	Abholen	Récupérer	Reclamar	Resgatar	Riscatta	Забрать	Al
+154	초	s	秒	Sek.	s	s	s	s	с	sn
+155	분	m	分	Min.	min	min	min	min	мин	dk
+1000	마른나무 지팡이	Withered Wood Staff	枯れ木の杖	Dürrholzstab	Bâton de bois mort	Bastón de madera seca	Cajado de madeira seca	Bastone di legno secco	Посох из сухого дерева	Kuru Dal Asası
+1001	견습 지팡이	Apprentice’s Staff	見習いの杖	Lehrlingsstab	Bâton d’apprenti	Bastón de aprendiz	Cajado de aprendiz	Bastone dell’apprendista	Посох ученика	Çırak Asası
+1002	새벽이슬 지팡이	Dawndew Staff	朝露の杖	Morgentaustab	Bâton de rosée	Bastón del rocío del alba	Cajado do orvalho da aurora	Bastone della rugiada	Посох утренней росы	Şafak Çiyi Asası
+1003	태엽술사의 지팡이	Clockwork Mage’s Staff	絡繰術師の杖	Uhrwerkstab	Bâton du mage horloger	Bastón del mago de engranajes	Cajado do mago relojoeiro	Bastone del mago orologiaio	Посох часовщика-чародея	Çark Büyücüsü Asası
+1004	백진주 지팡이	White Pearl Staff	白真珠の杖	Perlenstab	Bâton de perle blanche	Bastón de perla blanca	Cajado de pérola branca	Bastone di perla bianca	Посох белой жемчужины	Beyaz İnci Asası
+1005	백골 지팡이	Bleached Bone Staff	白骨の杖	Bleichknochenstab	Bâton d’os blanchi	Bastón de hueso blanco	Cajado de osso branco	Bastone d’osso sbiancato	Посох из белой кости	Ak Kemik Asası
+1006	태양고리 지팡이	Sunring Staff	太陽輪の杖	Sonnenringstab	Bâton du cercle solaire	Bastón del aro solar	Cajado do anel solar	Bastone dell’anello solare	Посох солнечного кольца	Güneş Halkası Asası
+1007	핏불꽃 지팡이	Bloodflame Staff	血炎の杖	Blutflammenstab	Bâton de la flamme sanglante	Bastón de la llama de sangre	Cajado da chama sangrenta	Bastone della fiamma di sangue	Посох кровавого пламени	Kan Alevi Asası
+1008	청금석 지팡이	Lapis Lazuli Staff	瑠璃の杖	Lapislazulistab	Bâton de lapis-lazuli	Bastón de lapislázuli	Cajado de lápis-lazúli	Bastone di lapislazzuli	Посох из лазурита	Lacivert Taş Asası
+1009	가시덩굴 지팡이	Thornvine Staff	茨の杖	Dornrankenstab	Bâton de ronce	Bastón de zarzas	Cajado de espinheiro	Bastone di rovi	Посох терновой лозы	Dikenli Sarmaşık Asası
+1010	오색 지팡이	Prismatic Staff	五彩の杖	Prismenstab	Bâton prismatique	Bastón prismático	Cajado prismático	Bastone prismatico	Посох призмы	Prizma Asası
+1011	숲의 지팡이	Woodland Staff	森の杖	Waldstab	Bâton de la forêt	Bastón del bosque	Cajado da floresta	Bastone del bosco	Посох леса	Orman Asası
+1012	파도술사의 지팡이	Tidecaller’s Staff	波使いの杖	Gezeitenruferstab	Bâton du maître des marées	Bastón del invocador de mareas	Cajado do mestre das marés	Bastone del signore delle maree	Посох заклинателя приливов	Dalga Büyücüsü Asası
+1013	샘물의 지팡이	Wellspring Staff	泉の杖	Quellstab	Bâton de la source	Bastón del manantial	Cajado da nascente	Bastone della sorgente	Посох родника	Pınar Asası
+1014	녹수정 지팡이	Green Crystal Staff	緑水晶の杖	Grünkristallstab	Bâton de cristal vert	Bastón de cristal verde	Cajado de cristal verde	Bastone di cristallo verde	Посох зелёного кристалла	Yeşil Kristal Asası
+1015	초승달 지팡이	Crescent Staff	三日月の杖	Mondsichelstab	Bâton du croissant de lune	Bastón de la luna creciente	Cajado da lua crescente	Bastone della luna crescente	Посох лунного серпа	Hilal Asası
+1016	요정의 지팡이	Faerie Staff	妖精の杖	Feenstab	Bâton des fées	Bastón de las hadas	Cajado das fadas	Bastone delle fate	Посох фей	Peri Asası
+1017	핏빛 지팡이	Crimson Staff	深紅の杖	Karmesinstab	Bâton cramoisi	Bastón carmesí	Cajado carmesim	Bastone cremisi	Посох багрянца	Kızıl Asası
+1018	은고리 지팡이	Silver Ring Staff	銀輪の杖	Silberringstab	Bâton de l’anneau d’argent	Bastón del aro de plata	Cajado do anel de prata	Bastone dell’anello d’argento	Посох серебряного кольца	Gümüş Halka Asası
+1019	고목지기의 지팡이	Ancient Grovekeeper’s Staff	古樹の守り手の杖	Stab des Althüters	Bâton du gardien des arbres anciens	Bastón del guardián del árbol anciano	Cajado do guardião da árvore ancestral	Bastone del custode dell’albero antico	Посох хранителя древнего древа	Kadim Ağaç Muhafızının Asası
+1100	녹옥 완드	Emerald Wand	翠玉のワンド	Smaragdzauberstab	Baguette d’émeraude	Varita de esmeralda	Varinha de esmeralda	Bacchetta di smeraldo	Жезл изумруда	Zümrüt Çubuğu
+1101	사파이어 완드	Sapphire Wand	サファイアのワンド	Saphirzauberstab	Baguette de saphir	Varita de zafiro	Varinha de safira	Bacchetta di zaffiro	Жезл сапфира	Safir Çubuğu
+1102	서릿발 완드	Frostspike Wand	霜柱のワンド	Frostdornzauberstab	Baguette de givre	Varita de espina de escarcha	Varinha de espinho de geada	Bacchetta di spina gelida	Жезл ледяного шипа	Kırağı Dikeni Çubuğu
+1103	들꽃 완드	Wildflower Wand	野花のワンド	Wildblumenzauberstab	Baguette de fleurs sauvages	Varita de flores silvestres	Varinha de flores silvestres	Bacchetta di fiori selvatici	Жезл полевых цветов	Kır Çiçeği Çubuğu
+1104	호박석 완드	Amber Wand	琥珀のワンド	Bernsteinzauberstab	Baguette d’ambre	Varita de ámbar	Varinha de âmbar	Bacchetta d’ambra	Жезл янтаря	Kehribar Çubuğu
+1105	나무뿌리 완드	Tree Root Wand	木の根のワンド	Wurzelzauberstab	Baguette de racine	Varita de raíz	Varinha de raiz	Bacchetta di radice	Жезл из корня	Ağaç Kökü Çubuğu
+1106	십자 완드	Cross Wand	十字のワンド	Kreuzzauberstab	Baguette à croix	Varita de la cruz	Varinha da cruz	Bacchetta della croce	Жезл креста	Haç Çubuğu
+1107	외눈 완드	One-Eyed Wand	一つ目のワンド	Einaugenzauberstab	Baguette à l’œil unique	Varita del ojo único	Varinha do olho único	Bacchetta dell’occhio unico	Жезл одного ока	Tek Göz Çubuğu
+1108	수정 완드	Crystal Wand	水晶のワンド	Kristallzauberstab	Baguette de cristal	Varita de cristal	Varinha de cristal	Bacchetta di cristallo	Жезл из хрусталя	Kristal Çubuğu
+1109	수련 완드	Training Wand	修練のワンド	Übungszauberstab	Baguette d’entraînement	Varita de entrenamiento	Varinha de treino	Bacchetta da addestramento	Жезл для тренировок	Eğitim Çubuğu
+1110	루비 완드	Ruby Wand	ルビーのワンド	Rubinzauberstab	Baguette de rubis	Varita de rubí	Varinha de rubi	Bacchetta di rubino	Жезл рубина	Yakut Çubuğu
+1111	피가시 완드	Bloodthorn Wand	血棘のワンド	Blutdornzauberstab	Baguette d’épine sanglante	Varita de espina sangrienta	Varinha de espinho sangrento	Bacchetta di spina sanguigna	Жезл кровавого шипа	Kan Dikeni Çubuğu
+1112	달그림자 완드	Moonshadow Wand	月影のワンド	Mondschattenzauberstab	Baguette de l’ombre lunaire	Varita de la sombra lunar	Varinha da sombra lunar	Bacchetta dell’ombra lunare	Жезл лунной тени	Ay Gölgesi Çubuğu
+1113	비취 완드	Jade Wand	翡翠のワンド	Nephritzauberstab	Baguette de jade	Varita de jade	Varinha de jade	Bacchetta di giada	Жезл из нефрита	Yeşim Çubuğu
+1114	유령 완드	Spectral Wand	亡霊のワンド	Geisterzauberstab	Baguette spectrale	Varita espectral	Varinha espectral	Bacchetta spettrale	Жезл призрака	Hayalet Çubuğu
+1115	햇살 완드	Sunbeam Wand	陽光のワンド	Sonnenstrahlzauberstab	Baguette de rayon solaire	Varita del rayo de sol	Varinha do raio de sol	Bacchetta del raggio di sole	Жезл солнечного луча	Güneş Işını Çubuğu
+1116	초승달 완드	Crescent Wand	三日月のワンド	Mondsichelzauberstab	Baguette du croissant de lune	Varita de la luna creciente	Varinha da lua crescente	Bacchetta della luna crescente	Жезл лунного серпа	Hilal Çubuğu
+1117	새잎 완드	Newleaf Wand	若葉のワンド	Frischblattzauberstab	Baguette de jeune feuille	Varita del brote	Varinha do broto	Bacchetta del germoglio	Жезл молодого листа	Taze Yaprak Çubuğu
+1118	황금별 완드	Golden Star Wand	金星のワンド	Goldsternzauberstab	Baguette de l’étoile dorée	Varita de la estrella dorada	Varinha da estrela dourada	Bacchetta della stella dorata	Жезл золотой звезды	Altın Yıldız Çubuğu
+1119	룬 완드	Runic Wand	ルーンのワンド	Runenzauberstab	Baguette runique	Varita rúnica	Varinha rúnica	Bacchetta runica	Жезл рун	Rün Çubuğu
+1200	견습생의 조끼	Apprentice’s Vest	見習いのベスト	Lehrlingsweste	Gilet d’apprenti	Chaleco de aprendiz	Colete de aprendiz	Gilet dell’apprendista	Жилет ученика	Çırak Yeleği
+1201	평민의 셔츠	Commoner’s Shirt	平民のシャツ	Hemd des einfachen Volks	Chemise de roturier	Camisa de plebeyo	Camisa de plebeu	Camicia da popolano	Рубаха простолюдина	Halk Gömleği
+1202	대장장이의 앞치마	Blacksmith’s Apron	鍛冶師の前掛け	Schmiedeschürze	Tablier de forgeron	Delantal de herrero	Avental de ferreiro	Grembiule da fabbro	Фартук кузнеца	Demirci Önlüğü
+1203	목동의 가죽옷	Shepherd’s Leathers	羊飼いの革服	Lederwams des Hirten	Tenue de berger en cuir	Atuendo de pastor en cuero	Traje de couro do pastor	Veste di cuoio del pastore	Кожанка пастуха	Çobanın Deri Giysisi
+1204	이끼빛 망토	Mossgreen Cloak	苔色のマント	Moosgrünumhang	Cape vert mousse	Capa verde musgo	Capa verde-musgo	Mantello verde muschio	Плащ цвета мха	Yosun Yeşili Pelerini
+1205	가죽 조끼	Leather Vest	革のベスト	Lederweste	Gilet en cuir	Chaleco de cuero	Colete de couro	Gilet di cuoio	Жилет из кожи	Deri Yelek
+1206	유랑자의 외투	Wayfarer’s Coat	旅人のコート	Wandermantel	Manteau de voyageur	Abrigo de viajero	Casaco de viajante	Cappotto del viandante	Пальто путника	Gezgin Paltosu
+1207	누비 조끼	Quilted Vest	キルティングのベスト	Steppweste	Gilet matelassé	Chaleco acolchado	Colete acolchoado	Gilet trapuntato	Жилет стёганый	Kapitone Yelek
+1208	민병대 갑옷	Militia Armor	民兵の鎧	Milizrüstung	Armure de milicien	Armadura de miliciano	Armadura da milícia	Armatura della milizia	Доспех ополченца	Milis Zırhı
+1209	숲지기 외투	Forest Warden’s Coat	森番のコート	Waldhütermantel	Manteau du garde forestier	Abrigo del guardabosques	Casaco do guardião da floresta	Cappotto del guardaboschi	Пальто лесничего	Orman Muhafızı Paltosu
+1210	사제의 로브	Priest’s Robe	司祭のローブ	Priesterrobe	Robe de prêtre	Túnica de sacerdote	Túnica de sacerdote	Veste del sacerdote	Одеяние жреца	Rahip Cübbesi
+1211	달빛 어깨망토	Moonlit Mantlet	月光の肩掛け	Schulterumhang des Mondlichts	Pèlerine au clair de lune	Esclavina de luz lunar	Murça do luar	Mantellina del chiaro di luna	Лунная пелерина	Ay Işığı Omuzluğu
+1212	사슬 갑옷	Chainmail	鎖かたびら	Kettenhemd	Cotte de mailles	Cota de malla	Cota de malha	Cotta di maglia	Кольчуга	Zincir Zırh
+1213	은빛 경갑	Silver Light Armor	銀の軽鎧	Leichte Silberrüstung	Armure légère d’argent	Armadura ligera de plata	Armadura leve de prata	Armatura leggera d’argento	Лёгкий серебряный доспех	Gümüş Hafif Zırh
+1214	비늘 갑옷	Scale Armor	鱗の鎧	Schuppenrüstung	Armure d’écailles	Armadura de escamas	Armadura de escamas	Armatura a scaglie	Доспех из чешуи	Pul Zırhı
+1215	철판 흉갑	Iron Breastplate	鉄板の胸当て	Eisenbrustplatte	Cuirasse en plaques de fer	Coraza de placas de hierro	Peitoral de placas de ferro	Corazza a piastre di ferro	Кираса из железных пластин	Demir Plaka Göğüslük
+1216	사냥꾼의 어깨망토	Hunter’s Mantlet	狩人の肩掛け	Schulterumhang des Jägers	Pèlerine de chasseur	Esclavina de cazador	Murça do caçador	Mantellina del cacciatore	Пелерина охотника	Avcı Omuzluğu
+1217	근위병 갑옷	Royal Guard Armor	近衛兵の鎧	Garderüstung	Armure de la garde royale	Armadura de la guardia real	Armadura da guarda real	Armatura della guardia reale	Доспех королевского гвардейца	Kraliyet Muhafızı Zırhı
+1218	은빛 판금	Silver Plate Armor	銀の板金鎧	Silberplattenrüstung	Armure de plates d’argent	Armadura de placas de plata	Armadura de placas de prata	Armatura a piastre d’argento	Серебряный латный доспех	Gümüş Plaka Zırh
+1219	변방 경갑	Frontier Light Armor	辺境の軽鎧	Leichte Grenzlandrüstung	Armure légère des marches	Armadura ligera de frontera	Armadura leve da fronteira	Armatura leggera di frontiera	Лёгкий доспех пограничья	Hudut Hafif Zırhı
+1220	황금 갑옷	Golden Armor	黄金の鎧	Goldrüstung	Armure d’or	Armadura de oro	Armadura de ouro	Armatura d’oro	Доспех из золота	Altın Zırhı
+1221	흑철 갑옷	Blackiron Armor	黒鉄の鎧	Schwarzeisenrüstung	Armure de fer noir	Armadura de hierro negro	Armadura de ferro negro	Armatura di ferro nero	Доспех из чёрного железа	Kara Demir Zırhı
+1222	표범 외투	Leopardhide Coat	豹皮のコート	Leopardenfellmantel	Manteau en peau de léopard	Abrigo de piel de leopardo	Casaco de pele de leopardo	Cappotto di pelle di leopardo	Пальто из шкуры леопарда	Leopar Postu Paltosu
+1223	강변 경비대의 갑옷	Riverwatch Armor	川辺の衛兵の鎧	Flusswachtrüstung	Armure de la garde du fleuve	Armadura de la guardia fluvial	Armadura da guarda do rio	Armatura della guardia fluviale	Доспех речной стражи	Nehir Muhafızı Zırhı
+1224	양털 외투	Wool Coat	羊毛のコート	Wollmantel	Manteau de laine	Abrigo de lana	Casaco de lã	Cappotto di lana	Пальто из шерсти	Yün Palto
+1225	매의 경갑	Falcon Light Armor	隼の軽鎧	Leichte Falkenrüstung	Armure légère du faucon	Armadura ligera del halcón	Armadura leve do falcão	Armatura leggera del falco	Лёгкий доспех сокола	Şahin Hafif Zırhı
+1226	수호자의 로브	Guardian’s Robe	守護者のローブ	Hüterrobe	Robe du gardien	Túnica del guardián	Túnica do guardião	Veste del custode	Одеяние хранителя	Koruyucu Cübbesi
+1227	밤길의 외투	Nightwalker’s Coat	夜歩きのコート	Nachtwanderermantel	Manteau du marcheur nocturne	Abrigo del caminante nocturno	Casaco do andarilho noturno	Cappotto del viandante notturno	Пальто ночного странника	Gece Gezgini Paltosu
+1228	정찰병의 어깨망토	Scout’s Mantlet	斥候の肩掛け	Schulterumhang des Spähers	Pèlerine d’éclaireur	Esclavina de explorador	Murça do batedor	Mantellina dell’esploratore	Пелерина разведчика	Gözcü Omuzluğu
+1229	가죽깃 조끼	Leather-Collared Vest	革襟のベスト	Lederkragenweste	Gilet à col de cuir	Chaleco con cuello de cuero	Colete com gola de couro	Gilet con colletto di cuoio	Жилет с кожаным воротником	Deri Yakalı Yelek
+1230	청람 갑옷	Deep Azure Armor	蒼藍の鎧	Azurrüstung	Armure d’azur profond	Armadura azul intenso	Armadura azul profundo	Armatura azzurra	Доспех глубокой лазури	Gökmavisi Zırhı
+1231	흑금 예복	Black-and-Gold Regalia	黒金の礼装	Schwarzgoldener Ornat	Parure noire et or	Atuendo de gala negro y dorado	Traje de gala negro e dourado	Paramento nero e oro	Чёрно-золотое облачение	Siyah Altın Tören Giysisi
+1232	황실의 어깨망토	Imperial Mantlet	皇室の肩掛け	Kaiserlicher Schulterumhang	Pèlerine impériale	Esclavina imperial	Murça imperial	Mantellina imperiale	Императорская пелерина	İmparatorluk Omuzluğu
+1233	사냥꾼 조끼	Hunter’s Vest	狩人のベスト	Jägerweste	Gilet de chasseur	Chaleco de cazador	Colete do caçador	Gilet del cacciatore	Жилет охотника	Avcı Yeleği
+1234	푸른 조끼	Blue Vest	青のベスト	Blaue Weste	Gilet bleu	Chaleco azul	Colete azul	Gilet blu	Синий жилет	Mavi Yelek
+1235	용병의 철갑옷	Mercenary’s Ironplate	傭兵の鉄の鎧	Eisenrüstung des Söldners	Armure de mercenaire en fer	Armadura de hierro del mercenario	Armadura de ferro do mercenário	Armatura di ferro del mercenario	Железный доспех наёмника	Paralı Askerin Demir Zırhı
+1236	수호자의 갑옷	Guardian’s Armor	守護者の鎧	Hüterrüstung	Armure du gardien	Armadura del guardián	Armadura do guardião	Armatura del custode	Доспех хранителя	Koruyucu Zırhı
+1237	방랑자의 갑옷	Wanderer’s Armor	放浪者の鎧	Wandererrüstung	Armure du vagabond	Armadura del errante	Armadura do andarilho	Armatura del vagabondo	Доспех странника	Avare Zırhı
+1238	초승달 갑옷	Crescent Armor	三日月の鎧	Mondsichelrüstung	Armure du croissant de lune	Armadura de la luna creciente	Armadura da lua crescente	Armatura della luna crescente	Доспех лунного серпа	Hilal Zırhı
+1239	자수정 갑옷	Amethyst Armor	アメジストの鎧	Amethystrüstung	Armure d’améthyste	Armadura de amatista	Armadura de ametista	Armatura di ametista	Доспех из аметиста	Ametist Zırhı
+1300	나그네의 챙모자	Wayfarer’s Brimmed Hat	旅人のつば広の帽子	Wanderhut	Chapeau de voyageur à larges bords	Sombrero de ala ancha del viajero	Chapéu de aba larga do viajante	Cappello a tesa da viandante	Шляпа путника с полями	Gezginin Geniş Kenarlı Şapkası
+1301	광부의 모자	Miner’s Hat	鉱夫の帽子	Bergmannshut	Chapeau de mineur	Sombrero de minero	Chapéu de mineiro	Cappello da minatore	Шляпа шахтёра	Madenci Şapkası
+1302	뼈가시 왕관	Bonespike Crown	骨棘の冠	Knochendornkrone	Couronne d’épines d’os	Corona de púas de hueso	Coroa de espinhos de osso	Corona di spine d’osso	Корона из костяных шипов	Kemik Dikeni Tacı
+1303	검은 모자	Black Hat	黒の帽子	Schwarzer Hut	Chapeau noir	Sombrero negro	Chapéu preto	Cappello nero	Чёрная шляпа	Siyah Şapka
+1304	목동의 챙모자	Shepherd’s Brimmed Hat	羊飼いのつば広の帽子	Hirtenhut	Chapeau de berger à larges bords	Sombrero de ala ancha del pastor	Chapéu de aba larga do pastor	Cappello a tesa da pastore	Шляпа пастуха с полями	Çobanın Geniş Kenarlı Şapkası
+1305	붉은 두건	Scarlet Hood	緋色のフード	Scharlachrote Kapuze	Capuche écarlate	Capucha escarlata	Capuz escarlate	Cappuccio scarlatto	Алый капюшон	Kızıl Başlık
+1306	수련생의 머리띠	Trainee’s Headband	修練生の鉢巻き	Stirnband des Schülers	Bandeau d’aspirant	Cinta de aspirante	Faixa de aprendiz	Fascia dell’allievo	Повязка ученика	Talebe Alınlığı
+1307	푸른 마법모	Blue Wizard Hat	青い魔法帽	Blauer Zauberhut	Chapeau de mage bleu	Sombrero azul de mago	Chapéu azul de mago	Cappello blu da mago	Синяя шляпа мага	Mavi Büyücü Şapkası
+1308	견습생의 각모	Apprentice’s Square Cap	見習いの角帽	Eckhut des Lehrlings	Coiffe carrée d’apprenti	Birrete de aprendiz	Barrete de aprendiz	Berretto quadrato dell’apprendista	Академическая шапочка ученика	Çırak Kepleri
+1309	새잎 챙모자	Newleaf Brimmed Hat	若葉のつば広の帽子	Frischblatthut	Chapeau Feuille-Neuve	Sombrero de ala ancha del brote	Chapéu de aba larga do broto	Cappello a tesa del germoglio	Шляпа с полями из молодой листвы	Taze Yaprak Şapkası
+1310	황동 투구	Brass Helm	真鍮の兜	Messinghelm	Heaume de laiton	Yelmo de latón	Elmo de latão	Elmo d’ottone	Шлем из латуни	Pirinç Miğferi
+1311	종지기의 모자	Bellkeeper’s Hat	鐘守の帽子	Glöcknerhut	Chapeau de sonneur	Sombrero del campanero	Chapéu do sineiro	Cappello del campanaro	Шляпа звонаря	Çancı Şapkası
+1312	전사의 가죽모	Warrior’s Leather Cap	戦士の革帽	Lederkappe des Kriegers	Coiffe de cuir du guerrier	Gorro de cuero del guerrero	Gorro de couro do guerreiro	Berretto di cuoio del guerriero	Кожаная шапка воина	Savaşçı Deri Başlığı
+1313	경비대 모자	Watchman’s Hat	衛兵の帽子	Wachhut	Chapeau de garde	Sombrero de guardia	Chapéu da guarda	Cappello della guardia	Шляпа стражника	Muhafız Şapkası
+1314	십자 사제관	Cross Mitre	十字の司祭帽	Kreuzmitra	Mitre à croix	Mitra de la cruz	Mitra da cruz	Mitra della croce	Митра с крестом	Haçlı Ruhban Başlığı
+1315	은회색 모자	Silvergray Hat	銀灰色の帽子	Silbergrauer Hut	Chapeau gris argenté	Sombrero gris plateado	Chapéu cinza-prateado	Cappello grigio argento	Серебристо-серая шляпа	Gümüş Gri Şapka
+1316	보병 투구	Infantry Helm	歩兵の兜	Infanteriehelm	Heaume de fantassin	Yelmo de infantería	Elmo de infantaria	Elmo da fante	Шлем пехотинца	Piyade Miğferi
+1317	들소 가면	Bison Mask	野牛の仮面	Bisonmaske	Masque de bison	Máscara de bisonte	Máscara de bisão	Maschera del bisonte	Маска бизона	Bizon Maskesi
+1318	은빛 투구	Silver Helm	銀の兜	Silberhelm	Heaume d’argent	Yelmo de plata	Elmo de prata	Elmo d’argento	Шлем из серебра	Gümüş Miğferi
+1319	매의 투구	Falcon Helm	隼の兜	Falkenhelm	Heaume du faucon	Yelmo del halcón	Elmo do falcão	Elmo del falco	Шлем сокола	Şahin Miğferi
+1320	밤길의 두건	Nightwalker’s Hood	夜歩きのフード	Nachtwandererkapuze	Capuche du marcheur nocturne	Capucha del caminante nocturno	Capuz do andarilho noturno	Cappuccio del viandante notturno	Капюшон ночного странника	Gece Gezgini Başlığı
+1321	산양뿔 투구	Goathorn Helm	山羊角の兜	Ziegenhornhelm	Heaume aux cornes de chèvre	Yelmo de cuernos de cabra	Elmo de chifres de bode	Elmo con corna di capra	Шлем с козьими рогами	Keçi Boynuzu Miğferi
+1322	황동테 철모	Brass-Rimmed Iron Helm	真鍮縁の鉄兜	Eisenhelm mit Messingrand	Heaume de fer cerclé de laiton	Yelmo de hierro ribeteado en latón	Elmo de ferro com aro de latão	Elmo di ferro bordato d’ottone	Железный шлем с латунным ободом	Pirinç Çerçeveli Demir Miğfer
+1323	흰뿔 투구	Whitehorn Helm	白角の兜	Weißhornhelm	Heaume à cornes blanches	Yelmo de cuernos blancos	Elmo de chifres brancos	Elmo con corna bianche	Шлем с белыми рогами	Ak Boynuz Miğferi
+1324	하늘빛 투구	Skyblue Helm	空色の兜	Himmelblauer Helm	Heaume bleu ciel	Yelmo azul celeste	Elmo azul-celeste	Elmo celeste	Небесно-голубой шлем	Gök Mavisi Miğfer
+1325	핏빛 투구	Crimson Helm	深紅の兜	Karmesinhelm	Heaume cramoisi	Yelmo carmesí	Elmo carmesim	Elmo cremisi	Шлем багрянца	Kızıl Miğferi
+1326	붉은 매 투구	Red Falcon Helm	紅隼の兜	Helm des roten Falken	Heaume du faucon rouge	Yelmo del halcón rojo	Elmo do falcão vermelho	Elmo del falco rosso	Шлем красного сокола	Kızıl Şahin Miğferi
+1327	요정 왕관	Faerie Crown	妖精の冠	Feenkrone	Couronne des fées	Corona de las hadas	Coroa das fadas	Corona delle fate	Корона фей	Peri Tacı
+1328	청람 투구	Deep Azure Helm	蒼藍の兜	Azurhelm	Heaume d’azur profond	Yelmo azul intenso	Elmo azul profundo	Elmo azzurro	Шлем глубокой лазури	Gökmavisi Miğferi
+1329	상어 투구	Shark Helm	鮫の兜	Haihelm	Heaume du requin	Yelmo del tiburón	Elmo do tubarão	Elmo dello squalo	Шлем акулы	Köpekbalığı Miğferi
+1330	황금 매 투구	Golden Falcon Helm	黄金の隼の兜	Goldfalkenhelm	Heaume du faucon d’or	Yelmo del halcón dorado	Elmo do falcão dourado	Elmo del falco dorato	Шлем золотого сокола	Altın Şahin Miğferi
+1331	태양 투구	Sun Helm	太陽の兜	Sonnenhelm	Heaume du soleil	Yelmo del sol	Elmo do sol	Elmo del sole	Шлем солнца	Güneş Miğferi
+1332	자줏빛 투구	Purple Helm	赤紫の兜	Purpurroter Helm	Heaume pourpre	Yelmo púrpura	Elmo púrpura	Elmo porpora	Пурпурный шлем	Erguvani Miğfer
+1333	숲 마법모	Forest Wizard Hat	森の魔法帽	Waldzauberhut	Chapeau de mage sylvestre	Sombrero de mago del bosque	Chapéu de mago da floresta	Cappello del mago del bosco	Шляпа лесного мага	Orman Büyücüsü Şapkası
+1334	불꽃 왕관	Flame Crown	炎の冠	Flammenkrone	Couronne de flammes	Corona de llamas	Coroa de chamas	Corona di fiamme	Корона пламени	Alev Tacı
+1335	황금 왕관	Golden Crown	黄金の冠	Goldkrone	Couronne d’or	Corona de oro	Coroa de ouro	Corona d’oro	Корона из золота	Altın Tacı
+1336	검투사 투구	Gladiator’s Helm	剣闘士の兜	Gladiatorenhelm	Heaume de gladiateur	Yelmo de gladiador	Elmo de gladiador	Elmo da gladiatore	Шлем гладиатора	Gladyatör Miğferi
+1337	뼈매의 투구	Bone Falcon Helm	骨隼の兜	Knochenfalkenhelm	Heaume du faucon d’os	Yelmo del halcón de hueso	Elmo do falcão de osso	Elmo del falco d’ossa	Шлем костяного сокола	Kemik Şahin Miğferi
+1338	개구리 모자	Frog Hat	カエルの帽子	Froschhut	Chapeau grenouille	Sombrero de rana	Chapéu de sapo	Cappello da rana	Шляпа лягушки	Kurbağa Şapkası
+1339	철가면	Iron Mask	鉄の仮面	Eisenmaske	Masque de fer	Máscara de hierro	Máscara de ferro	Maschera di ferro	Маска из железа	Demir Maskesi
+1340	붉은 볏 투구	Redcrest Helm	赤い飾り羽根の兜	Rotkammhelm	Heaume à crête rouge	Yelmo de cresta roja	Elmo de crista vermelha	Elmo con cimiero rosso	Шлем с красным гребнем	Kızıl Sorguç Miğferi
+1341	해적의 두건	Pirate’s Hood	海賊のフード	Piratenkapuze	Capuche de pirate	Capucha de pirata	Capuz de pirata	Cappuccio da pirata	Капюшон пирата	Korsan Başlığı
+1342	항해사의 챙모자	Navigator’s Brimmed Hat	航海士のつば広の帽子	Navigatorenhut	Chapeau de navigateur à larges bords	Sombrero de ala ancha del navegante	Chapéu de aba larga do navegador	Cappello a tesa del navigatore	Шляпа штурмана с полями	Denizcinin Geniş Kenarlı Şapkası
+1343	검은 털모자	Black Fur Cap	黒い毛皮帽	Schwarze Pelzmütze	Bonnet de fourrure noire	Gorro de piel negra	Gorro de pele preta	Berretto di pelliccia nera	Чёрная меховая шапка	Siyah Kürk Bere
+1344	황동 철모	Brass-Clad Iron Helm	真鍮張りの鉄兜	Messingbeschlagener Eisenhelm	Heaume de fer plaqué de laiton	Yelmo de hierro revestido de latón	Elmo de ferro revestido de latão	Elmo di ferro rivestito d’ottone	Железный шлем с латунной отделкой	Pirinç Kaplı Demir Miğfer
+1345	금빛 뿔투구	Gilded Horned Helm	金色の角の兜	Vergoldeter Hornhelm	Heaume cornu et doré	Yelmo dorado con cuernos	Elmo dourado com chifres	Elmo dorato con corna	Позолоченный рогатый шлем	Yaldızlı Boynuzlu Miğfer
+1346	서리 왕관	Frost Crown	霜の冠	Frostkrone	Couronne de givre	Corona de escarcha	Coroa de geada	Corona di brina	Корона инея	Kırağı Tacı
+1347	황소 투구	Bull Helm	雄牛の兜	Stierhelm	Heaume du taureau	Yelmo del toro	Elmo do touro	Elmo del toro	Шлем быка	Boğa Miğferi
+1348	파수꾼 투구	Sentinel’s Helm	番人の兜	Wächterhelm	Heaume de sentinelle	Yelmo del centinela	Elmo da sentinela	Elmo della sentinella	Шлем дозорного	Nöbetçi Miğferi
+1349	남색 투구	Indigo Helm	藍色の兜	Indigoblauer Helm	Heaume indigo	Yelmo añil	Elmo índigo	Elmo indaco	Шлем цвета индиго	Lacivert Miğfer
+1350	사냥꾼 투구	Hunter’s Helm	狩人の兜	Jägerhelm	Heaume de chasseur	Yelmo del cazador	Elmo do caçador	Elmo del cacciatore	Шлем охотника	Avcı Miğferi
+1351	쌍뿔 철투구	Twin-Horn Iron Helm	双角の鉄兜	Eisenhelm mit Doppelhorn	Heaume de fer à deux cornes	Yelmo de hierro de dos cuernos	Elmo de ferro com dois chifres	Elmo di ferro a due corna	Железный шлем с двумя рогами	Çift Boynuzlu Demir Miğfer
+1352	북풍의 방한모	Northwind Fur Cap	北風の防寒帽	Nordwind-Pelzmütze	Bonnet fourré du vent du nord	Gorro de piel del viento del norte	Gorro de pele do vento norte	Berretto di pelliccia del vento del nord	Меховая шапка северного ветра	Poyraz Kürk Beresi
+1353	판금 투구	Plate Helm	板金の兜	Plattenhelm	Heaume de plates	Yelmo de placas	Elmo de placas	Elmo a piastre	Шлем из пластин	Plaka Miğfer
+1354	해골 투구	Skull Helm	髑髏の兜	Schädelhelm	Heaume crâne	Yelmo de calavera	Elmo de caveira	Elmo del teschio	Шлем в виде черепа	Kafatası Miğferi
+1355	보랏빛 투구	Violet Helm	紫の兜	Violetter Helm	Heaume violet	Yelmo violeta	Elmo violeta	Elmo viola	Фиолетовый шлем	Mor Miğfer
+1356	금테 투구	Gold-Rimmed Helm	金縁の兜	Helm mit Goldrand	Heaume cerclé d’or	Yelmo con ribete de oro	Elmo com aro de ouro	Elmo bordato d’oro	Шлем с золотым ободом	Altın Çerçeveli Miğfer
+1357	모래바람 두건	Sandstorm Hood	砂嵐のフード	Sandsturmkapuze	Capuche de tempête de sable	Capucha de la tormenta de arena	Capuz da tempestade de areia	Cappuccio della tempesta di sabbia	Капюшон песчаной бури	Kum Fırtınası Başlığı
+1358	누비 두건	Quilted Hood	キルティングのフード	Steppkapuze	Capuche matelassée	Capucha acolchada	Capuz acolchoado	Cappuccio trapuntato	Стёганый капюшон	Kapitone Başlık
+1359	안개술사의 모자	Mistweaver’s Hat	霧使いの帽子	Nebelweberhut	Chapeau du tisseur de brume	Sombrero del tejedor de niebla	Chapéu do tecelão de névoa	Cappello del tessitore di nebbia	Шляпа ткача тумана	Sis Dokuyucusu Şapkası
+1400	농부의 신발	Farmer’s Shoes	農夫の靴	Bauernschuhe	Chaussures de fermier	Zapatos de granjero	Sapatos de fazendeiro	Scarpe del contadino	Башмаки фермера	Çiftçi Ayakkabısı
+1401	털가죽 장화	Fur-Lined Boots	毛皮のブーツ	Pelzstiefel	Bottes fourrées	Botas forradas de piel	Botas forradas de pele	Stivali foderati di pelliccia	Сапоги на меху	Kürklü Çizme
+1402	가죽 장화	Leather Boots	革のブーツ	Lederstiefel	Bottes en cuir	Botas de cuero	Botas de couro	Stivali di cuoio	Сапоги из кожи	Deri Çizme
+1403	회청색 덧신	Slate Overshoes	青灰色のオーバーシューズ	Blaugraue Überschuhe	Sur-chaussures bleu ardoise	Cubrezapatos gris azulado	Protetores de calçado azul-acinzentados	Sovrascarpe grigio-blu	Сине-серые галоши	Mavi Gri Galoş
+1404	광부의 장화	Miner’s Boots	鉱夫のブーツ	Bergmannsstiefel	Bottes de mineur	Botas de minero	Botas de mineiro	Stivali da minatore	Сапоги шахтёра	Madenci Çizmeleri
+1405	먹빛 장화	Inkblack Boots	墨色のブーツ	Tintenschwarze Stiefel	Bottes noir d’encre	Botas negras como la tinta	Botas negras como tinta	Stivali nero inchiostro	Чернильно-чёрные сапоги	Mürekkep Karası Çizme
+1406	황동 장화	Brass Boots	真鍮のブーツ	Messingstiefel	Bottes de laiton	Botas de latón	Botas de latão	Stivali d’ottone	Сапоги из латуни	Pirinç Çizmeleri
+1407	누비 장화	Quilted Boots	キルティングのブーツ	Steppstiefel	Bottes matelassées	Botas acolchadas	Botas acolchoadas	Stivali trapuntati	Стёганые сапоги	Kapitone Çizme
+1408	마녀의 장화	Witch’s Boots	魔女のブーツ	Hexenstiefel	Bottes de sorcière	Botas de bruja	Botas de bruxa	Stivali della strega	Сапоги ведьмы	Cadı Çizmeleri
+1409	장인의 장화	Artisan’s Boots	職人のブーツ	Handwerkerstiefel	Bottes d’artisan	Botas de artesano	Botas de artesão	Stivali dell’artigiano	Сапоги ремесленника	Zanaatkâr Çizmeleri
+1410	순례자 장화	Pilgrim’s Boots	巡礼者のブーツ	Pilgerstiefel	Bottes de pèlerin	Botas de peregrino	Botas de peregrino	Stivali del pellegrino	Сапоги паломника	Hacı Çizmeleri
+1411	비취빛 장화	Jadegreen Boots	翡翠色のブーツ	Jadegrüne Stiefel	Bottes vert jade	Botas verde jade	Botas verde-jade	Stivali verde giada	Сапоги цвета нефрита	Yeşim Yeşili Çizme
+1412	자줏빛 장화	Purple Boots	赤紫のブーツ	Purpurrote Stiefel	Bottes pourpres	Botas púrpuras	Botas púrpura	Stivali porpora	Пурпурные сапоги	Erguvani Çizme
+1413	황실 장화	Imperial Boots	皇室のブーツ	Kaiserstiefel	Bottes impériales	Botas imperiales	Botas imperiais	Stivali imperiali	Сапоги императора	İmparatorluk Çizmeleri
+1414	홍금 장화	Redgold Boots	紅金のブーツ	Rotgoldstiefel	Bottes d’or rouge	Botas de oro rojo	Botas de ouro vermelho	Stivali d’oro rosso	Сапоги из красного золота	Kızıl Altın Çizmeleri
+1415	대장간 작업화	Forgework Shoes	鍛冶場の作業靴	Schmiedeschuhe	Chaussures de forge	Zapatos de forja	Sapatos de forja	Scarpe da fucina	Кузнечные башмаки	Demirci İş Ayakkabısı
+1416	바람길의 장화	Windpath Boots	風の通り道のブーツ	Windpfadstiefel	Bottes du chemin des vents	Botas de la senda del viento	Botas da trilha dos ventos	Stivali del sentiero del vento	Сапоги пути ветра	Rüzgâr Yolu Çizmeleri
+1417	판금 장화	Plate Boots	板金のブーツ	Plattenstiefel	Bottes de plates	Botas de placas	Botas de placas	Stivali a piastre	Сапоги из пластин	Plaka Çizme
+1418	들소 장화	Bisonhide Boots	野牛革のブーツ	Bisonlederstiefel	Bottes en cuir de bison	Botas de piel de bisonte	Botas de couro de bisão	Stivali di pelle di bisonte	Сапоги из шкуры бизона	Bizon Derisi Çizmeleri
+1419	악마의 장화	Demon’s Boots	悪魔のブーツ	Dämonenstiefel	Bottes de démon	Botas del demonio	Botas do demônio	Stivali del demone	Сапоги демона	İblis Çizmeleri
+1500	황갈색 가죽띠	Tan Leather Belt	黄褐色の革のベルト	Hellbrauner Ledergürtel	Ceinture en cuir fauve	Cinturón de cuero tostado	Cinto de couro castanho-claro	Cintura di cuoio fulvo	Пояс из рыжеватой кожи	Taba Deri Kemer
+1501	풀잎 가죽띠	Grassleaf Leather Belt	草葉色の革のベルト	Grasgrüner Ledergürtel	Ceinture en cuir vert herbe	Cinturón de cuero verde hierba	Cinto de couro verde-relva	Cintura di cuoio verde erba	Пояс из травянисто-зелёной кожи	Çimen Yeşili Deri Kemer
+1502	고리 허리띠	Ring Belt	輪金具のベルト	Ringgürtel	Ceinture à anneaux	Cinturón de anillas	Cinto com argolas	Cintura ad anelli	Пояс с кольцами	Halka Kemeri
+1503	황동 허리띠	Brass Belt	真鍮のベルト	Messinggürtel	Ceinture de laiton	Cinturón de latón	Cinto de latão	Cintura d’ottone	Пояс из латуни	Pirinç Kemeri
+1504	은빛 허리띠	Silver Belt	銀のベルト	Silbergürtel	Ceinture d’argent	Cinturón de plata	Cinto de prata	Cintura d’argento	Пояс из серебра	Gümüş Kemeri
+1505	검은 가죽띠	Black Leather Belt	黒革のベルト	Schwarzer Ledergürtel	Ceinture en cuir noir	Cinturón de cuero negro	Cinto de couro preto	Cintura di cuoio nero	Пояс из чёрной кожи	Siyah Deri Kemer
+1506	붉은 가죽띠	Red Leather Belt	赤革のベルト	Roter Ledergürtel	Ceinture en cuir rouge	Cinturón de cuero rojo	Cinto de couro vermelho	Cintura di cuoio rosso	Пояс из красной кожи	Kırmızı Deri Kemer
+1507	은가면 허리띠	Silvermask Belt	銀仮面のベルト	Silbermaskengürtel	Ceinture du masque d’argent	Cinturón de la máscara de plata	Cinto da máscara de prata	Cintura della maschera d’argento	Пояс серебряной маски	Gümüş Maske Kemeri
+1508	용병의 허리띠	Mercenary’s Belt	傭兵のベルト	Söldnergürtel	Ceinture de mercenaire	Cinturón de mercenario	Cinto de mercenário	Cintura del mercenario	Пояс наёмника	Paralı Asker Kemeri
+1509	경비병의 허리띠	Guard’s Belt	衛兵のベルト	Wachgürtel	Ceinture de garde	Cinturón de guardia	Cinto da guarda	Cintura della guardia	Пояс стражника	Muhafız Kemeri
+1510	직조 가죽띠	Braided Leather Belt	編み革のベルト	Geflochtener Ledergürtel	Ceinture en cuir tressé	Cinturón de cuero trenzado	Cinto de couro trançado	Cintura di cuoio intrecciato	Пояс из плетёной кожи	Örgülü Deri Kemer
+1511	금빛 허리띠	Goldgleam Belt	金色のベルト	Goldglänzender Gürtel	Ceinture dorée	Cinturón dorado	Cinto dourado	Cintura dorata	Золотистый пояс	Altın Işıltılı Kemer
+1512	푸른 매듭띠	Blue Knot Belt	青結びのベルト	Gürtel mit blauem Knoten	Ceinture à nœud bleu	Cinturón de nudo azul	Cinto com nó azul	Cintura con nodo blu	Пояс с синим узлом	Mavi Düğümlü Kemer
+1513	검은 매듭띠	Black Knot Belt	黒結びのベルト	Gürtel mit schwarzem Knoten	Ceinture à nœud noir	Cinturón de nudo negro	Cinto com nó preto	Cintura con nodo nero	Пояс с чёрным узлом	Siyah Düğümlü Kemer
+1514	태양 허리띠	Sun Belt	太陽のベルト	Sonnengürtel	Ceinture du soleil	Cinturón del sol	Cinto do sol	Cintura del sole	Пояс солнца	Güneş Kemeri
+1515	별술사의 허리띠	Starcaller’s Belt	星詠みのベルト	Sternrufergürtel	Ceinture de l’invocateur d’étoiles	Cinturón del invocador de estrellas	Cinto do invocador das estrelas	Cintura dell’evocatore di stelle	Пояс звездочёта	Yıldız Büyücüsü Kemeri
+1516	은빛 날개띠	Silverwing Belt	銀翼のベルト	Silberflügelgürtel	Ceinture aux ailes d’argent	Cinturón de alas de plata	Cinto das asas de prata	Cintura dalle ali d’argento	Пояс с серебряными крыльями	Gümüş Kanat Kemeri
+1517	황금 날개띠	Goldwing Belt	黄金翼のベルト	Goldflügelgürtel	Ceinture aux ailes d’or	Cinturón de alas doradas	Cinto das asas douradas	Cintura dalle ali d’oro	Пояс с золотыми крыльями	Altın Kanat Kemeri
+1518	무쇠 허리띠	Cast Iron Belt	鋳鉄のベルト	Gusseisengürtel	Ceinture en fonte	Cinturón de hierro fundido	Cinto de ferro fundido	Cintura di ghisa	Пояс из чугуна	Dökme Demir Kemeri
+1519	황옥 허리띠	Topaz Belt	トパーズのベルト	Topasgürtel	Ceinture de topaze	Cinturón de topacio	Cinto de topázio	Cintura di topazio	Пояс с топазом	Topaz Kemeri
+1520	철갑 허리띠	Ironclad Belt	鉄装のベルト	Eisenbeschlagener Gürtel	Ceinture à plaques de fer	Cinturón de placas de hierro	Cinto de placas de ferro	Cintura a piastre di ferro	Пояс с железными пластинами	Demir Kaplı Kemer
+1521	장교 허리띠	Officer’s Belt	士官のベルト	Offiziersgürtel	Ceinture d’officier	Cinturón de oficial	Cinto de oficial	Cintura da ufficiale	Пояс офицера	Subay Kemeri
+1522	흑금 허리띠	Black-and-Gold Belt	黒金のベルト	Schwarzgoldener Gürtel	Ceinture noire et or	Cinturón negro y dorado	Cinto preto e dourado	Cintura nera e oro	Чёрно-золотой пояс	Siyah Altın Kemer
+1523	비취석 허리띠	Jade Belt	翡翠のベルト	Jadegürtel	Ceinture de jade	Cinturón de jade	Cinto de jade	Cintura di giada	Пояс с нефритом	Yeşim Kemeri
+1524	루비 허리띠	Ruby Belt	ルビーのベルト	Rubingürtel	Ceinture de rubis	Cinturón de rubí	Cinto de rubi	Cintura di rubino	Пояс с рубином	Yakut Kemeri
+1525	녹옥 허리띠	Emerald Belt	翠玉のベルト	Smaragdgürtel	Ceinture d’émeraude	Cinturón de esmeralda	Cinto de esmeralda	Cintura di smeraldo	Пояс с изумрудом	Zümrüt Kemeri
+1526	빙하 허리띠	Glacier Belt	氷河のベルト	Gletschergürtel	Ceinture des glaciers	Cinturón del glaciar	Cinto da geleira	Cintura del ghiacciaio	Пояс ледника	Buzul Kemeri
+1527	숲지기 허리띠	Forest Warden’s Belt	森番のベルト	Waldhütergürtel	Ceinture du garde forestier	Cinturón del guardabosques	Cinto do guardião da floresta	Cintura del guardaboschi	Пояс лесничего	Orman Muhafızı Kemeri
+1528	해골 허리띠	Skull Belt	髑髏のベルト	Schädelgürtel	Ceinture à crâne	Cinturón de calavera	Cinto de caveira	Cintura del teschio	Пояс с черепом	Kafatası Kemeri
+1529	황옥 벨트	Topaz Buckle Belt	トパーズ飾りのベルト	Gürtel mit Topasschnalle	Ceinture à boucle de topaze	Cinturón con hebilla de topacio	Cinto com fivela de topázio	Cintura con fibbia di topazio	Пояс с топазовой пряжкой	Topaz Tokalı Kemer
+1600	철제 방패	Iron Shield	鉄の盾	Eisenschild	Bouclier de fer	Escudo de hierro	Escudo de ferro	Scudo di ferro	Щит из железа	Demir Kalkanı
+1601	구리테 방패	Copper-Rimmed Shield	銅縁の盾	Schild mit Kupferrand	Bouclier cerclé de cuivre	Escudo con borde de cobre	Escudo com aro de cobre	Scudo bordato di rame	Щит с медным ободом	Bakır Çerçeveli Kalkan
+1602	황동 방패	Brass Shield	真鍮の盾	Messingschild	Bouclier de laiton	Escudo de latón	Escudo de latão	Scudo d’ottone	Щит из латуни	Pirinç Kalkanı
+1603	철심 방패	Ironcore Shield	鉄芯の盾	Eisenkernschild	Bouclier à cœur de fer	Escudo con núcleo de hierro	Escudo com núcleo de ferro	Scudo con anima di ferro	Щит с железной сердцевиной	Demir Özlü Kalkan
+1604	황금 방패	Golden Shield	黄金の盾	Goldschild	Bouclier d’or	Escudo de oro	Escudo de ouro	Scudo d’oro	Щит из золота	Altın Kalkanı
+1605	금빛 방패	Goldgleam Shield	金色の盾	Goldglänzender Schild	Bouclier doré	Escudo dorado	Escudo dourado	Scudo dorato	Золотистый щит	Altın Işıltılı Kalkan
+1606	기사의 방패	Knight’s Shield	騎士の盾	Ritterschild	Bouclier de chevalier	Escudo de caballero	Escudo de cavaleiro	Scudo del cavaliere	Щит рыцаря	Şövalye Kalkanı
+1607	나무 방패	Wooden Shield	木の盾	Holzschild	Bouclier en bois	Escudo de madera	Escudo de madeira	Scudo di legno	Щит из дерева	Ahşap Kalkan
+1608	해안 방패	Coastguard Shield	海岸守備の盾	Küstenwachtschild	Bouclier de la garde côtière	Escudo de la guardia costera	Escudo da guarda costeira	Scudo della guardia costiera	Щит береговой стражи	Kıyı Muhafızı Kalkanı
+1609	붉은 십자 방패	Red Cross Shield	赤十字の盾	Schild mit rotem Kreuz	Bouclier à croix rouge	Escudo de la cruz roja	Escudo da cruz vermelha	Scudo della croce rossa	Щит с красным крестом	Kızıl Haçlı Kalkan
+1610	검은 십자 방패	Black Cross Shield	黒十字の盾	Schild mit schwarzem Kreuz	Bouclier à croix noire	Escudo de la cruz negra	Escudo da cruz negra	Scudo della croce nera	Щит с чёрным крестом	Kara Haçlı Kalkan
+1611	매의 방패	Falcon Shield	隼の盾	Falkenschild	Bouclier du faucon	Escudo del halcón	Escudo do falcão	Scudo del falco	Щит сокола	Şahin Kalkanı
+1612	태양 방패	Sun Shield	太陽の盾	Sonnenschild	Bouclier du soleil	Escudo del sol	Escudo do sol	Scudo del sole	Щит солнца	Güneş Kalkanı
+1613	비취 방패	Jade Shield	翡翠の盾	Jadeschild	Bouclier de jade	Escudo de jade	Escudo de jade	Scudo di giada	Щит из нефрита	Yeşim Kalkanı
+1614	자수정 방패	Amethyst Shield	アメジストの盾	Amethystschild	Bouclier d’améthyste	Escudo de amatista	Escudo de ametista	Scudo di ametista	Щит из аметиста	Ametist Kalkanı
+1615	선봉대 방패	Vanguard Shield	先鋒の盾	Vorhutschild	Bouclier de l’avant-garde	Escudo de la vanguardia	Escudo da vanguarda	Scudo dell’avanguardia	Щит авангарда	Öncü Kalkanı
+1616	왕관 방패	Crown Shield	王冠の盾	Kronenschild	Bouclier à la couronne	Escudo de la corona	Escudo da coroa	Scudo della corona	Щит с короной	Taç Kalkanı
+1700	매듭 목걸이	Knot Necklace	結び紐の首飾り	Knotenkette	Collier à nœud	Collar de nudo	Colar de nó	Collana a nodo	Ожерелье с узлом	Düğümlü Kolye
+1701	송곳니 목걸이	Fang Necklace	牙の首飾り	Fangzahnkette	Collier à croc	Collar de colmillo	Colar de presa	Collana con zanna	Ожерелье с клыком	Sivri Diş Kolyesi
+1702	청동 펜던트	Bronze Pendant	青銅のペンダント	Bronzeanhänger	Pendentif de bronze	Colgante de bronce	Pingente de bronze	Pendente di bronzo	Бронзовый кулон	Bronz Kolye Ucu
+1703	은화 목걸이	Silver Coin Necklace	銀貨の首飾り	Silbermünzenkette	Collier à pièce d’argent	Collar de moneda de plata	Colar com moeda de prata	Collana con moneta d’argento	Ожерелье с серебряной монетой	Gümüş Sikke Kolyesi
+1704	금고리 목걸이	Gold Loop Necklace	金環の首飾り	Kette mit Goldreif	Collier à anneau d’or	Collar de aro de oro	Colar com aro de ouro	Collana con anello d’oro	Ожерелье с золотым кольцом	Altın Halka Kolyesi
+1705	클로버 목걸이	Clover Necklace	クローバーの首飾り	Kleeblattkette	Collier au trèfle	Collar de trébol	Colar de trevo	Collana con trifoglio	Ожерелье с клевером	Yonca Kolyesi
+1706	물빛 구슬 목걸이	Aquaglow Necklace	水色の珠飾り	Wasserperlenkette	Collier à perle d’azur	Collar de orbe aguamarina	Colar de orbe azul-água	Collana con sfera azzurra	Ожерелье с лазурной бусиной	Su Mavisi Küre Kolyesi
+1707	새부리 목걸이	Birdbeak Necklace	鳥のくちばしの首飾り	Schnabelkette	Collier à bec d’oiseau	Collar de pico de ave	Colar com bico de ave	Collana con becco d’uccello	Ожерелье с птичьим клювом	Kuş Gagası Kolyesi
+1708	금십자 목걸이	Gold Cross Necklace	金の十字架の首飾り	Goldkreuzkette	Collier à croix d’or	Collar de cruz de oro	Colar com cruz de ouro	Collana con croce d’oro	Ожерелье с золотым крестом	Altın Haç Kolyesi
+1709	청동 깃 목걸이	Bronze Feather Necklace	青銅の羽根飾り	Bronzefederkette	Collier à plume de bronze	Collar de pluma de bronce	Colar com pena de bronze	Collana con piuma di bronzo	Ожерелье с бронзовым пером	Bronz Tüy Kolyesi
+1710	황금 깃 목걸이	Golden Feather Necklace	黄金の羽根飾り	Goldfederkette	Collier à plume d’or	Collar de pluma de oro	Colar com pena de ouro	Collana con piuma d’oro	Ожерелье с золотым пером	Altın Tüy Kolyesi
+1711	은빛 깃 목걸이	Silver Feather Necklace	銀の羽根飾り	Silberfederkette	Collier à plume d’argent	Collar de pluma de plata	Colar com pena de prata	Collana con piuma d’argento	Ожерелье с серебряным пером	Gümüş Tüy Kolyesi
+1712	하트 펜던트	Heart Pendant	ハートのペンダント	Herzanhänger	Pendentif en forme de cœur	Colgante de corazón	Pingente de coração	Pendente a cuore	Кулон-сердце	Kalp Kolye Ucu
+1713	비취 목걸이	Jade Necklace	翡翠の首飾り	Jadekette	Collier de jade	Collar de jade	Colar de jade	Collana di giada	Нефритовое ожерелье	Yeşim Kolyesi
+1714	홍옥 목걸이	Ruby Necklace	ルビーの首飾り	Rubinkette	Collier de rubis	Collar de rubí	Colar de rubi	Collana con rubino	Рубиновое ожерелье	Yakut Kolyesi
+1715	사파이어 목걸이	Sapphire Necklace	サファイアの首飾り	Saphirkette	Collier de saphir	Collar de zafiro	Colar de safira	Collana con zaffiro	Ожерелье с сапфиром	Safir Kolyesi
+1716	자수정 목걸이	Amethyst Necklace	アメジストの首飾り	Amethystkette	Collier d’améthyste	Collar de amatista	Colar de ametista	Collana con ametista	Аметистовое ожерелье	Ametist Kolyesi
+1717	붉은 인장	Crimson Seal	深紅の印章	Karmesinsiegel	Sceau cramoisi	Sello carmesí	Selo carmesim	Sigillo cremisi	Багряная печать	Kızıl Mühür
+1718	요정의 날개	Faerie Wings	妖精の翼	Feenflügel	Ailes de fée	Alas de hada	Asas de fada	Ali di fata	Крылья феи	Peri Kanatları
+1719	천사의 날개	Angel Wings	天使の翼	Engelsflügel	Ailes d’ange	Alas de ángel	Asas de anjo	Ali d’angelo	Крылья ангела	Melek Kanatları
+1720	푸른 십자가	Azure Cross	蒼の十字架	Azurkreuz	Croix d’azur	Cruz azul	Cruz azul	Croce azzurra	Лазурный крест	Mavi Haç
+1721	마안의 목걸이	Evil Eye Necklace	魔眼の首飾り	Kette des bösen Blicks	Collier de l’œil maudit	Collar del ojo maligno	Colar do olho maligno	Collana dell’occhio maligno	Ожерелье дурного глаза	Kem Göz Kolyesi
+1722	붉은 눈 목걸이	Red Eye Necklace	紅い瞳の首飾り	Kette des roten Auges	Collier à l’œil rouge	Collar del ojo rojo	Colar do olho vermelho	Collana dell’occhio rosso	Ожерелье красного глаза	Kızıl Göz Kolyesi
+1723	불방울 목걸이	Emberdrop Necklace	炎の雫の首飾り	Gluttropfenkette	Collier à goutte de braise	Collar de gota de brasa	Colar com gota de brasa	Collana con goccia di brace	Ожерелье с каплей пламени	Alev Damlası Kolyesi
+1724	독방울 목걸이	Venomdrop Necklace	毒の雫の首飾り	Gifttropfenkette	Collier à goutte de venin	Collar de gota de veneno	Colar com gota de veneno	Collana con goccia di veleno	Ожерелье с каплей яда	Zehir Damlası Kolyesi
+1725	삼색 수정 목걸이	Tricolor Crystal Necklace	三色水晶の首飾り	Kette mit dreifarbigem Kristall	Collier de cristal tricolore	Collar de cristal tricolor	Colar de cristal tricolor	Collana di cristallo tricolore	Ожерелье с трёхцветным кристаллом	Üç Renkli Kristal Kolye
+1726	청록 산호 목걸이	Teal Coral Necklace	青緑珊瑚の首飾り	Kette aus blaugrüner Koralle	Collier de corail bleu-vert	Collar de coral verde azulado	Colar de coral azul-esverdeado	Collana di corallo verde acqua	Ожерелье из сине-зелёного коралла	Turkuaz Mercan Kolyesi
+1727	붉은 산호 목걸이	Red Coral Necklace	赤珊瑚の首飾り	Kette aus roter Koralle	Collier de corail rouge	Collar de coral rojo	Colar de coral vermelho	Collana di corallo rosso	Ожерелье из красного коралла	Kızıl Mercan Kolyesi
+1728	바다의 보석	Jewel of the Sea	海の宝石	Juwel des Meeres	Joyau des mers	Joya del mar	Joia do mar	Gioiello del mare	Жемчужина моря	Denizin Mücevheri
+1729	분홍꽃 목걸이	Pink Blossom Necklace	桃色の花の首飾り	Rosa Blütenkette	Collier à fleur rose	Collar de flor rosa	Colar de flor rosa	Collana con fiore rosa	Ожерелье с розовым цветком	Pembe Çiçek Kolyesi
+1800	나무 반지	Wooden Ring	木の指輪	Holzring	Anneau de bois	Anillo de madera	Anel de madeira	Anello di legno	Деревянное кольцо	Ahşap Yüzük
+1801	구리 반지	Copper Ring	銅の指輪	Kupferring	Anneau de cuivre	Anillo de cobre	Anel de cobre	Anello di rame	Медное кольцо	Bakır Yüzük
+1802	은반지	Silver Ring	銀の指輪	Silberring	Anneau d’argent	Anillo de plata	Anel de prata	Anello d’argento	Серебряное кольцо	Gümüş Yüzük
+1803	은구슬 반지	Silver Bead Ring	銀の珠の指輪	Ring mit Silberperle	Bague à perle d’argent	Anillo con cuenta de plata	Anel com conta de prata	Anello con perla d’argento	Кольцо с серебряной бусиной	Gümüş Boncuklu Yüzük
+1804	황옥 반지	Topaz Ring	トパーズの指輪	Topasring	Bague sertie de topaze	Anillo de topacio	Anel de topázio	Anello con topazio	Кольцо с топазом	Topaz Yüzüğü
+1805	클로버 반지	Clover Ring	クローバーの指輪	Kleeblattring	Bague au trèfle	Anillo de trébol	Anel de trevo	Anello con trifoglio	Кольцо с клевером	Yonca Yüzüğü
+1806	사파이어 반지	Sapphire Ring	サファイアの指輪	Saphirring	Bague sertie de saphir	Anillo de zafiro	Anel de safira	Anello con zaffiro	Кольцо с сапфиром	Safir Yüzüğü
+1807	황금 인장 반지	Gold Signet Ring	黄金の印章指輪	Goldener Siegelring	Chevalière en or	Anillo de sello de oro	Anel de selo dourado	Anello con sigillo d’oro	Золотая печатка	Altın Mühür Yüzüğü
+1808	하트 반지	Heart Ring	ハートの指輪	Herzring	Bague en forme de cœur	Anillo de corazón	Anel de coração	Anello a cuore	Кольцо-сердце	Kalp Yüzüğü
+1809	루비 반지	Ruby Ring	ルビーの指輪	Rubinring	Bague sertie de rubis	Anillo de rubí	Anel de rubi	Anello con rubino	Кольцо с рубином	Yakut Yüzüğü
+1810	자수정 반지	Amethyst Ring	アメジストの指輪	Amethystring	Bague sertie d’améthyste	Anillo de amatista	Anel de ametista	Anello con ametista	Кольцо с аметистом	Ametist Yüzüğü
+1811	분홍꽃 반지	Pink Blossom Ring	桃色の花の指輪	Rosa Blütenring	Bague à fleur rose	Anillo de flor rosa	Anel de flor rosa	Anello con fiore rosa	Кольцо с розовым цветком	Pembe Çiçek Yüzüğü
+1812	보라 구슬 반지	Violet Orb Ring	紫珠の指輪	Ring mit violetter Kugel	Bague à perle violette	Anillo de orbe violeta	Anel com orbe violeta	Anello con sfera viola	Кольцо с фиолетовым шаром	Mor Küreli Yüzük
+1813	해골 반지	Skull Ring	髑髏の指輪	Schädelring	Bague à tête de mort	Anillo de calavera	Anel de caveira	Anello con teschio	Кольцо с черепом	Kafatası Yüzüğü
+1814	빙결 반지	Frostbind Ring	凍結の指輪	Frostring	Anneau du gel	Anillo de escarcha	Anel do gelo	Anello del gelo	Кольцо стужи	Ayaz Yüzüğü
+1815	초승달 반지	Crescent Ring	三日月の指輪	Mondsichelring	Bague au croissant de lune	Anillo de la luna creciente	Anel da lua crescente	Anello della luna crescente	Кольцо лунного серпа	Hilal Yüzüğü
+1816	불꽃 반지	Flame Ring	炎の指輪	Flammenring	Anneau de flammes	Anillo de llamas	Anel de chamas	Anello di fiamme	Кольцо пламени	Alev Yüzüğü
+1817	에메랄드 반지	Emerald Ring	エメラルドの指輪	Smaragdring	Bague sertie d’émeraude	Anillo de esmeralda	Anel de esmeralda	Anello con smeraldo	Кольцо с изумрудом	Zümrüt Yüzüğü
+1818	삼색 보석 반지	Tricolor Gem Ring	三色宝石の指輪	Ring mit dreifarbigem Edelstein	Bague à gemme tricolore	Anillo de gema tricolor	Anel de gema tricolor	Anello con gemma tricolore	Кольцо с трёхцветным самоцветом	Üç Renkli Taşlı Yüzük
+1819	붉은 발톱 반지	Crimson Talon Ring	紅爪の指輪	Rotklauenring	Anneau de la griffe rouge	Anillo de la garra roja	Anel da garra rubra	Anello dell’artiglio rosso	Кольцо алого когтя	Kızıl Pençe Yüzüğü
+2020	축복의 지팡이	Blessed Staff	祝福の杖	Segensstab	Bâton béni	Bastón bendito	Cajado abençoado	Bastone benedetto	Благословенный посох	Kutsanmış Asa
+2021	태양꽃 지팡이	Sunbloom Staff	太陽花の杖	Sonnenblütenstab	Bâton de fleur solaire	Bastón de la flor solar	Cajado da flor solar	Bastone del fiore solare	Посох солнечного цветка	Güneş Çiçeği Asası
+2022	별술사의 지팡이	Starcaller’s Staff	星詠みの杖	Sternruferstab	Bâton de l’invocateur d’étoiles	Bastón del invocador de estrellas	Cajado do invocador das estrelas	Bastone dell’evocatore di stelle	Посох звездочёта	Yıldız Büyücüsü Asası
+2120	아크 완드	Arcane Wand	秘術のワンド	Arkanzauberstab	Baguette arcanique	Varita arcana	Varinha arcana	Bacchetta arcana	Жезл тайной магии	Gizem Asası
+2121	자수정 완드	Amethyst Wand	アメジストのワンド	Amethystzauberstab	Baguette d’améthyste	Varita de amatista	Varinha de ametista	Bacchetta di ametista	Жезл из аметиста	Ametist Çubuğu
+2122	흑마법 완드	Black Magic Wand	黒魔術のワンド	Zauberstab der schwarzen Magie	Baguette de magie noire	Varita de magia negra	Varinha de magia negra	Bacchetta di magia nera	Жезл чёрной магии	Kara Büyü Çubuğu
+2123	해골 완드	Skull Wand	髑髏のワンド	Schädelzauberstab	Baguette à tête de mort	Varita de calavera	Varinha de caveira	Bacchetta del teschio	Жезл с черепом	Kafatası Çubuğu
+2124	악마의 완드	Demon’s Wand	悪魔のワンド	Dämonenzauberstab	Baguette de démon	Varita del demonio	Varinha do demônio	Bacchetta del demone	Жезл демона	İblis Çubuğu
+2240	황금 제의	Golden Vestments	黄金の祭服	Goldenes Messgewand	Chasuble d’or	Casulla dorada	Casula dourada	Pianeta dorata	Золотое облачение	Altın Ayin Giysisi
+2241	발굴단 외투	Excavator’s Coat	発掘隊のコート	Ausgräbermantel	Manteau d’expédition archéologique	Abrigo de excavación	Casaco de expedição arqueológica	Cappotto da scavo archeologico	Пальто археологической экспедиции	Kazı Ekibi Paltosu
+2242	견습 로브	Apprentice’s Robe	見習いのローブ	Lehrlingsrobe	Robe d’apprenti	Túnica de aprendiz	Túnica de aprendiz	Veste dell’apprendista	Одеяние ученика	Çırak Cübbesi
+2243	견습기사 갑옷	Squire’s Armor	従騎士の鎧	Knappenrüstung	Armure d’écuyer	Armadura de escudero	Armadura de escudeiro	Armatura dello scudiero	Доспех оруженосца	Şövalye Yamağı Zırhı
+2244	양털 망토	Wool Cloak	羊毛のマント	Wollumhang	Cape de laine	Capa de lana	Capa de lã	Mantello di lana	Плащ из шерсти	Yün Pelerin
+2245	철갑기사 흉갑	Ironclad Knight’s Breastplate	鉄甲騎士の胸当て	Brustplatte des Eisenritters	Cuirasse du chevalier de fer	Coraza del caballero de hierro	Peitoral do cavaleiro de ferro	Corazza del cavaliere di ferro	Кираса железного рыцаря	Demir Şövalye Göğüslüğü
+2246	장의사의 외투	Undertaker’s Coat	葬儀屋のコート	Mantel des Bestatters	Manteau de croque-mort	Abrigo de sepulturero	Casaco do agente funerário	Cappotto del becchino	Пальто гробовщика	Cenaze Görevlisinin Paltosu
+2247	교황의 제의	Pontiff’s Vestments	教皇の祭服	Messgewand des Pontifex	Chasuble pontificale	Casulla del pontífice	Casula pontifical	Pianeta del pontefice	Облачение понтифика	Papa’nın Ayin Giysisi
+2248	심연 갑옷	Abyssal Armor	深淵の鎧	Abgrundrüstung	Armure des abysses	Armadura del abismo	Armadura do abismo	Armatura dell’abisso	Доспех бездны	Uçurum Zırhı
+2249	성기사 갑옷	Paladin’s Armor	聖騎士の鎧	Paladinrüstung	Armure de paladin	Armadura de paladín	Armadura de paladino	Armatura del paladino	Доспех паладина	Paladin Zırhı
+2250	사냥꾼 망토	Hunter’s Cloak	狩人のマント	Jägerumhang	Cape de chasseur	Capa de cazador	Capa do caçador	Mantello del cacciatore	Плащ охотника	Avcı Pelerini
+2251	황혼의 망토	Twilight Cloak	黄昏のマント	Zwielichtumhang	Cape du crépuscule	Capa del crepúsculo	Capa do crepúsculo	Mantello del crepuscolo	Плащ сумерек	Alacakaranlık Pelerini
+2252	달빛 흉갑	Moonlight Breastplate	月光の胸当て	Mondlichtbrustplatte	Cuirasse du clair de lune	Coraza de luz lunar	Peitoral do luar	Corazza del chiaro di luna	Кираса лунного света	Ay Işığı Göğüslüğü
+2253	무덤지기 갑옷	Gravekeeper’s Armor	墓守の鎧	Grabwächterrüstung	Armure du gardien des tombes	Armadura del guardián de tumbas	Armadura do guardião dos túmulos	Armatura del custode delle tombe	Доспех хранителя могил	Mezar Bekçisi Zırhı
+2254	서리 망토	Frost Cloak	霜のマント	Frostumhang	Cape de givre	Capa de escarcha	Capa de geada	Mantello di brina	Плащ инея	Kırağı Pelerini
+2255	자줏빛 망토	Purple Cloak	赤紫のマント	Purpurroter Umhang	Cape pourpre	Capa púrpura	Capa púrpura	Mantello porpora	Пурпурный плащ	Erguvani Pelerin
+2360	대사제의 관	High Priest’s Crown	大司祭の冠	Krone des Hohepriesters	Couronne du grand prêtre	Corona del sumo sacerdote	Coroa do sumo sacerdote	Corona del sommo sacerdote	Корона верховного жреца	Başrahip Tacı
+2361	탐험가의 두건	Explorer’s Hood	探検家のフード	Entdeckerkapuze	Capuche d’explorateur	Capucha de explorador	Capuz de explorador	Cappuccio dell’esploratore	Капюшон исследователя	Kâşif Başlığı
+2362	견습 마법모	Apprentice’s Wizard Hat	見習いの魔法帽	Zauberhut des Lehrlings	Chapeau de mage apprenti	Sombrero de mago aprendiz	Chapéu de aprendiz de mago	Cappello da mago apprendista	Шляпа ученика мага	Çırak Büyücü Şapkası
+2363	붉은 술 투구	Red-Plumed Helm	赤い房飾りの兜	Helm mit rotem Federbusch	Heaume à panache rouge	Yelmo de penacho rojo	Elmo de penacho vermelho	Elmo con pennacchio rosso	Шлем с красным плюмажем	Kırmızı Püsküllü Miğfer
+2364	갈색 삿갓	Brown Straw Hat	茶色の笠	Brauner Strohhut	Chapeau de paille brun	Sombrero de paja marrón	Chapéu de palha marrom	Cappello di paglia marrone	Коричневая соломенная шляпа	Kahverengi Hasır Şapka
+2365	황금뿔 투구	Goldhorn Helm	黄金角の兜	Goldhornhelm	Heaume aux cornes d’or	Yelmo de cuernos de oro	Elmo de chifres dourados	Elmo con corna d’oro	Шлем с золотыми рогами	Altın Boynuz Miğferi
+2366	리본 해골모	Ribboned Skull Cap	リボン付きの髑髏帽	Schädelkappe mit Schleife	Coiffe-crâne à ruban	Gorro de calavera con lazo	Gorro de caveira com laço	Berretto a teschio con nastro	Шапка-череп с лентой	Kurdeleli Kafatası Başlığı
+2367	교황의 관	Pontiff’s Tiara	教皇の三重冠	Tiara des Pontifex	Tiare pontificale	Tiara del pontífice	Tiara pontifical	Tiara del pontefice	Тиара понтифика	Papa’nın Tacı
+2368	해골 마법모	Skull Wizard Hat	髑髏の魔法帽	Schädelzauberhut	Chapeau de mage à tête de mort	Sombrero de mago con calavera	Chapéu de mago com caveira	Cappello da mago con teschio	Шляпа мага с черепом	Kafataslı Büyücü Şapkası
+2369	십자 투구	Cross Helm	十字の兜	Kreuzhelm	Heaume à croix	Yelmo de la cruz	Elmo da cruz	Elmo della croce	Шлем с крестом	Haçlı Miğfer
+2370	늑대 가면	Wolf Mask	狼の仮面	Wolfsmaske	Masque de loup	Máscara de lobo	Máscara de lobo	Maschera da lupo	Маска волка	Kurt Maskesi
+2371	대마법사 관	Archmage’s Crown	大魔導師の冠	Erzmagierkrone	Couronne de l’archimage	Corona del archimago	Coroa do arquimago	Corona dell’arcimago	Корона архимага	Başbüyücü Tacı
+2372	여우 가면	Fox Mask	狐の仮面	Fuchsmaske	Masque de renard	Máscara de zorro	Máscara de raposa	Maschera da volpe	Маска лисы	Tilki Maskesi
+2373	사슴뿔 모자	Antler Hat	鹿角の帽子	Geweihhut	Chapeau à bois de cerf	Sombrero de astas de ciervo	Chapéu com galhadas de cervo	Cappello con corna di cervo	Шляпа с оленьими рогами	Geyik Boynuzlu Şapka
+2374	빙룡 투구	Frostwyrm Helm	氷竜の兜	Eisdrachenhelm	Heaume du dragon de glace	Yelmo del dragón de hielo	Elmo do dragão de gelo	Elmo del drago dei ghiacci	Шлем ледяного дракона	Buz Ejderhası Miğferi
+2375	악마술사의 모자	Demonologist’s Hat	悪魔術師の帽子	Dämonologenhut	Chapeau de démonologue	Sombrero del demonólogo	Chapéu do demonologista	Cappello del demonologo	Шляпа демонолога	İblis Büyücüsü Şapkası
+2417	성소의 방패	Sanctuary Shield	聖域の盾	Schild des Heiligtums	Bouclier du sanctuaire	Escudo del santuario	Escudo do santuário	Scudo del santuario	Щит святилища	Mabet Kalkanı
+2418	훈련용 방패	Training Shield	訓練用の盾	Übungsschild	Bouclier d’entraînement	Escudo de entrenamiento	Escudo de treino	Scudo da addestramento	Щит для тренировок	Eğitim Kalkanı
+2419	강철 방패	Steel Shield	鋼の盾	Stahlschild	Bouclier d’acier	Escudo de acero	Escudo de aço	Scudo d’acciaio	Щит из стали	Çelik Kalkanı
+2420	암석 방패	Stone Shield	岩の盾	Steinschild	Bouclier de pierre	Escudo de piedra	Escudo de pedra	Scudo di pietra	Щит из камня	Kaya Kalkanı
+2421	성기사 방패	Paladin’s Shield	聖騎士の盾	Paladinschild	Bouclier de paladin	Escudo de paladín	Escudo de paladino	Scudo del paladino	Щит паладина	Paladin Kalkanı
+2422	불꽃 문장 방패	Flamecrest Shield	炎紋の盾	Flammenwappenschild	Bouclier au blason de flammes	Escudo del blasón llameante	Escudo do brasão flamejante	Scudo con stemma di fiamma	Щит с гербом пламени	Alev Arması Kalkanı
+2423	사파이어 방패	Sapphire Shield	サファイアの盾	Saphirschild	Bouclier de saphir	Escudo de zafiro	Escudo de safira	Scudo di zaffiro	Щит из сапфира	Safir Kalkanı
+2424	리본 방패	Ribbon Shield	リボンの盾	Schild mit Schleife	Bouclier à ruban	Escudo con lazo	Escudo com laço	Scudo con nastro	Щит с лентой	Kurdeleli Kalkan
+2500	비취 도끼	Jade Axe	翡翠の斧	Jadeaxt	Hache de jade	Hacha de jade	Machado de jade	Ascia di giada	Нефритовый топор	Yeşim Baltası
+2501	불꽃 양날도끼	Flame Double Axe	炎の両刃斧	Flammen-Doppelaxt	Hache double de flammes	Hacha doble llameante	Machado duplo flamejante	Ascia bipenne fiammeggiante	Огненная двулезвийная секира	Alevli Çift Ağızlı Balta
+2600	서리송곳니 창	Frostfang Spear	霜牙の槍	Frostzahnspeer	Lance du croc de givre	Lanza del colmillo de escarcha	Lança da presa de gelo	Lancia della zanna di brina	Копьё ледяного клыка	Ayazdişi Mızrağı
+2700	플랑베르주	Flamberge	フランベルジュ	Flamberg	Flamberge	Flamberga	Flamberge	Flamberga	Фламберг	Flamberj
+2701	츠루기	Tsurugi	ツルギ	Tsurugi	Tsurugi	Tsurugi	Tsurugi	Tsurugi	Цуруги	Tsurugi
+2702	바스타드 소드	Bastard Sword	バスタードソード	Bastardschwert	Épée bâtarde	Espada bastarda	Espada bastarda	Spada bastarda	Полуторный меч	Piç Kılıcı
+2703	기사의 롱소드	Knight’s Longsword	騎士の長剣	Langschwert des Ritters	Épée longue du chevalier	Espada larga del caballero	Espada longa do cavaleiro	Spada lunga del cavaliere	Длинный меч рыцаря	Şövalyenin Uzun Kılıcı
+2704	상아 쇼트소드	Ivory Shortsword	象牙の小剣	Elfenbein-Kurzschwert	Épée courte d’ivoire	Espada corta de marfil	Espada curta de marfim	Spada corta d’avorio	Короткий меч из слоновой кости	Fildişi Kısa Kılıç
+2800	화석 알	Fossil Egg	化石の卵	Versteinertes Ei	Œuf fossile	Huevo fósil	Ovo fóssil	Uovo fossile	Окаменелое яйцо	Fosil Yumurta
+2801	입문 마도서	Novice’s Grimoire	入門の魔導書	Grimoire für Einsteiger	Grimoire d’initiation	Grimorio de iniciación	Grimório de iniciação	Grimorio d’iniziazione	Гримуар новичка	Çırağın Büyü Kitabı
+2802	마안의 구슬	Evil Eye Orb	魔眼の宝珠	Kugel des bösen Blicks	Orbe de l’œil maudit	Orbe del ojo maligno	Orbe do olho maligno	Sfera dell’occhio maligno	Сфера дурного глаза	Kem Göz Küresi
+2803	성화	Sacred Flame	聖火	Heilige Flamme	Flamme sacrée	Llama sagrada	Chama sagrada	Fiamma sacra	Священное пламя	Kutsal Alev
+2804	무지개 꼬치	Rainbow Skewer	虹色の串焼き	Regenbogenspieß	Brochette arc-en-ciel	Brocheta arcoíris	Espetinho arco-íris	Spiedino arcobaleno	Радужный шашлычок	Gökkuşağı Şişi
+2805	별빛 결정	Starlight Crystal	星明かりの結晶	Sternlichtkristall	Cristal de lumière stellaire	Cristal de luz estelar	Cristal de luz estelar	Cristallo di luce stellare	Кристалл звёздного света	Yıldız Işığı Kristali
+2806	달빛 룬석	Moonlight Runestone	月光のルーン石	Mondlichtrunenstein	Pierre runique du clair de lune	Piedra rúnica de luz lunar	Pedra rúnica do luar	Pietra runica del chiaro di luna	Лунный рунный камень	Ay Işığı Rün Taşı
+2807	묘지의 등불	Graveyard Lantern	墓地のランタン	Friedhofslaterne	Lanterne du cimetière	Farol del cementerio	Lanterna do cemitério	Lanterna del cimitero	Кладбищенский фонарь	Mezarlık Feneri
+3000	성직자 세트	Cleric Set	聖職者セット	Klerikerset	Ensemble du clerc	Conjunto de clérigo	Conjunto de clérigo	Set del chierico	Комплект священнослужителя	Ruhban Seti
+3001	고고학자	Archaeologist	考古学者	Archäologe	Archéologue	Arqueólogo	Arqueólogo	Archeologo	Археолог	Arkeolog
+3002	견습마법사	Apprentice Mage	見習い魔法使い	Magierlehrling	Mage apprenti	Mago aprendiz	Aprendiz de mago	Mago apprendista	Ученик мага	Çırak Büyücü
+3003	견습기사	Squire	従騎士	Knappe	Écuyer	Escudero	Escudeiro	Scudiero	Оруженосец	Şövalye Yamağı
+3004	검객	Swordmaster	剣客	Schwertmeister	Bretteur	Espadachín	Espadachim	Spadaccino	Мечник	Kılıç Ustası
+3005	철갑기사	Ironclad Knight	鉄甲騎士	Eisenritter	Chevalier de fer	Caballero de hierro	Cavaleiro de ferro	Cavaliere di ferro	Железный рыцарь	Demir Şövalye
+3006	네크로멘서	Necromancer	ネクロマンサー	Nekromant	Nécromancien	Nigromante	Necromante	Negromante	Некромант	Nekromant
+3007	아이스랜서	Frost Lancer	氷槍士	Frostlanzer	Lancier de givre	Lancero de hielo	Lanceiro de gelo	Lanciere del gelo	Ледяной копейщик	Buz Mızrakçısı
+3008	교황	Pontiff	教皇	Pontifex	Pontife	Pontífice	Pontífice	Pontefice	Понтифик	Papa
+3009	다크메지션	Dark Mage	闇の魔法使い	Dunkelmagier	Mage noir	Mago oscuro	Mago sombrio	Mago oscuro	Тёмный маг	Kara Büyücü
+3010	성기사	Paladin	聖騎士	Paladin	Paladin	Paladín	Paladino	Paladino	Паладин	Paladin
+3011	붉은갈기 늑대	Redmane Wolf	赤いたてがみの狼	Rotmähnenwolf	Loup à crinière rouge	Lobo de melena roja	Lobo de crina vermelha	Lupo dalla criniera rossa	Красногривый волк	Kızıl Yeleli Kurt
+3012	아크메이지	Archmage	大魔導師	Erzmagier	Archimage	Archimago	Arquimago	Arcimago	Архимаг	Başbüyücü
+3013	달빛 여우	Moonlight Fox	月光の狐	Mondlichtfuchs	Renard du clair de lune	Zorro de luz lunar	Raposa do luar	Volpe del chiaro di luna	Лиса лунного света	Ay Işığı Tilkisi
+3014	무덤지기	Gravekeeper	墓守	Grabwächter	Gardien des tombes	Guardián de tumbas	Guardião dos túmulos	Custode delle tombe	Хранитель могил	Mezar Bekçisi
+3015	악마술사	Demonologist	悪魔術師	Dämonologe	Démonologue	Demonólogo	Demonologista	Demonologo	Демонолог	İblis Büyücüsü

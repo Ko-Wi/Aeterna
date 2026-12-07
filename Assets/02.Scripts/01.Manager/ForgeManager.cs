@@ -26,6 +26,25 @@ public class ForgeManager : MonoBehaviour
 
     [SerializeField] private CoinDropEffect coinDropEffectPrefab;
 
+    // 단조에서 뽑을 수 있는 추가 옵션입니다.
+    // 장비 상세창에서도 이 순서대로 옵션을 표시합니다.
+    public readonly EquipmentOptionType[] ForgeOptionTypes =
+    {
+        EquipmentOptionType.CriticalRate,
+        EquipmentOptionType.CriticalDamage,
+        EquipmentOptionType.BlockRate,
+        EquipmentOptionType.DoubleAttack,
+        EquipmentOptionType.Damage,
+        EquipmentOptionType.ASPD,
+        EquipmentOptionType.SkillCoolTime,
+        EquipmentOptionType.SkillDamage,
+        EquipmentOptionType.MultiShot,
+        EquipmentOptionType.MultiShotRate,
+        EquipmentOptionType.StunRate,
+        EquipmentOptionType.Defense,
+        EquipmentOptionType.BasicDamage
+    };
+
     private void Awake()
     {
         _instance = this;
@@ -250,40 +269,42 @@ public class ForgeManager : MonoBehaviour
 
         return equipment;
     }
-        
-    private EquipmentSlotType GetRandomSummonSlot()
+    // 무기를 장착한 상태에서 단조로 뽑을 수 있는 부위 목록입니다.
+    // 완드와 스태프도 각각 하나의 추첨 대상으로 들어갑니다.
+    private static readonly EquipmentSlotType[] summonParts =
     {
-        if (myChar.EquippedWeapon.EquipmentIndex == -1)
-        {
-            return GetRandomWeaponType();
-        }
-        // 일반 제작으로 획득할 장비 목록
-        EquipmentSlotType[] summonParts =
-        {
-            EquipmentSlotType.Wand,
-            EquipmentSlotType.Staff,
-            EquipmentSlotType.Helmet,
-            EquipmentSlotType.Chest,
-            EquipmentSlotType.Boots,
-            EquipmentSlotType.Ring,
-            EquipmentSlotType.Amulet,
-            EquipmentSlotType.Belt,
-            EquipmentSlotType.Shield
-        };
-        int randomIndex = UnityEngine.Random.Range(0, summonParts.Length);
-        return summonParts[randomIndex];
+        EquipmentSlotType.Wand,
+        EquipmentSlotType.Staff,
+        EquipmentSlotType.Helmet,
+        EquipmentSlotType.Chest,
+        EquipmentSlotType.Boots,
+        EquipmentSlotType.Ring,
+        EquipmentSlotType.Amulet,
+        EquipmentSlotType.Belt,
+        EquipmentSlotType.Shield
+    };
+
+    // 아직 무기를 장착하지 않았을 때 사용하는 추첨 목록입니다.
+    // 맨 처음 장비뽑기시 무기를 우선으로 뽑게 하기위함 (1회성 옵션)
+    private static readonly EquipmentSlotType[] weaponTypes =
+    {
+        EquipmentSlotType.Wand,
+        EquipmentSlotType.Staff
+    };
+
+    // 실제 뽑기와 확률 UI가 같은 추첨 대상 목록을 사용합니다.
+    // 현재 상태에서 뽑을 수 있는 부위 목록을 반환합니다.
+    // 맨처음 시작시 무기Index는 -1이기떄문에 weaponTypes를 선택하게되고 그뒤로는 랜덤
+    public IReadOnlyList<EquipmentSlotType> GetAvailableSummonSlots()
+    {
+        return myChar.EquippedWeapon.EquipmentIndex == -1 ? weaponTypes : summonParts;
     }
 
-    private EquipmentSlotType GetRandomWeaponType()
+    // 현재 추첨 대상 중 한 부위를 같은 확률로 뽑습니다.
+    private EquipmentSlotType GetRandomSummonSlot()
     {
-        EquipmentSlotType[] weaponTypes =
-        {
-            EquipmentSlotType.Wand,
-            EquipmentSlotType.Staff
-        };
-
-        int randomIndex = UnityEngine.Random.Range(0, weaponTypes.Length);
-        return weaponTypes[randomIndex];
+        var parts = GetAvailableSummonSlots();
+        return parts[UnityEngine.Random.Range(0, parts.Count)];
     }
 
     //단조 뽑기의 등급 설정해주는부분
@@ -400,7 +421,7 @@ public class ForgeManager : MonoBehaviour
     }
     //장비 뽑을때 기본 옵션을 뽑는 부분 EquipmentValueDataMgr에서 값을 받아와서
     //기본옵션 * 1.01^(장비레벨-1)으로 계산해줌
-    private double GetMainStatusValue(EquipmentSlotType slotType, EquipmentGrade grade, int level)
+    public double GetMainStatusValue(EquipmentSlotType slotType, EquipmentGrade grade, int level)
     {
         string type = "Armor";
 
@@ -426,7 +447,7 @@ public class ForgeManager : MonoBehaviour
 
         for (int i = 0; i < optionCount; i++)
         {
-            EquipmentOptionType optionType = GetRandomOptionType(slotType);
+            EquipmentOptionType optionType = GetRandomOptionType();
             int value = GetRandomOptionValue(optionType);
 
             options.Add(new EquipmentOption(optionType, value));
@@ -435,7 +456,7 @@ public class ForgeManager : MonoBehaviour
         return options;
     }
 
-    private int GetOptionCountByGrade(EquipmentGrade grade)
+    public int GetOptionCountByGrade(EquipmentGrade grade)
     {
         switch (grade)
         {
@@ -458,27 +479,10 @@ public class ForgeManager : MonoBehaviour
     }
 
     // 장비에 부여할 추가 옵션 종류를 동일한 확률로 추첨합니다.
-    private EquipmentOptionType GetRandomOptionType(EquipmentSlotType slotType)
+    private EquipmentOptionType GetRandomOptionType()
     {
-        EquipmentOptionType[] optionTypes =
-        {
-            EquipmentOptionType.CriticalRate,
-            EquipmentOptionType.CriticalDamage,
-            EquipmentOptionType.BlockRate,
-            EquipmentOptionType.DoubleAttack,
-            EquipmentOptionType.Damage,
-            EquipmentOptionType.ASPD,
-            EquipmentOptionType.SkillCoolTime,
-            EquipmentOptionType.SkillDamage,
-            EquipmentOptionType.MultiShot,
-            EquipmentOptionType.MultiShotRate,
-            EquipmentOptionType.StunRate,
-            EquipmentOptionType.Defense,
-            EquipmentOptionType.BasicDamage
-        };
-
-        int randomIndex = UnityEngine.Random.Range(0, optionTypes.Length);
-        return optionTypes[randomIndex];
+        int index = UnityEngine.Random.Range(0, ForgeOptionTypes.Length);
+        return ForgeOptionTypes[index];
     }
 
     // 등급과 관계없이 옵션별 범위 안에서 정수 값을 추첨합니다.
@@ -504,8 +508,8 @@ public class ForgeManager : MonoBehaviour
                 return UnityEngine.Random.Range(1, 8);
             case EquipmentOptionType.SkillDamage:    // 스킬 데미지: 1~30%
                 return UnityEngine.Random.Range(1, 31);
-            case EquipmentOptionType.MultiShot:      // 다중 공격 횟수: 1~3개
-                return UnityEngine.Random.Range(1, 4);
+            case EquipmentOptionType.MultiShot:      // 다중 공격 횟수: 1~4개
+                return UnityEngine.Random.Range(1, 5);
             case EquipmentOptionType.MultiShotRate:  // 다중 공격 확률: 1~20%
                 return UnityEngine.Random.Range(1, 21);
             case EquipmentOptionType.StunRate:       // 기절 확률: 1~5%

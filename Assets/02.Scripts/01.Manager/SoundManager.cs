@@ -12,6 +12,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip BossDungeon_BGM;
     //public AudioClip[] BGM;
     public AudioClip[] SFX;
+    public AudioClip BtnClickSFX;
 
     public int BGM_Num;
 
@@ -174,4 +175,5 @@ public class SoundManager : MonoBehaviour
             sfx.Play(_audio, _volume);
         }
     }
+
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using PathologicalGames;
 
 public class ProjectileController : MonoBehaviour
 {
@@ -14,11 +15,16 @@ public class ProjectileController : MonoBehaviour
     private float timer;
     private bool hasHit;
 
+    private SpawnPool projectilePool;
+
     // 투사체 생성 당시 타겟의 소환 번호
     private uint targetSpawnVersion;
 
     // 발사할 때 결정된 크리티컬 여부를 저장합니다.
     private bool isCritical;
+
+    // 체크한 투사체는 이동 방향에 맞춰 회전합니다.
+    [SerializeField] private bool rotateTowardsTarget;
 
     // 처음 지정했던 생애의 몬스터가 아직 살아 있는지 확인
     private bool HasValidTarget => target != null && target.IsTargetable && target.SpawnVersion == targetSpawnVersion;
@@ -28,26 +34,14 @@ public class ProjectileController : MonoBehaviour
         __rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
-    // 투사체의 공격 대상과 발사 시점의 데미지를 설정합니다.
-    public void Init(MonsterController target, double damage, bool critical = false)
-    {
-        this.target = target;
-        this.damage = damage;
-        isCritical = critical;
-
-        // 같은 몬스터 오브젝트가 재소환된 경우를 구분합니다.
-        targetSpawnVersion = target != null ? target.SpawnVersion : 0;
-
-        UpdateDirection();
-    }
-
     private void FixedUpdate()
     {
         timer += Time.fixedDeltaTime;
 
         if (timer >= lifeTime)
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
+            ReleaseProjectile();
             return;
         }
 
@@ -68,6 +62,39 @@ public class ProjectileController : MonoBehaviour
         __rigidbody2D.MovePosition(nextPosition);
     }
 
+    // 투사체의 공격 대상과 발사 시점의 데미지를 설정합니다.
+    public void Init(MonsterController target, double damage, bool critical = false)
+    {
+        this.target = target;
+        this.damage = damage;
+        isCritical = critical;
+
+        // 이전 발사에서 사용한 상태를 초기화합니다.
+        timer = 0f;
+        hasHit = false;
+        lastDirection = Vector2.right;
+
+        // 같은 몬스터 오브젝트가 재소환된 경우를 구분합니다.
+        targetSpawnVersion = target != null ? target.SpawnVersion : 0;
+
+        UpdateDirection();
+    }
+
+    // 풀에서 꺼낼 때 PathologicalGames가 자동으로 호출합니다.
+    private void OnSpawned(SpawnPool pool)
+    {
+        projectilePool = pool;
+    }
+    private void ReleaseProjectile()
+    {
+        target = null;
+
+        if (projectilePool != null)
+            projectilePool.Despawn(transform);
+        else
+            Destroy(gameObject);
+    }
+
     private void UpdateDirection()
     {
         if (target == null)
@@ -75,8 +102,18 @@ public class ProjectileController : MonoBehaviour
 
         Vector2 direction = (Vector2)target.transform.position - __rigidbody2D.position;
 
-        if (direction.sqrMagnitude > 0.0001f)
-            lastDirection = direction.normalized;
+        // 타겟과 위치가 겹치면 마지막 이동 방향을 유지합니다.
+        if (direction.sqrMagnitude <= 0.0001f)
+            return;
+
+        lastDirection = direction.normalized;
+
+        if (rotateTowardsTarget)
+        {
+            // 워터볼의 머리가 향한 오른쪽(+X)을 기준으로 몬스터 쪽을 바라봅니다.
+            float angle = Mathf.Atan2(lastDirection.y, lastDirection.x) * Mathf.Rad2Deg;
+            __rigidbody2D.rotation = angle;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -103,6 +140,7 @@ public class ProjectileController : MonoBehaviour
         // 몬스터는 이 결과로 피해를 적용하고 크리티컬 UI를 표시합니다.
         monster.AttackHit(damage, isCritical);
 
-        Destroy(gameObject);
+        //Destroy(gameObject);
+        ReleaseProjectile();
     }
 }
