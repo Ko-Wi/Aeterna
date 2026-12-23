@@ -1,0 +1,1448 @@
+fileFormatVersion: 2
+guid: a7d13198a12e0d34aac2327e4d170a9e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6186816630591270377
+    second: SoftEdgeGround_0
+  - first:
+      213: 6253944422694115959
+    second: SoftEdgeGround_1
+  - first:
+      213: -2032368266242512017
+    second: SoftEdgeGround_2
+  - first:
+      213: -5539170077706432159
+    second: SoftEdgeGround_3
+  - first:
+      213: 2000842936586753534
+    second: SoftEdgeGround_4
+  - first:
+      213: -3966143398442811934
+    second: SoftEdgeGround_5
+  - first:
+      213: 7108791009367037577
+    second: SoftEdgeGround_6
+  - first:
+      213: -3356969770146577163
+    second: SoftEdgeGround_7
+  - first:
+      213: 1478391375125951734
+    second: SoftEdgeGround_8
+  - first:
+      213: 2083541550399937534
+    second: SoftEdgeGround_9
+  - first:
+      213: -8230452107047002376
+    second: SoftEdgeGround_10
+  - first:
+      213: -3202295562538218645
+    second: SoftEdgeGround_11
+  - first:
+      213: -1039670407625053871
+    second: SoftEdgeGround_12
+  - first:
+      213: -1990275279442470251
+    second: SoftEdgeGround_13
+  - first:
+      213: 1704704159164022586
+    second: SoftEdgeGround_14
+  - first:
+      213: -5698471578151225106
+    second: SoftEdgeGround_15
+  - first:
+      213: 8272703435483046101
+    second: SoftEdgeGround_16
+  - first:
+      213: 5289345357742946110
+    second: SoftEdgeGround_17
+  - first:
+      213: -8693073435778342064
+    second: SoftEdgeGround_18
+  - first:
+      213: -3504580702470934858
+    second: SoftEdgeGround_19
+  - first:
+      213: -8441720922879608025
+    second: SoftEdgeGround_20
+  - first:
+      213: -8134205014715391488
+    second: SoftEdgeGround_21
+  - first:
+      213: -6896063631854155920
+    second: SoftEdgeGround_22
+  - first:
+      213: 6500675593429725925
+    second: SoftEdgeGround_23
+  - first:
+      213: -4802018258966724528
+    second: SoftEdgeGround_24
+  - first:
+      213: 772853672880540897
+    second: SoftEdgeGround_25
+  - first:
+      213: -2539347388868631473
+    second: SoftEdgeGround_26
+  - first:
+      213: -5870246340909523547
+    second: SoftEdgeGround_27
+  - first:
+      213: 6701597725055410542
+    second: SoftEdgeGround_28
+  - first:
+      213: 4089020510789623371
+    second: SoftEdgeGround_29
+  - first:
+      213: -8880643285771639547
+    second: SoftEdgeGround_30
+  - first:
+      213: 2538196442063681278
+    second: SoftEdgeGround_31
+  - first:
+      213: 5666077723717849617
+    second: SoftEdgeGround_32
+  - first:
+      213: 8633718599849860497
+    second: SoftEdgeGround_33
+  - first:
+      213: -7210114999371859540
+    second: SoftEdgeGround_34
+  - first:
+      213: 3078779792087730525
+    second: SoftEdgeGround_35
+  - first:
+      213: -3015213449037245136
+    second: SoftEdgeGround_36
+  - first:
+      213: -5763606844150149010
+    second: SoftEdgeGround_37
+  - first:
+      213: 1753923273605446414
+    second: SoftEdgeGround_38
+  - first:
+      213: -526369492725109025
+    second: SoftEdgeGround_39
+  - first:
+      213: 5208493062830626222
+    second: SoftEdgeGround_40
+  - first:
+      213: -8249966848170068913
+    second: SoftEdgeGround_41
+  - first:
+      213: -2296632355914378767
+    second: SoftEdgeGround_42
+  - first:
+      213: 6557645587291895032
+    second: SoftEdgeGround_43
+  - first:
+      213: -1943502020504825564
+    second: SoftEdgeGround_44
+  - first:
+      213: -501628044201398765
+    second: SoftEdgeGround_45
+  - first:
+      213: -7339342465733672571
+    second: SoftEdgeGround_46
+  - first:
+      213: 1197999042053875386
+    second: SoftEdgeGround_47
+  - first:
+      213: -3248654338654992387
+    second: SoftEdgeGround_48
+  - first:
+      213: -2898744360114575561
+    second: SoftEdgeGround_49
+  - first:
+      213: 5753000618424172150
+    second: SoftEdgeGround_50
+  - first:
+      213: 7589410287310086524
+    second: SoftEdgeGround_51
+  - first:
+      213: -4895555936481267445
+    second: SoftEdgeGround_52
+  - first:
+      213: 5060407775694882745
+    second: SoftEdgeGround_53
+  - first:
+      213: -8001404983313706646
+    second: SoftEdgeGround_54
+  - first:
+      213: 7252016762689501115
+    second: SoftEdgeGround_55
+  - first:
+      213: 8290562574472210485
+    second: SoftEdgeGround_56
+  - first:
+      213: -6504689905207361649
+    second: SoftEdgeGround_57
+  - first:
+      213: 8499582884707181839
+    second: SoftEdgeGround_58
+  - first:
+      213: -8769121913791634267
+    second: SoftEdgeGround_59
+  - first:
+      213: -3501635081760687864
+    second: SoftEdgeGround_60
+  - first:
+      213: 4396726461715381488
+    second: SoftEdgeGround_61
+  - first:
+      213: -3968221732819004924
+    second: SoftEdgeGround_62
+  - first:
+      213: 2472262516218089067
+    second: SoftEdgeGround_63
+  - first:
+      213: -4537341798457872727
+    second: SoftEdgeGround_64
+  - first:
+      213: -4323212746377848524
+    second: SoftEdgeGround_65
+  - first:
+      213: 5250929616835164453
+    second: SoftEdgeGround_66
+  - first:
+      213: -124962968997082620
+    second: SoftEdgeGround_67
+  - first:
+      213: 6641241336379274106
+    second: SoftEdgeGround_68
+  - first:
+      213: -7414911740489401762
+    second: SoftEdgeGround_69
+  - first:
+      213: 8166076791589440685
+    second: SoftEdgeGround_70
+  - first:
+      213: 5271577423187714149
+    second: SoftEdgeGround_71
+  - first:
+      213: -3007429088125356858
+    second: SoftEdgeGround_72
+  - first:
+      213: -3673542051603205583
+    second: SoftEdgeGround_73
+  - first:
+      213: -6170082476961608871
+    second: SoftEdgeGround_74
+  - first:
+      213: -931097926691186260
+    second: SoftEdgeGround_75
+  - first:
+      213: -5604959588222077543
+    second: SoftEdgeGround_76
+  - first:
+      213: 700248946699255250
+    second: SoftEdgeGround_77
+  - first:
+      213: -4827404893652751578
+    second: SoftEdgeGround_78
+  - first:
+      213: -4932622041292890100
+    second: SoftEdgeGround_79
+  - first:
+      213: -7061229439624569702
+    second: SoftEdgeGround_80
+  - first:
+      213: -8347204658752744796
+    second: SoftEdgeGround_81
+  - first:
+      213: -8266288376343441847
+    second: SoftEdgeGround_82
+  - first:
+      213: -3516089687366162119
+    second: SoftEdgeGround_83
+  - first:
+      213: -2926055003441032897
+    second: SoftEdgeGround_84
+  - first:
+      213: 899234230653856421
+    second: SoftEdgeGround_85
+  - first:
+      213: 7618357415787898232
+    second: SoftEdgeGround_86
+  - first:
+      213: 3913324467716769071
+    second: SoftEdgeGround_87
+  - first:
+      213: 7399306907601029897
+    second: SoftEdgeGround_88
+  - first:
+      213: 995011331764927988
+    second: SoftEdgeGround_89
+  - first:
+      213: 8238447338589875716
+    second: SoftEdgeGround_90
+  - first:
+      213: -5375265116015140161
+    second: SoftEdgeGround_91
+  - first:
+      213: 860996845330932038
+    second: SoftEdgeGround_92
+  - first:
+      213: -5229391357813465312
+    second: SoftEdgeGround_93
+  - first:
+      213: 3413297419377203445
+    second: SoftEdgeGround_94
+  - first:
+      213: 1511920824730799277
+    second: SoftEdgeGround_95
+  - first:
+      213: 4467528257623710397
+    second: SoftEdgeGround_96
+  - first:
+      213: 8122452724182076952
+    second: SoftEdgeGround_97
+  - first:
+      213: -8992709272398325470
+    second: SoftEdgeGround_98
+  - first:
+      213: 742664435477507581
+    second: SoftEdgeGround_99
+  - first:
+      213: -1839472591273547683
+    second: SoftEdgeGround_100
+  - first:
+      213: -6086010392774834282
+    second: SoftEdgeGround_101
+  - first:
+      213: 5305337537426996601
+    second: SoftEdgeGround_102
+  - first:
+      213: 1902556999960452196
+    second: SoftEdgeGround_103
+  - first:
+      213: -1733087914957504906
+    second: SoftEdgeGround_104
+  - first:
+      213: -2473305475210657198
+    second: SoftEdgeGround_105
+  - first:
+      213: 3580920465399086428
+    second: SoftEdgeGround_106
+  - first:
+      213: -349130787351047234
+    second: SoftEdgeGround_107
+  - first:
+      213: 398614173575281746
+    second: SoftEdgeGround_108
+  - first:
+      213: -7039270846417627376
+    second: SoftEdgeGround_109
+  - first:
+      213: 480752600024244695
+    second: SoftEdgeGround_110
+  - first:
+      213: -8062856038648603588
+    second: SoftEdgeGround_111
+  - first:
+      213: 1938758346717586465
+    second: SoftEdgeGround_112
+  - first:
+      213: -2472704356900048757
+    second: SoftEdgeGround_113
+  - first:
+      213: 7463965610396370873
+    second: SoftEdgeGround_114
+  - first:
+      213: 8014340608969090876
+    second: SoftEdgeGround_115
+  - first:
+      213: -2339394594301287653
+    second: SoftEdgeGround_116
+  - first:
+      213: -4941847369699931504
+    second: SoftEdgeGround_117
+  - first:
+      213: 6234870514373425070
+    second: SoftEdgeGround_118
+  - first:
+      213: -8078794805059115280
+    second: SoftEdgeGround_119
+  - first:
+      213: 823086515243789856
+    second: SoftEdgeGround_120
+  - first:
+      213: -6184493477874252350
+    second: SoftEdgeGround_121
+  - first:
+      213: -668905723130750478
+    second: SoftEdgeGround_122
+  - first:
+      213: 7879560958460728211
+    second: SoftEdgeGround_123
+  - first:
+      213: 3603398858300673181
+    second: SoftEdgeGround_124
+  - first:
+      213: -3494543458916924149
+    second: SoftEdgeGround_125
+  - first:
+      213: 7733592473486735133
+    second: SoftEdgeGround_126
+  - first:
+      213: -154095690330928409
+    second: SoftEdgeGround_127
+  - first:
+      213: 1977151532437122560
+    second: SoftEdgeGround_128
+  - first:
+      213: -6221218580757932133
+    second: SoftEdgeGround_129
+  - first:
+      213: 4203119885229913998
+    second: SoftEdgeGround_130
+  - first:
+      213: -3385884726363702093
+    second: SoftEdgeGround_131
+  - first:
+      213: -1465294417175295435
+    second: SoftEdgeGround_132
+  - first:
+      213: 8719952477735123024
+    second: SoftEdgeGround_133
+  - first:
+      213: -5160940840413690198
+    second: SoftEdgeGround_134
+  - first:
+      213: 5201742614042099262
+    second: SoftEdgeGround_135
+  - first:
+      213: 43486528208172115
+    second: SoftEdgeGround_136
+  - first:
+      213: -8496337071716354058
+    second: SoftEdgeGround_137
+  - first:
+      213: 3136523743619812132
+    second: SoftEdgeGround_138
+  - first:
+      213: 5537288347861927850
+    second: SoftEdgeGround_139
+  - first:
+      213: 4530405327961113245
+    second: SoftEdgeGround_140
+  - first:
+      213: 3631651789458357443
+    second: SoftEdgeGround_141
+  - first:
+      213: 6163167533614174236
+    second: SoftEdgeGround_142
+  - first:
+      213: 7688423476379180109
+    second: SoftEdgeGround_143
+  - first:
+      213: -9164883771943354603
+    second: SoftEdgeGround_144
+  - first:
+      213: -827177993733908858
+    second: SoftEdgeGround_145
+  - first:
+      213: 9115014269747506181
+    second: SoftEdgeGround_146
+  - first:
+      213: -8834649873528367557
+    second: SoftEdgeGround_147
+  - first:
+      213: -8623672673319967960
+    second: SoftEdgeGround_148
+  - first:
+      213: -4980077568180306301
+    second: SoftEdgeGround_149
+  - first:
+      213: -3486155090513539377
+    second: SoftEdgeGround_150
+  - first:
+      213: -3803088480055181750
+    second: SoftEdgeGround_151
+  - first:
+      213: -1796106025609593223
+    second: SoftEdgeGround_152
+  - first:
+      213: -6280080298092674365
+    second: SoftEdgeGround_153
+  - first:
+      213: -4429721227383875191
+    second: SoftEdgeGround_154
+  - first:
+      213: -6177167253337720928
+    second: SoftEdgeGround_155
+  - first:
+      213: -7349815307165558683
+    second: SoftEdgeGround_156
+  - first:
+      213: -3327776107301649883
+    second: SoftEdgeGround_157
+  - first:
+      213: 1766653945872862808
+    second: SoftEdgeGround_158
+  - first:
+      213: 8057597062525271490
+    second: SoftEdgeGround_159
+  - first:
+      213: 1054118807176546374
+    second: SoftEdgeGround_160
+  - first:
+      213: 3614682533031796263
+    second: SoftEdgeGround_161
+  - first:
+      213: 5278131303859282485
+    second: SoftEdgeGround_162
+  - first:
+      213: -578603001543513107
+    second: SoftEdgeGround_163
+  - first:
+      213: 7039596433908493750
+    second: SoftEdgeGround_164
+  - first:
+      213: 5460326253488987294
+    second: SoftEdgeGround_165
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SoftEdgeGround_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712d02bbd03042aa0800000000000000
+      internalID: -6186816630591270377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ad7bf41597ac650800000000000000
+      internalID: 6253944422694115959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ba6dd64d39bc3e0800000000000000
+      internalID: -2032368266242512017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161d5df792ae023b0800000000000000
+      internalID: -5539170077706432159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef55a96cc0c64cb10800000000000000
+      internalID: 2000842936586753534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed3e87b79d65f8c0800000000000000
+      internalID: -3966143398442811934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98610df42cf77a260800000000000000
+      internalID: 7108791009367037577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f440b0b7c5a961d0800000000000000
+      internalID: -3356969770146577163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f432617f1d448410800000000000000
+      internalID: 1478391375125951734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_9
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbda52400a3aec10800000000000000
+      internalID: 2083541550399937534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe199a5a6f87cd80800000000000000
+      internalID: -8230452107047002376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_11
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b891107292f83d0800000000000000
+      internalID: -3202295562538218645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159e50ec5495291f0800000000000000
+      internalID: -1039670407625053871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a1793ad2f1164e0800000000000000
+      internalID: -1990275279442470251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f3a1e966358a710800000000000000
+      internalID: 1704704159164022586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8f2ad9a46fae0b0800000000000000
+      internalID: -5698471578151225106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0ee14a1fb8ec270800000000000000
+      internalID: 8272703435483046101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_17
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3731a62497876940800000000000000
+      internalID: 5289345357742946110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0532c0e94cffb5780800000000000000
+      internalID: -8693073435778342064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_19
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bee78e4b6a3d5fc0800000000000000
+      internalID: -3504580702470934858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b37cafb8bf8da80800000000000000
+      internalID: -8441720922879608025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_21
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00220bfc2af7d1f80800000000000000
+      internalID: -8134205014715391488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_22
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077c7dae9a24c40a0800000000000000
+      internalID: -6896063631854155920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_23
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e23e6a920a073a50800000000000000
+      internalID: 6500675593429725925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050495de5ddcb5db0800000000000000
+      internalID: -4802018258966724528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec866b125ab9ba00800000000000000
+      internalID: 772853672880540897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f446b2df00d62ccd0800000000000000
+      internalID: -2539347388868631473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad1d0a0e02b88ea0800000000000000
+      internalID: -5870246340909523547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e616e75df9bd00d50800000000000000
+      internalID: 6701597725055410542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ed6e07d7e1fb830800000000000000
+      internalID: 4089020510789623371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505af96bbfd91c480800000000000000
+      internalID: -8880643285771639547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_31
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6bd53573c793320800000000000000
+      internalID: 2538196442063681278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112d4f76ba3f1ae40800000000000000
+      internalID: 5666077723717849617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_33
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ddbbab25121d770800000000000000
+      internalID: 8633718599849860497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SoftEdgeGround_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca979b0eb9680fb90800000000000000
+      internalID: -7210114999371859540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cfe383a01ee632e4083fb5c5a5f4b51b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":6.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      SoftEdgeGround_0: -6186816630591270377
+      SoftEdgeGround_1: 6253944422694115959
+      SoftEdgeGround_10: -8230452107047002376
+      SoftEdgeGround_11: -3202295562538218645
+      SoftEdgeGround_12: -1039670407625053871
+      SoftEdgeGround_13: -1990275279442470251
+      SoftEdgeGround_14: 1704704159164022586
+      SoftEdgeGround_15: -5698471578151225106
+      SoftEdgeGround_16: 8272703435483046101
+      SoftEdgeGround_17: 5289345357742946110
+      SoftEdgeGround_18: -8693073435778342064
+      SoftEdgeGround_19: -3504580702470934858
+      SoftEdgeGround_2: -2032368266242512017
+      SoftEdgeGround_20: -8441720922879608025
+      SoftEdgeGround_21: -8134205014715391488
+      SoftEdgeGround_22: -6896063631854155920
+      SoftEdgeGround_23: 6500675593429725925
+      SoftEdgeGround_24: -4802018258966724528
+      SoftEdgeGround_25: 772853672880540897
+      SoftEdgeGround_26: -2539347388868631473
+      SoftEdgeGround_27: -5870246340909523547
+      SoftEdgeGround_28: 6701597725055410542
+      SoftEdgeGround_29: 4089020510789623371
+      SoftEdgeGround_3: -5539170077706432159
+      SoftEdgeGround_30: -8880643285771639547
+      SoftEdgeGround_31: 2538196442063681278
+      SoftEdgeGround_32: 5666077723717849617
+      SoftEdgeGround_33: 8633718599849860497
+      SoftEdgeGround_34: -7210114999371859540
+      SoftEdgeGround_4: 2000842936586753534
+      SoftEdgeGround_5: -3966143398442811934
+      SoftEdgeGround_6: 7108791009367037577
+      SoftEdgeGround_7: -3356969770146577163
+      SoftEdgeGround_8: 1478391375125951734
+      SoftEdgeGround_9: 2083541550399937534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

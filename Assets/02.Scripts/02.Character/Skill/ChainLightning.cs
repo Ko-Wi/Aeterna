@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class ChainLightning : MonoBehaviour
 {
+    // 풀에서 꺼낼 때 이번 시전의 상태를 전달받습니다.
+    [System.NonSerialized] public SkillCooldown cooldown;
+
     private ParticleSystem particles;
     [SerializeField] private float jumpDelay = 0.12f;
     [SerializeField, Min(0.01f)] private float arcLifetime = 0.2f;
@@ -43,6 +46,7 @@ public class ChainLightning : MonoBehaviour
 
     public void Init(SkillManager skillManager, MonsterController firstTarget, double damage)
     {
+        cooldown.SetCastTimeLeft(jumpDelay * 2f);
         StartCoroutine(AttackTargets(skillManager, firstTarget.transform.position, firstTarget, damage));
     }
 
@@ -68,6 +72,8 @@ public class ChainLightning : MonoBehaviour
             target = skillManager.FindSkillTarget(hitMonsters);
         }
 
+        // 남은 번개 잔상은 쿨타임을 지연시키지 않습니다.
+        cooldown.Finish();
         if (hitMonsters.Count > 1)
             yield return new WaitForSeconds(arcLifetime);
 

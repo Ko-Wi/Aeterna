@@ -21,6 +21,7 @@ public class BackgroundManager : MonoBehaviour
     [SerializeField, Min(1)] private int stagesPerMap = 5;
 
     private MyObject myChar;
+    private SkillManager skillManager;
 
     private int lastStage = -1;
     private int currentMapIndex = -1;
@@ -52,6 +53,7 @@ public class BackgroundManager : MonoBehaviour
     private void Start()
     {
         myChar = MyObject.MyChar;
+        skillManager = FindFirstObjectByType<SkillManager>();
         RefreshStageMap();
     }
 
@@ -85,6 +87,11 @@ public class BackgroundManager : MonoBehaviour
         int mapIndex =
             (stageIndex / Mathf.Max(1, stagesPerMap)) % Field.Length;
 
+        // 배경이 같은 스테이지로 이동해도 이전 스킬은 남기지 않습니다.
+        // 배경까지 바뀌는 경우에는 ApplyMap에서 한 번만 종료합니다.
+        if (mapIndex == currentMapIndex && lastStage >= 0 && lastStage != stage && skillManager)
+            skillManager.ResetAllSkills();
+
         return ApplyMap(mapIndex);
     }
 
@@ -95,6 +102,10 @@ public class BackgroundManager : MonoBehaviour
 
         if (currentMapIndex == mapIndex)
             return true;
+
+        // 최초 배치와 동일한 맵 재요청은 제외하고 전환 직전에 종료합니다.
+        if (currentMapIndex >= 0 && skillManager)
+            skillManager.ResetAllSkills();
 
         // 선택한 필드와 장식 묶음만 활성화
         SetActiveMap(Field, mapIndex);

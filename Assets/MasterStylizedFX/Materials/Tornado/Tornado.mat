@@ -214,3 +214,4 @@ Material:
     - _UVRange: {r: 0, g: 2, b: -1, a: 0}
     - _Vector0: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

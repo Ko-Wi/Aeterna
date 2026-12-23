@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 using PathologicalGames;
 
 public interface IEnemy
@@ -19,7 +20,7 @@ public class MonsterController : MonoBehaviour, IEnemy
     MyObject myChar;
     GameManager gameManager;
 
-    private Collider2D _collider2D;
+    public Collider2D _collider2D;
 
     // 이 몬스터를 소환한 풀
     private SpawnPool monsterPool;
@@ -54,6 +55,18 @@ public class MonsterController : MonoBehaviour, IEnemy
 
     [Header("이동 기준점")]
     [SerializeField] private Transform pathAnchor;
+
+    // 이 몬스터에게 감속을 건 장판과 각 장판의 이동속도 배율입니다.
+    private readonly Dictionary<AreaDamageSkill, float> fieldSlows = new Dictionary<AreaDamageSkill, float>();
+    private float slowMultiplier = 1f; // 장판 밖에서는 원래 이동속도인 1배
+    private Transform slowEffect;
+    
+    [Header("슬로우 색상")]
+    [SerializeField] private Color slowTint = new Color(0.72f, 0.90f, 1f);
+
+    private SpriteRenderer[] monsterSprites; // 몸, 날개, 공격·피격 모션에 사용하는 스프라이트
+    private Color[] originalSpriteColors;    // 첫 장판에 들어가기 직전의 색상
+
     private void Awake()
     {
         _anim = GetComponent<Animator>();
@@ -67,6 +80,23 @@ public class MonsterController : MonoBehaviour, IEnemy
 
         hpBarPose = transform.Find("hpBarPos");
         mainCamera = Camera.main;
+
+        monsterSprites = GetComponentsInChildren<SpriteRenderer>(true);
+        originalSpriteColors = new Color[monsterSprites.Length];
+    }
+    private void Update()
+    {
+        if (!isInitialized || isDead || pathRoute == null)
+            return;
+
+        MoveAlongPath();
+    }
+    private void LateUpdate()
+    {
+        if (!isInitialized || isDead)
+            return;
+
+        UpdateHpBarPosition();
     }
 
     public void Init(PathRoute route, int spawnPoint, SpawnPool pool)
@@ -79,7 +109,7 @@ public class MonsterController : MonoBehaviour, IEnemy
         monsterPool = pool;
         pathRoute = route;
         currentPointIndex = Mathf.Clamp(spawnPoint, 0, route.PointCount - 1);
-       
+
         // 초기화 도중에는 타겟으로 선택되지 않도록 처리
         isInitialized = false;
 
@@ -125,21 +155,6 @@ public class MonsterController : MonoBehaviour, IEnemy
         }
     }
 
-    private void Update()
-    {
-        if (!isInitialized || isDead || pathRoute == null)
-            return;
-
-        MoveAlongPath();
-    }
-    private void LateUpdate()
-    {
-        if (!isInitialized || isDead)
-            return;
-
-        UpdateHpBarPosition();
-    }
-
     private void CreateHpBar()
     {
         if (hpBar != null)
@@ -171,7 +186,10 @@ public class MonsterController : MonoBehaviour, IEnemy
             return;
 
         // 이번 프레임에서 이동할 수 있는 총 거리
-        float remainingDistance = Mathf.Max(0f, moveSpeed) * Time.deltaTime;
+        //float remainingDistance = Mathf.Max(0f, moveSpeed) * Time.deltaTime;
+
+        // 이동할 때마다 위치를 확인하므로 장판에서 나오면 다음 이동부터 원래 속도가 됩니다.
+        float remainingDistance = Mathf.Max(0f, moveSpeed) * slowMultiplier * Time.deltaTime;
 
         // 겹친 포인트가 있어도 무한 반복하지 않도록 제한
         int maxSteps = pathRoute.PointCount + 1;
@@ -272,6 +290,8 @@ public class MonsterController : MonoBehaviour, IEnemy
         if (!IsTargetable)
             return;
 
+        // 발사 후 폭주가 시작되거나 끝난 경우에도 적중 시점의 피해를 표시합니다.
+        damage = myChar.GetFinalDamage(damage);
         currentHp -= damage;
 
         Vector3 damagePosition = hpBarPose != null ? hpBarPose.position : transform.position + Vector3.up;
@@ -360,6 +380,86 @@ public class MonsterController : MonoBehaviour, IEnemy
         hpBar = null;
         hpBarSlider = null;
         hpBarRect = null;
+
+        // 재소환 전에 모든 장판과의 연결을 끊고 이동속도를 1배로 복원합니다.
+        ClearFieldSlows();
+    }
+
+    // 장판에 들어갈 때 호출합니다.
+    public void AddFieldSlow(AreaDamageSkill field, float slowPercent, Transform effectPrefab)
+    {
+        // 첫 장판에 들어갈 때만 착색합니다. 두 번째 장판에서는 원래 색을 덮어쓰지 않습니다.
+        if (fieldSlows.Count == 0)
+            SetSlowTint(true);
+
+        fieldSlows[field] = 1f - slowPercent / 100f;
+        RefreshSlowMultiplier();
+
+        // 장판 두 개가 겹쳐도 발밑 이펙트는 하나만 표시합니다.
+        if (slowEffect != null || effectPrefab == null)
+            return;
+
+        var foot = pathAnchor != null ? pathAnchor : transform;
+        var pool = PoolManager.Pools["Skill"];
+
+        // 발밑에 생성하고 자식으로 붙여 몬스터가 이동할 때 함께 따라가게 합니다.
+        slowEffect = pool.Spawn(effectPrefab, foot.position, Quaternion.identity, foot);
+    }
+    // 장판에서 나가거나 해당 장판이 사라질 때 호출합니다.
+    public void RemoveFieldSlow(AreaDamageSkill field)
+    {
+        if (!fieldSlows.Remove(field))
+            return;
+
+        RefreshSlowMultiplier();
+
+        // 마지막 장판에서 벗어나면 몸 색을 복원하고 눈송이를 반환합니다.
+        if (fieldSlows.Count == 0)
+        {
+            SetSlowTint(false);
+            ReturnSlowEffect();
+        }
+    }
+
+    private void ReturnSlowEffect()
+    {
+        if (slowEffect == null)
+            return;
+
+        var pool = PoolManager.Pools["Skill"];
+
+        // 몬스터의 자식에서 풀의 자식으로 옮겨 반환합니다.
+        pool.Despawn(slowEffect, pool.group);
+        slowEffect = null;
+    }
+
+    private void RefreshSlowMultiplier()
+    {
+        slowMultiplier = 1f;
+
+        // 겹친 장판 중 가장 강한 감속 하나를 적용합니다.
+        // 남은 장판이 없으면 위에서 설정한 1배가 그대로 유지됩니다.
+        foreach (float multiplier in fieldSlows.Values)
+            slowMultiplier = Mathf.Min(slowMultiplier, multiplier);
+    }
+
+    private void ClearFieldSlows()
+    {
+        // 장판 안에서 죽거나 풀로 회수될 때, 감속 중이던 몬스터만 색을 복원합니다.
+        if (fieldSlows.Count > 0)
+            SetSlowTint(false);
+
+        // 몬스터가 먼저 회수되면 장판 쪽에서도 이 몬스터를 제거합니다.
+        // 그래야 같은 몬스터 오브젝트가 재소환되었을 때 이전 장판과 연결되지 않습니다.
+        foreach (var field in fieldSlows.Keys)
+        {
+            if (field != null)
+                field.ForgetMonster(this);
+        }
+
+        fieldSlows.Clear();
+        slowMultiplier = 1f;
+        ReturnSlowEffect(); // 몬스터가 장판 안에서 죽거나 강제 회수될 때도 눈송이를 반환합니다.
     }
 
     // 사망으로 회수하거나 강제로 회수할 때 모두 실행되는 정리
@@ -373,6 +473,8 @@ public class MonsterController : MonoBehaviour, IEnemy
         // 스테이지 정리 등으로 살아 있는 몬스터를 강제 회수할 때도 정리
         RemoveMonsterCount();
         ReturnHpBar();
+        // 재소환 전에 모든 장판과의 연결을 끊고 이동속도를 1배로 복원합니다.
+        ClearFieldSlows(); 
 
         if (_collider2D != null)
             _collider2D.enabled = false;
@@ -391,5 +493,38 @@ public class MonsterController : MonoBehaviour, IEnemy
         }
 
         hpBarSlider.value = (float)(currentHp / maxHp);
+    }
+
+    private void SetSlowTint(bool apply)
+    {
+        for (int i = 0; i < monsterSprites.Length; i++)
+        {
+            var sprite = monsterSprites[i];
+
+            // 그림자와 사망 연출은 기존 색상을 유지합니다.
+            if (sprite.name == "Shadow" || sprite.name == "Dead")
+                continue;
+
+            Color current = sprite.color;
+
+            if (apply)
+            {
+                // 착색하기 직전의 색을 저장하므로 원래 색이 다른 부위도 복원할 수 있습니다.
+                originalSpriteColors[i] = current;
+
+                sprite.color = new Color(
+                    current.r * slowTint.r,
+                    current.g * slowTint.g,
+                    current.b * slowTint.b,
+                    current.a);
+            }
+            else
+            {
+                // RGB만 복원하고 애니메이션이 사용 중인 현재 투명도는 유지합니다.
+                Color original = originalSpriteColors[i];
+                original.a = current.a;
+                sprite.color = original;
+            }
+        }
     }
 }

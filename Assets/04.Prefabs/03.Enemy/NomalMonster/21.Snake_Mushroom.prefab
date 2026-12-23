@@ -397,6 +397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25e9ff0898ba7234087f57aefd791a83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterController
+  _collider2D: {fileID: 0}
   _enemyCategory: 0
   moveSpeed: 0.5
   _anim: {fileID: 0}

@@ -520,6 +520,11 @@ public class SpawnManager : MonoBehaviour
         //※※※※※나중에 UI효과로 변경하고 작동하게 할 예정※※※※※
         StopSpawning();
 
+        // 후퇴 전 사용 중이던 스킬을 몬스터 회수 전에 정리합니다.
+        var skillManager = FindFirstObjectByType<SkillManager>();
+        if (skillManager != null)
+            skillManager.ResetAllSkills();
+
         // 보스 타이머와 참조부터 정리
         if (uiManger != null)
             uiManger.ClearBoss();

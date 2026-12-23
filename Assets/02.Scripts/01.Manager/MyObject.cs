@@ -34,6 +34,7 @@ public class MyObject : MonoBehaviour
     public double Gold;
     public int Gem;
     public int Orihalcon = 100;
+    public int SkillBook;
 
     public int LanguageNum = 0;
     [Header("스테이지")]
@@ -57,6 +58,15 @@ public class MyObject : MonoBehaviour
     public float BaseCriticalRate = 0f;       // 장비 없이 가지는 기본 확률(%)
     public float BaseAttackSpeed = 1.5f;  // 기본 공격 애니메이션 배율
     public float CriticalDamageMultiplier = 2f; // 크리티컬 발생 시 데미지 배율
+    [Header("스킬")]
+    // SkillTable index 순서입니다. 모두 미보유로 시작하고 소환으로 얻으면 1레벨이 됩니다.
+    // 0은 미보유, 1~100은 현재 스킬 레벨입니다.
+    public int[] SkillLevels;
+    public SkillType[] SkillSet = { SkillType.None, SkillType.None, SkillType.None };
+    // 강화 재료로 모아 둔 스킬별 수량입니다. 강화 버튼을 누르기 전까지 줄지 않습니다.
+    public int[] SkillCounts;
+    public int SkillSummonLevel = 1;    // 스킬 소환 레벨
+    public int SkillSummonCnt = 0;      // 다음 소환 레벨까지 쌓인 소환 횟수
     [Header("장비 인덱스")]
     public PartsCategory[] categories;
 
@@ -106,6 +116,8 @@ public class MyObject : MonoBehaviour
     //==================== 엑셀관련 =====================
     public TextDataTemplateMgr TextDataMgr;
     public UpgradeTemplateMgr UpgradeDataMgr;
+    public SkillTemplateMgr SkillDataMgr;
+    public SkillSummonTemplateMgr SkillSummonDataMgr;
     public EquipmentLvTierTemplateMgr LvTierDataMgr;
     public EquipmentValueTemplateMgr EquipmentValueDataMgr;
 
@@ -120,10 +132,17 @@ public class MyObject : MonoBehaviour
 
         TextDataMgr = new TextDataTemplateMgr();
         UpgradeDataMgr = new UpgradeTemplateMgr();
+        SkillDataMgr = new SkillTemplateMgr();
+        SkillSummonDataMgr = new SkillSummonTemplateMgr();
         LvTierDataMgr = new EquipmentLvTierTemplateMgr();
         EquipmentValueDataMgr = new EquipmentValueTemplateMgr();
 
         OnLoadDataMgr();
+        // 모든 스킬은 0레벨(미보유)로 시작합니다.
+        SkillLevels = new int[SkillDataMgr.GetCount()];
+        SkillCounts = new int[SkillLevels.Length];
+
+        // 보유 스킬의 공격력까지 합산하므로 스킬 레벨을 정한 뒤에 계산합니다.
         RefreshEquipmentStats();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -179,14 +198,12 @@ public class MyObject : MonoBehaviour
 
     void OnLoadDataMgr()
     {
-        string TextDataResource = "01_Excel/TextTable";
-        TextDataMgr.OnDataLoad(TextDataResource);
-        string UpgradeResource = "01_Excel/UpgradeTable";
-        UpgradeDataMgr.OnDataLoad(UpgradeResource);
-        string LvTierResource = "01_Excel/EquipmentLvTier";
-        LvTierDataMgr.OnDataLoad(LvTierResource);
-        string EquipmentValueResource = "01_Excel/EquipmentValue";
-        EquipmentValueDataMgr.OnDataLoad(EquipmentValueResource);
+        TextDataMgr.OnDataLoad("01_Excel/TextTable");
+        UpgradeDataMgr.OnDataLoad("01_Excel/UpgradeTable");
+        SkillDataMgr.OnDataLoad("01_Excel/SkillTable");
+        SkillSummonDataMgr.OnDataLoad("01_Excel/SkillSummonTable");
+        LvTierDataMgr.OnDataLoad("01_Excel/EquipmentLvTier");
+        EquipmentValueDataMgr.OnDataLoad("01_Excel/EquipmentValue");
     }
 
     // 몬스터가 생성되었을 때 현재 몬스터 수 증가
@@ -211,6 +228,64 @@ public class MyObject : MonoBehaviour
         currentMonsterCount = 0;
     }
 
+    private double magicPotionAttack; // 비약으로 추가되는 공격력
+    private float magicPotionEndTime; // 비약 효과가 끝나는 게임 시간
+
+    // 재발동하면 보너스와 종료 시간을 갱신합니다.
+    public void ApplyMagicPotion(double bonusAttack, float duration)
+    {
+        magicPotionAttack = bonusAttack;
+        magicPotionEndTime = Time.time + duration;
+    }
+
+    // 평타와 스킬을 발사할 때 사용하는 실제 공격력입니다.
+    private float magicOverdriveEndTime;
+    private double magicOverdriveDamage;
+
+    public bool IsMagicOverdriveActive => Time.time < magicOverdriveEndTime;
+
+    // 재발동 시 추가 피해를 누적하지 않고 종료 시각을 갱신합니다.
+    public void ApplyMagicOverdrive(double bonusDamage, float duration)
+    {
+        magicOverdriveDamage = bonusDamage;
+        magicOverdriveEndTime = Time.time + duration;
+    }
+
+    // 치명타와 스킬 계수 계산이 끝난 실제 타격에만 고정 피해를 더합니다.
+    [System.NonSerialized] public EclipseSkill ActiveEclipse;
+
+    public double GetFinalDamage(double damage)
+    {
+        if (IsMagicOverdriveActive)
+            damage += magicOverdriveDamage;
+
+        if (ActiveEclipse != null && ActiveEclipse.IsActive)
+            damage += ActiveEclipse.BonusDamage;
+
+        return damage;
+    }
+
+    // 맵 전환 시 적용 중인 공격력과 추가 피해 버프를 종료합니다.
+    public void ClearSkillBuffs()
+    {
+        magicPotionEndTime = 0f;
+        magicPotionAttack = 0;
+        magicOverdriveEndTime = 0f;
+        magicOverdriveDamage = 0;
+        ActiveEclipse = null;
+    }
+
+    public bool IsMagicPotionActive => Time.time < magicPotionEndTime;
+
+    public double GetCombatAttack()
+    {
+        // 비약이 유지되는 동안 현재 장비 공격력에 보너스를 더합니다.
+        if (IsMagicPotionActive)
+            return TotalAttack + magicPotionAttack;
+
+        return TotalAttack;
+    }
+
     // 현재 착용 중인 모든 장비의 기본 공격력을 합산합니다.
     // 공격할 때 호출하므로 장비를 교체하면 다음 공격부터 반영됩니다.
     public double GetTotalAttack()
@@ -226,9 +301,182 @@ public class MyObject : MonoBehaviour
         attack += GetEquipmentAttack(EquippedBelt);     // 벨트
         attack += GetEquipmentAttack(EquippedShield);   // 방패
         attack += GetEquipmentAttack(EquippedWing);    // 날개
+        attack += GetSkillRetentionAttack();           // 보유 스킬
 
         return attack;
     }
+    //================================================================================================
+    //========================================== 스킬 강화 ============================================
+    //================================================================================================
+
+    // 보유한 모든 스킬의 공격력 증가량입니다. 장착하지 않아도 적용됩니다.
+    public double GetSkillRetentionAttack()
+    {
+        double attack = 0;
+
+        foreach (var skill in SkillDataMgr.GetTList())
+            attack += skill.GetRetentionValue(SkillLevels[skill.Index]);
+
+        return attack;
+    }
+
+    // 다음 레벨로 강화할 때 필요한 수량입니다. 최대 레벨이면 0입니다.
+    public int GetSkillRequiredCount(SkillType type)
+    {
+        var data = SkillSummonDataMgr.GetTemplate(SkillLevels[(int)type]);
+        return data != null ? data.SkillEnhancement : 0;
+    }
+
+    public bool CanUpgradeSkill(SkillType type)
+    {
+        int required = GetSkillRequiredCount(type);
+        return required > 0 && SkillCounts[(int)type] >= required;
+    }
+
+    // 강화 버튼을 눌렀을 때만 호출합니다. 한 번에 1레벨만 올리고 남은 수량은 유지합니다.
+    public bool UpgradeSkill(SkillType type)
+    {
+        if (!CanUpgradeSkill(type))
+            return false;
+
+        SkillCounts[(int)type] -= GetSkillRequiredCount(type);
+        SkillLevels[(int)type]++;
+        RefreshEquipmentStats();
+        return true;
+    }
+
+    // 스킬을 얻었을 때 호출합니다. 처음 얻으면 1레벨이 되고, 이후에는 수량만 쌓입니다.
+    public void AddSkill(SkillType type, int count = 1)
+    {
+        int index = (int)type;
+        if (count <= 0)
+            return;
+
+        if (SkillLevels[index] <= 0)
+        {
+            SkillLevels[index] = 1;
+            count--;
+            RefreshEquipmentStats();
+        }
+
+        SkillCounts[index] += count;
+    }
+
+    // 강화할 수 있는 스킬이 하나라도 있는지 확인합니다.
+    public bool HasUpgradableSkill()
+    {
+        for (int i = 0; i < SkillLevels.Length; i++)
+        {
+            if (CanUpgradeSkill((SkillType)i))
+                return true;
+        }
+        return false;
+    }
+
+    // 모든 스킬을 가진 수량만큼 끝까지 강화합니다.
+    public void UpgradeAllSkills()
+    {
+        for (int i = 0; i < SkillLevels.Length; i++)
+        {
+            while (UpgradeSkill((SkillType)i)) { }
+        }
+    }
+
+    //================================================================================================
+    //========================================== 스킬 소환 ============================================
+    //================================================================================================
+
+    public const int SkillSummonCost = 200;     // 한 번 소환할 때 쓰는 스킬북 수
+    public const int SkillSummonAmount = 5;     // 한 번에 나오는 스킬 수
+
+    // 소환 결과 창에 보여 줄 스킬 한 개의 정보입니다.
+    public struct SkillSummonResult
+    {
+        public SkillType Type;
+        public bool IsNew;      // 이번 소환으로 처음 얻은 스킬인지 여부
+    }
+
+    public bool CanSummonSkill()
+    {
+        return SkillBook >= SkillSummonCost;
+    }
+
+    // 스킬북을 쓰고 스킬 5개를 뽑습니다. 5개 모두 누르기 전의 소환 레벨 확률을 따릅니다.
+    // 뽑은 순서대로 결과를 돌려주며, 스킬북이 부족하면 null입니다.
+    public SkillSummonResult[] SummonSkills()
+    {
+        if (!CanSummonSkill())
+            return null;
+
+        SkillBook -= SkillSummonCost;
+        var rates = SkillSummonDataMgr.GetTemplate(SkillSummonLevel).GradeRates;
+
+        var results = new SkillSummonResult[SkillSummonAmount];
+
+        for (int i = 0; i < results.Length; i++)
+        {
+            SkillType type = GetRandomSkill(rates);
+
+            // AddSkill을 호출하면 1레벨이 되므로, 새 스킬인지는 그 전에 확인합니다.
+            results[i].Type = type;
+            results[i].IsNew = SkillLevels[(int)type] <= 0;
+            AddSkill(type);
+        }
+
+        AddSkillSummonCount(SkillSummonAmount);
+        return results;
+    }
+
+    // 확률로 등급을 정한 뒤, 같은 등급의 스킬 중 하나를 같은 확률로 고릅니다.
+    private static SkillType GetRandomSkill(float[] rates)
+    {
+        float total = 0f;
+        foreach (float rate in rates)
+            total += rate;
+
+        float roll = UnityEngine.Random.Range(0f, total);
+        int grade = 0;
+
+        for (int i = 0; i < rates.Length; i++)
+        {
+            // 확률이 0인 등급은 절대 나오지 않습니다.
+            if (rates[i] <= 0f)
+                continue;
+
+            grade = i;
+            if (roll < rates[i])
+                break;
+
+            roll -= rates[i];
+        }
+
+        int first = grade * SkillSummonTemplate.SkillsPerGrade;
+        return (SkillType)(first + UnityEngine.Random.Range(0, SkillSummonTemplate.SkillsPerGrade));
+    }
+
+    // 소환 횟수를 쌓고 필요한 만큼 차면 소환 레벨을 올립니다. 남은 횟수는 다음 레벨로 넘깁니다.
+    private void AddSkillSummonCount(int count)
+    {
+        SkillSummonCnt += count;
+
+        while (true)
+        {
+            // 최대 레벨은 NextCnt가 0이며 더 이상 횟수를 쌓지 않습니다.
+            int required = SkillSummonDataMgr.GetTemplate(SkillSummonLevel).NextCnt;
+            if (required <= 0)
+            {
+                SkillSummonCnt = 0;
+                return;
+            }
+
+            if (SkillSummonCnt < required)
+                return;
+
+            SkillSummonCnt -= required;
+            SkillSummonLevel++;
+        }
+    }
+
     // 기본 확률과 착용 장비의 크리티컬 확률을 합산합니다.
     // 반환값은 0~100 사이의 퍼센트입니다.
     public float GetTotalCriticalRate()

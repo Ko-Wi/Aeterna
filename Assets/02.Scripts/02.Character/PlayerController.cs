@@ -406,17 +406,15 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        projectile.Init(target, myChar.GetTotalAttack());
-        // 투사체마다 크리티컬 여부를 한 번 판정합니다.
-        bool critical = myChar.IsCriticalHit();
+        // 발사 시점의 공격력에 마력 비약 효과를 포함합니다.
         // 착용 장비의 기본 공격력을 합산합니다.
-        double damage = myChar.TotalAttack;
+        double damage = myChar.GetCombatAttack();
+        bool critical = myChar.IsCriticalHit();
 
-        // 크리티컬이면 지정한 배율을 적용합니다.
         if (critical)
             damage *= myChar.CriticalDamageMultiplier;
 
-        // 발사 시점의 최종 데미지와 판정 결과를 함께 전달합니다.
+        // 최종 피해와 크리티컬 여부를 투사체에 한 번만 전달합니다.
         projectile.Init(target, damage, critical);
     }
 

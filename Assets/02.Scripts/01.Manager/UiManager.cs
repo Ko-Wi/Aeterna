@@ -118,6 +118,9 @@ public class UiManager : MonoBehaviour
     public TMP_Text Gem_Text;
     public TMP_Text Orihalcon_Text;
 
+    [Header("하단 메뉴 알림")]
+    public GameObject SkillMenuAlert;       // Character_Tab/Normal 안의 빨간 점
+
     [Header("판매 금액 표시")]
     public TMP_Text Sell_Text;
 
@@ -135,6 +138,27 @@ public class UiManager : MonoBehaviour
     [Header("============등급 색상==========")]
     public Color[] bgColor;
     public Color[] highLight1Color;
+
+    [Header("전투 스킬")]
+    [SerializeField] private Transform SkillPanel;
+    [SerializeField] private Sprite[] SkillIcons;
+
+    private SkillManager skillManager;
+    private SkillSlotUI[] skillSlots;
+
+    private class SkillSlotUI
+    {
+        public GameObject normal;
+        public GameObject empty;
+        public UnityEngine.UI.Image background;
+        public UnityEngine.UI.Image icon;
+        public UnityEngine.UI.Image coolTime;
+        public TMP_Text skillTime;
+        public SkillType currentSkill;
+        public int previousSeconds;
+        public UnityEngine.UI.Image castingBorder;
+        public bool isCasting;
+    }
 
     [Header("단조 등업 관련")]
     [SerializeField] private GameObject summonDropRate;
@@ -197,6 +221,9 @@ public class UiManager : MonoBehaviour
         Sell_Text.raycastTarget = false;
         Sell_Text.gameObject.SetActive(false);
 
+        skillManager = FindFirstObjectByType<SkillManager>();
+        InitSkillPanel();
+
         BindForgeEquipmentInfoButtons(); 
     }
 
@@ -223,9 +250,125 @@ public class UiManager : MonoBehaviour
         StageUISet();                           // 전투 진행 값과 저장된 보스 참조를 읽어 UI 갱신
         UpdateBossTimer();                      // 시간 초과 처리를 먼저 실행
         OfflineUISet();                         //오프라인관련
+        SkillUISet();
+        SkillMenuAlertSet();                    // 스킬창이 닫혀 있을 때의 알림 점 갱신
         UpdateForgeUpgrade();                   //포지 등급업그레이드창 강화버튼 체크부분
     }
    
+    // 슬롯의 자식 오브젝트는 처음 한 번만 찾아 저장합니다.
+    private void InitSkillPanel()
+    {
+        skillSlots = new SkillSlotUI[myChar.SkillSet.Length];
+
+        for (int i = 0; i < skillSlots.Length; i++)
+        {
+            var frame = SkillPanel.GetChild(i);
+            var normal = frame.Find("Normal");
+            var bg = normal.Find("Bg(Mask)");
+
+            // 현재 세 슬롯은 모두 사용 가능합니다.
+            frame.Find("Lock").gameObject.SetActive(false);
+            frame.Find("Disabled").gameObject.SetActive(false);
+
+            var slot = new SkillSlotUI();
+            slot.normal = normal.gameObject;
+            slot.empty = frame.Find("Empty").gameObject;
+            slot.background = bg.GetComponent<UnityEngine.UI.Image>();
+            slot.icon = bg.Find("Skill").GetComponent<UnityEngine.UI.Image>();
+            slot.coolTime = bg.Find("CoolTime").GetComponent<UnityEngine.UI.Image>();
+            slot.castingBorder = normal.Find("CastingBorder").GetComponent<UnityEngine.UI.Image>();
+            slot.skillTime = normal.Find("SkillTime").GetComponent<TMP_Text>();
+            skillSlots[i] = slot;
+            RefreshSkillSlot(i);
+        }
+    }
+
+    // 스킬 화면에서도 전투 슬롯과 같은 아이콘을 사용합니다.
+    public Sprite GetSkillIcon(int skillIndex)
+    {
+        return SkillIcons[skillIndex];
+    }
+
+    // 장착, 교체, 해제 시에만 아이콘과 등급 배경을 변경합니다.
+    private void RefreshSkillSlot(int index)
+    {
+        var slot = skillSlots[index];
+        slot.currentSkill = myChar.SkillSet[index];
+        slot.castingBorder.fillAmount = 0f;
+        slot.isCasting = false;
+        slot.previousSeconds = -1;
+
+        bool equipped = slot.currentSkill != SkillType.None;
+        slot.normal.SetActive(equipped);
+        slot.empty.SetActive(!equipped);
+        if (!equipped)
+            return;
+
+        // SkillTable은 등급별로 세 스킬씩 등록되어 있습니다.
+        int skillIndex = (int)slot.currentSkill;
+        slot.icon.sprite = SkillIcons[skillIndex];
+        slot.background.color = bgColor[skillIndex / 3];
+    }
+
+    private void SkillUISet()
+    {
+        for (int i = 0; i < skillSlots.Length; i++)
+        {
+            var slot = skillSlots[i];
+            var type = myChar.SkillSet[i];
+            if (slot.currentSkill != type)
+                RefreshSkillSlot(i);
+
+            if (type == SkillType.None)
+                continue;
+
+            // 시전 중에는 아이콘을 가리지 않고 노란 테두리만 시계 방향으로 줄입니다.
+            if (skillManager.IsCasting(type))
+            {
+                if (!slot.isCasting)
+                {
+                    slot.isCasting = true;
+                    slot.previousSeconds = -1;
+                    slot.skillTime.text = "";
+                    slot.coolTime.fillAmount = 0f;
+                }
+
+                // 약 1초마다 테두리의 불투명도를 70~100% 사이에서 부드럽게 조절합니다.
+                float alpha = 0.85f + 0.15f * Mathf.Sin(Time.time * Mathf.PI * 2f);
+                slot.castingBorder.canvasRenderer.SetAlpha(alpha);
+                slot.castingBorder.fillAmount = skillManager.GetCastRatio(type);
+                continue;
+            }
+
+            // 시전이 끝나면 테두리를 숨기고 기존 쿨타임 게이지와 숫자를 표시합니다.
+            if (slot.isCasting)
+            {
+                slot.isCasting = false;
+                slot.castingBorder.fillAmount = 0f;
+            }
+
+            slot.coolTime.fillAmount = skillManager.GetCooldownRatio(type);
+            int seconds = Mathf.CeilToInt(skillManager.GetRemainingCooldown(type));
+            if (slot.previousSeconds == seconds)
+                continue;
+
+            slot.previousSeconds = seconds;
+            slot.skillTime.text = seconds > 0 ? seconds.ToString() : "";
+        }
+    }
+
+    // 강화하거나 소환할 수 있는 스킬이 있으면 하단 메뉴에 빨간 점을 켭니다.
+    // SkillPanelUI는 스킬창이 닫히면 멈추므로, 항상 켜져 있는 UiManager에서 확인합니다.
+    // 점은 Normal의 자식이라 스킬창이 열려 있는 동안에는 Focus에 가려집니다.
+    private void SkillMenuAlertSet()
+    {
+        bool canUse = myChar.HasUpgradableSkill() || myChar.CanSummonSkill();
+
+        // 상태가 바뀐 순간에만 켜고 끕니다.
+        if (SkillMenuAlert.activeSelf != canUse)
+            SkillMenuAlert.SetActive(canUse);
+    }
+
     public void CostUISet()
     {
         Gold_Text.text = myChar.Gold.ToCurrencyString();

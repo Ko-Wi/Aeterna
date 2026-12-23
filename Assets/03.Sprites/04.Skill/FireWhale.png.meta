@@ -1,0 +1,718 @@
+fileFormatVersion: 2
+guid: bf4d13a3fe76e594eb117585d20972a2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3162027793934256053
+    second: FireWhale_4x3_128_0
+  - first:
+      213: 1951721256111442277
+    second: FireWhale_4x3_128_1
+  - first:
+      213: -3786505405194283247
+    second: FireWhale_4x3_128_2
+  - first:
+      213: 1393241039623090965
+    second: FireWhale_4x3_128_3
+  - first:
+      213: 1690211182124423642
+    second: FireWhale_4x3_128_4
+  - first:
+      213: 6307973066717011367
+    second: FireWhale_4x3_128_5
+  - first:
+      213: -423997334734955276
+    second: FireWhale_4x3_128_6
+  - first:
+      213: 7336547357512622235
+    second: FireWhale_4x3_128_7
+  - first:
+      213: -5152766159395478387
+    second: FireWhale_4x3_128_8
+  - first:
+      213: 8338846868570442324
+    second: FireWhale_4x3_128_9
+  - first:
+      213: -331187358707640152
+    second: FireWhale_4x3_128_10
+  - first:
+      213: 2613311334880414996
+    second: FireWhale_4x3_128_11
+  - first:
+      213: -8238374708211208026
+    second: FireWhale_4x3_128_12
+  - first:
+      213: 8766651284814980563
+    second: FireWhale_4x3_128_13
+  - first:
+      213: -8468302151735570114
+    second: FireWhale_4x3_128_14
+  - first:
+      213: 1509947505006470144
+    second: FireWhale_4x3_128_15
+  - first:
+      213: -1250196673358835640
+    second: FireWhale_4x3_128_16
+  - first:
+      213: -8581828556678289900
+    second: FireWhale_4x3_128_17
+  - first:
+      213: -8658102395987069096
+    second: FireWhale_4x3_128_18
+  - first:
+      213: -4497263705551761128
+    second: FireWhale_4x3_128_19
+  - first:
+      213: -8765103294567272224
+    second: FireWhale_4x3_128_20
+  - first:
+      213: 8698650641154877303
+    second: FireWhale_4x3_128_21
+  - first:
+      213: -3629531286556505075
+    second: FireWhale_4x3_128_22
+  - first:
+      213: -777598125023947402
+    second: FireWhale_4x3_128_23
+  - first:
+      213: 9129352065627592873
+    second: FireWhale_4x3_128_24
+  - first:
+      213: 1636657935681765059
+    second: FireWhale_4x3_128_25
+  - first:
+      213: 1617974213203930894
+    second: FireWhale_4x3_128_26
+  - first:
+      213: 7259495832752163147
+    second: FireWhale_4x3_128_27
+  - first:
+      213: 7125551282687596668
+    second: FireWhale_4x3_128_28
+  - first:
+      213: -1289014669519594494
+    second: FireWhale_4x3_128_29
+  - first:
+      213: 8472555962169091754
+    second: FireWhale_4x3_128_30
+  - first:
+      213: -8118478273458554694
+    second: FireWhale_4x3_128_31
+  - first:
+      213: 8117316207166915779
+    second: FireWhale_4x3_128_32
+  - first:
+      213: -631653586381483068
+    second: FireWhale_4x3_128_33
+  - first:
+      213: 1040855738413274351
+    second: FireWhale_4x3_128_34
+  - first:
+      213: 3644216765419341180
+    second: FireWhale_4x3_128_35
+  - first:
+      213: 8994788197325194611
+    second: FireWhale_4x3_128_36
+  - first:
+      213: 63596653094656234
+    second: FireWhale_4x3_128_37
+  - first:
+      213: -5342395173812623334
+    second: FireWhale_4x3_128_38
+  - first:
+      213: -2821949996830333956
+    second: FireWhale_4x3_128_39
+  - first:
+      213: 3726722092397823114
+    second: FireWhale_4x3_128_40
+  - first:
+      213: -7049942540825954717
+    second: FireWhale_4x3_128_41
+  - first:
+      213: 7011132293565396799
+    second: FireWhale_4x3_128_42
+  - first:
+      213: 1077373341270282386
+    second: FireWhale_4x3_128_43
+  - first:
+      213: 4424449896374363568
+    second: FireWhale_4x3_128_44
+  - first:
+      213: -1659623628548979406
+    second: FireWhale_4x3_128_45
+  - first:
+      213: 4086347194097726385
+    second: FireWhale_4x3_128_46
+  - first:
+      213: -5462825199573993178
+    second: FireWhale_4x3_128_47
+  - first:
+      213: -2362663489989598926
+    second: FireWhale_4x3_128_48
+  - first:
+      213: 683491321256130663
+    second: FireWhale_4x3_128_49
+  - first:
+      213: 1685789069080568909
+    second: FireWhale_4x3_128_50
+  - first:
+      213: 875683492519904904
+    second: FireWhale_4x3_128_51
+  - first:
+      213: 8121048713085567080
+    second: FireWhale_4x3_128_52
+  - first:
+      213: -8859191703409557449
+    second: FireWhale_4x3_128_53
+  - first:
+      213: -579671281119431929
+    second: FireWhale_4x3_128_54
+  - first:
+      213: -9052633333543935681
+    second: FireWhale_4x3_128_55
+  - first:
+      213: -5874793242867809361
+    second: FireWhale_4x3_128_56
+  - first:
+      213: 755236155209862112
+    second: FireWhale_4x3_128_57
+  - first:
+      213: -3251721092097440207
+    second: FireWhale_4x3_128_58
+  - first:
+      213: 3314617984815093775
+    second: FireWhale_4x3_128_59
+  - first:
+      213: 2330572422156733883
+    second: FireWhale_4x3_128_60
+  - first:
+      213: -5758235550628955
+    second: FireWhale_4x3_128_61
+  - first:
+      213: 1234886298101186375
+    second: FireWhale_4x3_128_62
+  - first:
+      213: -5399909889717036924
+    second: FireWhale_4x3_128_63
+  - first:
+      213: 438289435343836097
+    second: FireWhale_4x3_128_64
+  - first:
+      213: -8193919361850577194
+    second: FireWhale_4x3_128_65
+  - first:
+      213: -3681183977005034193
+    second: FireWhale_4x3_128_66
+  - first:
+      213: 497170258119789623
+    second: FireWhale_4x3_128_67
+  - first:
+      213: 7570272933019571572
+    second: FireWhale_4x3_128_68
+  - first:
+      213: 5856906314110819805
+    second: FireWhale_4x3_128_69
+  - first:
+      213: 6462307560733661781
+    second: FireWhale_4x3_128_70
+  - first:
+      213: -4351468890633439551
+    second: FireWhale_4x3_128_71
+  - first:
+      213: 35998575565015925
+    second: FireWhale_4x3_128_72
+  - first:
+      213: -8583345276906303321
+    second: FireWhale_4x3_128_73
+  - first:
+      213: -907707661229201087
+    second: FireWhale_4x3_128_74
+  - first:
+      213: -2828387256737634318
+    second: FireWhale_4x3_128_75
+  - first:
+      213: 2987417458990836806
+    second: FireWhale_4x3_128_76
+  - first:
+      213: 492022495324323725
+    second: FireWhale_4x3_128_77
+  - first:
+      213: 4094000884082905787
+    second: FireWhale_4x3_128_78
+  - first:
+      213: 9202331470317782856
+    second: FireWhale_4x3_128_79
+  - first:
+      213: -5640156447176533766
+    second: FireWhale_4x3_128_80
+  - first:
+      213: -2550386232613611358
+    second: FireWhale_4x3_128_81
+  - first:
+      213: -611863205106242780
+    second: FireWhale_4x3_128_82
+  - first:
+      213: -2943297912837178594
+    second: FireWhale_4x3_128_83
+  - first:
+      213: -5456818179194756948
+    second: FireWhale_4x3_128_84
+  - first:
+      213: -585170226082110509
+    second: FireWhale_4x3_128_85
+  - first:
+      213: -3398328448025724993
+    second: FireWhale_4x3_128_86
+  - first:
+      213: 8133214461482365216
+    second: FireWhale_4x3_128_87
+  - first:
+      213: -5499795732901495880
+    second: FireWhale_4x3_128_88
+  - first:
+      213: 6638994820453953501
+    second: FireWhale_4x3_128_89
+  - first:
+      213: -2600313601772792720
+    second: FireWhale_4x3_128_90
+  - first:
+      213: 6548507602665322241
+    second: FireWhale_4x3_128_91
+  - first:
+      213: 2315078511702588346
+    second: FireWhale_4x3_128_92
+  - first:
+      213: -959674084471054967
+    second: FireWhale_4x3_128_93
+  - first:
+      213: 3143514859062421838
+    second: FireWhale_4x3_128_94
+  - first:
+      213: 3183500524839509607
+    second: FireWhale_4x3_128_95
+  - first:
+      213: -651096045165106440
+    second: FireWhale_4x3_128_96
+  - first:
+      213: -1885192405803545095
+    second: FireWhale_4x3_128_97
+  - first:
+      213: -12867793314303211
+    second: FireWhale_4x3_128_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FireWhale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f03734671dd32f045982beb606fa185a
+      internalID: -1041062125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82005fc39d04add479f528cb06dd210e
+      internalID: 1009457762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9832a30bd1cb643bc3af028255cc71
+      internalID: -1859155561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cc4f913b46e4884d8f81f5678579ded
+      internalID: -40552159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a402f6b0855f092458d1078847600c33
+      internalID: -1932972897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 500f92e24ed61b94f83d8032fdd2e3b2
+      internalID: -2018802487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d387f5fba216d4d92d81209525cf29
+      internalID: -1291919040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_7
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b3182a2c88bb294f8fb967e3c028564
+      internalID: 1402848024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70b155e44cba46547b5e8a17723759d9
+      internalID: 2100580979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14d37dab892eda647b8888ee1c615b1d
+      internalID: 1128149743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b92ea13dc4e9024b8fe044f2cede7d9
+      internalID: -1512429443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireWhale_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b278308bb364614fbd9d0043178e6a6
+      internalID: -1740902967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4e97ccb014db0874db2e2f4b50ea774b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FireWhale_0: -1041062125
+      FireWhale_1: 1009457762
+      FireWhale_10: -1512429443
+      FireWhale_11: -1740902967
+      FireWhale_2: -1859155561
+      FireWhale_3: -40552159
+      FireWhale_4: -1932972897
+      FireWhale_5: -2018802487
+      FireWhale_6: -1291919040
+      FireWhale_7: 1402848024
+      FireWhale_8: 2100580979
+      FireWhale_9: 1128149743
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

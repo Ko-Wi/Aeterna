@@ -1,0 +1,673 @@
+fileFormatVersion: 2
+guid: d48e7a70fa52a174a96631c4aa7bdccc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1122764733608408732
+    second: ShadowDevourer_4x3_128_0
+  - first:
+      213: 6794834540252133721
+    second: ShadowDevourer_4x3_128_1
+  - first:
+      213: -5898767590712514225
+    second: ShadowDevourer_4x3_128_2
+  - first:
+      213: -184542615673248363
+    second: ShadowDevourer_4x3_128_3
+  - first:
+      213: 6948445382994116382
+    second: ShadowDevourer_4x3_128_4
+  - first:
+      213: -2619354332003959875
+    second: ShadowDevourer_4x3_128_5
+  - first:
+      213: -6225444250931499417
+    second: ShadowDevourer_4x3_128_6
+  - first:
+      213: -1190692904119159235
+    second: ShadowDevourer_4x3_128_7
+  - first:
+      213: 5383449636197613347
+    second: ShadowDevourer_4x3_128_8
+  - first:
+      213: 9195598084452334642
+    second: ShadowDevourer_4x3_128_9
+  - first:
+      213: 8828322837136867393
+    second: ShadowDevourer_4x3_128_10
+  - first:
+      213: -8047452825045238825
+    second: ShadowDevourer_4x3_128_11
+  - first:
+      213: 302814276658216691
+    second: ShadowDevourer_4x3_128_12
+  - first:
+      213: -7157704388232328909
+    second: ShadowDevourer_4x3_128_13
+  - first:
+      213: -2826831275763786174
+    second: ShadowDevourer_4x3_128_14
+  - first:
+      213: -7865571260214516342
+    second: ShadowDevourer_4x3_128_15
+  - first:
+      213: 5950508099120835747
+    second: ShadowDevourer_4x3_128_16
+  - first:
+      213: 5805195656808544841
+    second: ShadowDevourer_4x3_128_17
+  - first:
+      213: -6583772559509789950
+    second: ShadowDevourer_4x3_128_18
+  - first:
+      213: 150077359736833641
+    second: ShadowDevourer_4x3_128_19
+  - first:
+      213: -6320078748605752124
+    second: ShadowDevourer_4x3_128_20
+  - first:
+      213: 8748100125456952703
+    second: ShadowDevourer_4x3_128_21
+  - first:
+      213: -5416859142446167836
+    second: ShadowDevourer_4x3_128_22
+  - first:
+      213: -8281852702317879942
+    second: ShadowDevourer_4x3_128_23
+  - first:
+      213: -6069766637172253324
+    second: ShadowDevourer_4x3_128_24
+  - first:
+      213: 5542254387284874736
+    second: ShadowDevourer_4x3_128_25
+  - first:
+      213: 1812554284321818190
+    second: ShadowDevourer_4x3_128_26
+  - first:
+      213: -8593283991725688005
+    second: ShadowDevourer_4x3_128_27
+  - first:
+      213: 4046541785080100314
+    second: ShadowDevourer_4x3_128_28
+  - first:
+      213: 7589303836071774309
+    second: ShadowDevourer_4x3_128_29
+  - first:
+      213: -46578891176015111
+    second: ShadowDevourer_4x3_128_30
+  - first:
+      213: 7752299723652880865
+    second: ShadowDevourer_4x3_128_31
+  - first:
+      213: 4100020039169547750
+    second: ShadowDevourer_4x3_128_32
+  - first:
+      213: -232082890688915294
+    second: ShadowDevourer_4x3_128_33
+  - first:
+      213: -1957270002118987782
+    second: ShadowDevourer_4x3_128_34
+  - first:
+      213: -8385712235506746011
+    second: ShadowDevourer_4x3_128_35
+  - first:
+      213: -9123019736822894830
+    second: ShadowDevourer_4x3_128_36
+  - first:
+      213: 1469681753273495244
+    second: ShadowDevourer_4x3_128_37
+  - first:
+      213: 3118135580891089320
+    second: ShadowDevourer_4x3_128_38
+  - first:
+      213: 4998093741385685885
+    second: ShadowDevourer_4x3_128_39
+  - first:
+      213: 2856701978812674803
+    second: ShadowDevourer_4x3_128_40
+  - first:
+      213: -2956136172521423942
+    second: ShadowDevourer_4x3_128_41
+  - first:
+      213: 3628223393659205656
+    second: ShadowDevourer_4x3_128_42
+  - first:
+      213: 6272600509325097265
+    second: ShadowDevourer_4x3_128_43
+  - first:
+      213: 2821566619543032362
+    second: ShadowDevourer_4x3_128_44
+  - first:
+      213: -425794466896016575
+    second: ShadowDevourer_4x3_128_45
+  - first:
+      213: 5920708427187121987
+    second: ShadowDevourer_4x3_128_46
+  - first:
+      213: 1038122956816516289
+    second: ShadowDevourer_4x3_128_47
+  - first:
+      213: -8452953828910836467
+    second: ShadowDevourer_4x3_128_48
+  - first:
+      213: -4348226507533726378
+    second: ShadowDevourer_4x3_128_49
+  - first:
+      213: 7550012278586533371
+    second: ShadowDevourer_4x3_128_50
+  - first:
+      213: -4033028285241187552
+    second: ShadowDevourer_4x3_128_51
+  - first:
+      213: -3242235865864509940
+    second: ShadowDevourer_4x3_128_52
+  - first:
+      213: -1156727054373487880
+    second: ShadowDevourer_4x3_128_53
+  - first:
+      213: 4354025753627210704
+    second: ShadowDevourer_4x3_128_54
+  - first:
+      213: 748187172673723467
+    second: ShadowDevourer_4x3_128_55
+  - first:
+      213: -2390733279768257164
+    second: ShadowDevourer_4x3_128_56
+  - first:
+      213: -334949762435860482
+    second: ShadowDevourer_4x3_128_57
+  - first:
+      213: 2164949222378316896
+    second: ShadowDevourer_4x3_128_58
+  - first:
+      213: -1605977172211537845
+    second: ShadowDevourer_4x3_128_59
+  - first:
+      213: -4498702548531872690
+    second: ShadowDevourer_4x3_128_60
+  - first:
+      213: -5317326126268212464
+    second: ShadowDevourer_4x3_128_61
+  - first:
+      213: -7782238516122858506
+    second: ShadowDevourer_4x3_128_62
+  - first:
+      213: -8666714911332034336
+    second: ShadowDevourer_4x3_128_63
+  - first:
+      213: 5600614599761077453
+    second: ShadowDevourer_4x3_128_64
+  - first:
+      213: 6497930476473111343
+    second: ShadowDevourer_4x3_128_65
+  - first:
+      213: 2827633915174204007
+    second: ShadowDevourer_4x3_128_66
+  - first:
+      213: 2902214388467647274
+    second: ShadowDevourer_4x3_128_67
+  - first:
+      213: 4516384185359961456
+    second: ShadowDevourer_4x3_128_68
+  - first:
+      213: -8882018259288606196
+    second: ShadowDevourer_4x3_128_69
+  - first:
+      213: 7823897485699233145
+    second: ShadowDevourer_4x3_128_70
+  - first:
+      213: -8344396248932067468
+    second: ShadowDevourer_4x3_128_71
+  - first:
+      213: -3402560351367719149
+    second: ShadowDevourer_4x3_128_72
+  - first:
+      213: -2250478708193265412
+    second: ShadowDevourer_4x3_128_73
+  - first:
+      213: -4580167971109137428
+    second: ShadowDevourer_4x3_128_74
+  - first:
+      213: 1413814310080683437
+    second: ShadowDevourer_4x3_128_75
+  - first:
+      213: 6315769040952728699
+    second: ShadowDevourer_4x3_128_76
+  - first:
+      213: -9131765925082097158
+    second: ShadowDevourer_4x3_128_77
+  - first:
+      213: -3886795373643147436
+    second: ShadowDevourer_4x3_128_78
+  - first:
+      213: -3838532320708571832
+    second: ShadowDevourer_4x3_128_79
+  - first:
+      213: -8389082069901861779
+    second: ShadowDevourer_4x3_128_80
+  - first:
+      213: -52510487433953944
+    second: ShadowDevourer_4x3_128_81
+  - first:
+      213: 8789543413580308601
+    second: ShadowDevourer_4x3_128_82
+  - first:
+      213: 5541310668934071929
+    second: ShadowDevourer_4x3_128_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShadowDevourer_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d474616f904e004e8a81664e4dfdb47
+      internalID: -762010497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 719f8f30e5f9dfc4c8be7eef28f47297
+      internalID: 1368237403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8aa463db6dc0ed438a7af103cc91c62
+      internalID: 1792019048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e101e49139c5f4d4fa4e0da5ae7bdbf7
+      internalID: -1411206708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90725df6ca0bfef4e8ae399d566f72c4
+      internalID: -259372566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac419661eee801746a2bda1573b46693
+      internalID: 1032442981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acad354115f2d441984b14f39ca07b6
+      internalID: -958129169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_7
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c9ef4474e49bb04b81bcdfb01bf6293
+      internalID: -1173722865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2275f16e6aa288143b117e8ac934792d
+      internalID: -41909937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c7817c0fe149346b47b4fb7da7cfdf
+      internalID: -1843269377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 266874479b01ce44bab057160f87e612
+      internalID: 755422252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowDevourer_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d898f1facac30b4fa3bcea2bb2e58d0
+      internalID: -1588368934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a59dc12bf309c7f41a8c9195de3462f3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ShadowDevourer_0: -762010497
+      ShadowDevourer_1: 1368237403
+      ShadowDevourer_10: 755422252
+      ShadowDevourer_11: -1588368934
+      ShadowDevourer_2: 1792019048
+      ShadowDevourer_3: -1411206708
+      ShadowDevourer_4: -259372566
+      ShadowDevourer_5: 1032442981
+      ShadowDevourer_6: -958129169
+      ShadowDevourer_7: -1173722865
+      ShadowDevourer_8: -41909937
+      ShadowDevourer_9: -1843269377
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
