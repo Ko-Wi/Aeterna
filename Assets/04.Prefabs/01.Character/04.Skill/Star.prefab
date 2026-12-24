@@ -291,3 +291,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FallingStar
   fallSpeed: 18
   trail: {fileID: 1377565482279582885}
+  hitSound: {fileID: 8300000, guid: 2dcd5da12751d034bb710af85ad18450, type: 3}
+  hitVolume: 0.4

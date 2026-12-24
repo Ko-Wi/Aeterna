@@ -10,6 +10,10 @@ public class EclipseSkill : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float initialShade = 0.5f;
     [SerializeField, Range(0f, 1f)] private float sustainedShade = 0.28f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip castSound;                   // 일식이 시작될 때
+    [SerializeField, Range(0f, 1f)] private float castVolume = 0.5f;
+
     private MyObject player;
     private Transform disk, seal;
     private Vector3 diskScale, sealScale;
@@ -52,6 +56,10 @@ public class EclipseSkill : MonoBehaviour
             started = Time.time;
             effects.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             effects.Play(true);
+
+            // 이펙트와 마찬가지로 지속 중 재시전에는 반복하지 않습니다.
+            if (castSound != null)
+                SoundManager.Instance.SoundSfx(castSound, castVolume);
         }
         player.ActiveEclipse = this;
         expires = Time.time + duration;

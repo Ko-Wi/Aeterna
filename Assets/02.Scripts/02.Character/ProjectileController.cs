@@ -8,6 +8,12 @@ public class ProjectileController : MonoBehaviour
 
     [SerializeField] private GameObject hiatEffect;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip shootSound;               // 발사할 때
+    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.5f;
+    [SerializeField] private AudioClip hitSound;                 // 몬스터에 맞았을 때
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     private Rigidbody2D __rigidbody2D;
     private MonsterController target;
     private Vector2 lastDirection = Vector2.right;
@@ -78,6 +84,10 @@ public class ProjectileController : MonoBehaviour
         targetSpawnVersion = target != null ? target.SpawnVersion : 0;
 
         UpdateDirection();
+
+        // 효과음을 비워 둔 투사체(평타 등)는 소리 없이 발사합니다.
+        if (shootSound != null)
+            SoundManager.Instance.SoundSfx(shootSound, shootVolume);
     }
 
     // 풀에서 꺼낼 때 PathologicalGames가 자동으로 호출합니다.
@@ -135,6 +145,9 @@ public class ProjectileController : MonoBehaviour
     {
         if (hiatEffect != null)
             Instantiate(hiatEffect, transform.position, Quaternion.identity);
+
+        if (hitSound != null)
+            SoundManager.Instance.SoundSfx(hitSound, hitVolume);
 
         // 최종 데미지와 크리티컬 여부를 전달합니다.
         // 몬스터는 이 결과로 피해를 적용하고 크리티컬 UI를 표시합니다.

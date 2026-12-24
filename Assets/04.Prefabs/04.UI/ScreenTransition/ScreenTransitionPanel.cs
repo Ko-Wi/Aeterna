@@ -36,7 +36,10 @@ public sealed class ScreenTransitionPanel : MonoBehaviour
     // Cover의 마지막 프레임: 부모 패널 영역이 완전히 가려졌을 때 호출됩니다.
     public void OnCoverComplete()
     {
-        SpawnManager.Instance.RetreatStage();
+        // 던전 입장이나 퇴장 중이라면 스테이지 후퇴 대신 맵을 바꿉니다.
+        if (!DungeonManager.Instance.OnScreenCovered())
+            SpawnManager.Instance.RetreatStage();
+
         covered.Invoke();
     }
 

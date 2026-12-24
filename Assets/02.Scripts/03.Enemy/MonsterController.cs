@@ -66,11 +66,13 @@ public class MonsterController : MonoBehaviour, IEnemy
 
     private SpriteRenderer[] monsterSprites; // 몸, 날개, 공격·피격 모션에 사용하는 스프라이트
     private Color[] originalSpriteColors;    // 첫 장판에 들어가기 직전의 색상
+    private BossHitReaction hitReaction;     // 던전 보스에만 있는 피격 연출 (없으면 null)
 
     private void Awake()
     {
         _anim = GetComponent<Animator>();
         _collider2D = GetComponent<Collider2D>();
+        hitReaction = GetComponent<BossHitReaction>();
 
         if (_anim != null)
         {
@@ -106,9 +108,25 @@ public class MonsterController : MonoBehaviour, IEnemy
 
         if (route == null || route.PointCount == 0 || pool == null) return;
 
-        monsterPool = pool;
         pathRoute = route;
         currentPointIndex = Mathf.Clamp(spawnPoint, 0, route.PointCount - 1);
+        StartLife(pool, true);
+    }
+
+    // 던전 보스처럼 길을 따라 돌지 않고 소환된 자리에 서 있는 몬스터를 초기화합니다.
+    public void InitStationary(SpawnPool pool)
+    {
+        myChar = MyObject.MyChar;
+        gameManager = GameManager.Instance;
+
+        pathRoute = null;   // 경로가 없으면 Update에서 이동하지 않습니다.
+        StartLife(pool, false);
+    }
+
+    // 체력, 충돌, 애니메이션을 새로 소환된 상태로 되돌립니다.
+    private void StartLife(SpawnPool pool, bool move)
+    {
+        monsterPool = pool;
 
         // 초기화 도중에는 타겟으로 선택되지 않도록 처리
         isInitialized = false;
@@ -128,8 +146,12 @@ public class MonsterController : MonoBehaviour, IEnemy
         if (_anim != null)
         {
             _anim.SetBool("Death", false);
-            _anim.SetBool("Move", true);
+            _anim.SetBool("Move", move);
         }
+
+        if (hitReaction != null)
+            hitReaction.ResetReaction();
+
         // 이전 생애의 물리 이동값 초기화 — Unity 6 기준
         if (TryGetComponent(out Rigidbody2D body))
         {
@@ -292,6 +314,11 @@ public class MonsterController : MonoBehaviour, IEnemy
 
         // 발사 후 폭주가 시작되거나 끝난 경우에도 적중 시점의 피해를 표시합니다.
         damage = myChar.GetFinalDamage(damage);
+
+        // 무릎 꿇은 보스는 더 큰 피해를 받습니다.
+        if (hitReaction != null)
+            damage *= hitReaction.DamageMultiplier;
+
         currentHp -= damage;
 
         Vector3 damagePosition = hpBarPose != null ? hpBarPose.position : transform.position + Vector3.up;
@@ -302,6 +329,10 @@ public class MonsterController : MonoBehaviour, IEnemy
         if (currentHp <= 0)
         {
             EnemyDestroy();
+        }
+        else if (hitReaction != null)
+        {
+            hitReaction.OnHit((float)(currentHp / maxHp));
         }
 
         UpdateHpBar();
@@ -327,6 +358,9 @@ public class MonsterController : MonoBehaviour, IEnemy
 
         // HP바를 풀에 반환
         ReturnHpBar();
+
+        if (hitReaction != null)
+            hitReaction.OnDeath();
 
         if (_anim != null && _anim.isActiveAndEnabled && _anim.runtimeAnimatorController != null)
         {

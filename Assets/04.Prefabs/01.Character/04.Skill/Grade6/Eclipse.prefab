@@ -24996,6 +24996,8 @@ MonoBehaviour:
   shadeColor: {r: 0.025, g: 0.012, b: 0.1, a: 1}
   initialShade: 0.5
   sustainedShade: 0.28
+  castSound: {fileID: 8300000, guid: 4e9bff56ee93c6f42b214141e44e763d, type: 3}
+  castVolume: 0.8
 --- !u!198 &8247278837470790597
 ParticleSystem:
   m_ObjectHideFlags: 0

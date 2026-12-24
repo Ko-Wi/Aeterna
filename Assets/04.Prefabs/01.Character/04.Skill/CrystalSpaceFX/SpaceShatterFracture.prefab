@@ -4919,6 +4919,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShatterSkill
   hitRadius: 1
   flashTime: 0.14
+  castSound: {fileID: 8300000, guid: c149a5b5299974c4183ac0b2ea58a9a0, type: 3}
+  castVolume: 0.5
+  hitSound: {fileID: 8300000, guid: f9ccdb916ca1dea4ea6ecbdd7dc4d9f9, type: 3}
+  hitVolume: 0.55
 --- !u!1 &1838880194631665667
 GameObject:
   m_ObjectHideFlags: 0

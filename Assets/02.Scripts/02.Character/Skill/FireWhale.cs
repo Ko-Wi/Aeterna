@@ -15,6 +15,13 @@ public class FireWhale : SummonSkill
     [SerializeField] private ParticleSystem fireTrail;
     [SerializeField] private float jumpHeight = 1.8f;
     [SerializeField] private float landingScale = 2f;
+
+    [Header("효과음")]
+    [SerializeField] private AudioClip riseSound;                   // 고래가 솟아오를 때
+    [SerializeField, Range(0f, 1f)] private float riseVolume = 0.5f;
+    [SerializeField] private AudioClip landSound;                   // 고래가 내려찍을 때
+    [SerializeField, Range(0f, 1f)] private float landVolume = 0.5f;
+
     private Vector3 origin;
     private Vector3 landing;
     private float side;
@@ -52,6 +59,8 @@ public class FireWhale : SummonSkill
         {
             // 마법진은 출발 지점에 남고 화염 잔상만 고래를 따라갑니다.
             fireTrail.Play(true);
+            if (riseSound != null)
+                SoundManager.Instance.SoundSfx(riseSound, riseVolume);
             HitArea(origin, radius, damage * damageScale);
         }
         else if (frame == 7)
@@ -68,6 +77,8 @@ public class FireWhale : SummonSkill
             transform.position = landing;
             fireTrail.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             flames.Play(true);
+            if (landSound != null)
+                SoundManager.Instance.SoundSfx(landSound, landVolume);
             HitArea(landing, radius, damage * landingScale);
             cooldown.Finish();
         }

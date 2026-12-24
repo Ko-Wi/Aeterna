@@ -5013,6 +5013,10 @@ MonoBehaviour:
   fireTrail: {fileID: 6580403501837328353}
   jumpHeight: 1.8
   landingScale: 2
+  riseSound: {fileID: 8300000, guid: 5cd691c7632755d499fbbb55bc1f0fac, type: 3}
+  riseVolume: 0.5
+  landSound: {fileID: 8300000, guid: 64fb9477894fa2e4a997518fbb1c2f15, type: 3}
+  landVolume: 0.7
 --- !u!1 &1087914849919376301
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,12 +13,19 @@ public class ThunderPhoenix : SummonSkill
     [SerializeField] private float explosionRadius = 1f;
     [SerializeField] private float passDistance = 1f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip dashSound;                   // 돌진할 때마다(3번)
+    [SerializeField, Range(0f, 1f)] private float dashVolume = 0.5f;
+    [SerializeField] private AudioClip explosionSound;              // 마지막에 폭발할 때
+    [SerializeField, Range(0f, 1f)] private float explosionVolume = 0.5f;
+
     private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
     private Vector3 from;
     private Vector3 goal;
     private Vector3 end;
     private bool rushing;
-    private bool finished;
+    // 몬스터가 없을 때 허공으로 돌진하는 최소 거리입니다.
+    private const float MinEmptyDash = 2f;
     protected override int Cycles => 3;
     protected override float FadeTime => 0.35f;
 
@@ -31,26 +38,22 @@ public class ThunderPhoenix : SummonSkill
         lightning.Clear();
         explosion.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         dashEffects.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        rushing = finished = false;
+        rushing = false;
         from = goal = end = transform.position;
     }
 
     protected override void OnFrame(int cycle, int frame)
     {
-        if (finished)
-            return;
-
         if (frame == 1 || frame == 5)
         {
             // 날개를 접는 순간 최신 위치로 직선을 확정합니다.
             var candidates = manager.GetSummonTargets();
-            if (candidates.Count == 0)
-            {
-                finished = true;
-                cooldown.Finish();
-                return;
-            }
-            Aim(candidates);
+            if (candidates.Count > 0)
+                Aim(candidates);
+            else if (frame == 1)
+                AimBack();   // 몬스터가 없어도 사라지지 않고 다음 돌진까지 살아남습니다.
+            // 5프레임에 몬스터가 없으면 1프레임에 정한 방향 그대로 허공을 가릅니다.
+
             if (frame == 1)
                 return;
             struck.Clear();
@@ -58,6 +61,8 @@ public class ThunderPhoenix : SummonSkill
             lightning.emitting = true;
             // 돌진 중에만 경로를 따라 전기와 깃털을 남깁니다.
             dashEffects.Play(true);
+            if (dashSound != null)
+                SoundManager.Instance.SoundSfx(dashSound, dashVolume);
         }
         else if (frame == 10)
         {
@@ -71,6 +76,8 @@ public class ThunderPhoenix : SummonSkill
             // 피닉스가 빠져나간 끝점이 아니라 마지막 적을 통과한 지점에서 폭발합니다.
             explosion.transform.position = goal;
             explosion.Play(true);
+            if (explosionSound != null)
+                SoundManager.Instance.SoundSfx(explosionSound, explosionVolume);
             HitArea(goal, explosionRadius, damage * damageScale);
             cooldown.Finish();
         }
@@ -108,11 +115,29 @@ public class ThunderPhoenix : SummonSkill
             bestLength = length;
             goal = from + (Vector3)direction * length;
             end = goal + (Vector3)direction * passDistance;
-            body.flipX = direction.x < 0f;
-            Vector2 facing = body.flipX ? -direction : direction;
-            float angle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg;
-            body.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+            Face(direction);
         }
+    }
+
+    // 노릴 몬스터가 없으면 방금 날아온 길을 되돌아갑니다. 화면 밖으로 계속 멀어지지 않습니다.
+    private void AimBack()
+    {
+        Vector2 delta = from - transform.position;
+        Vector2 direction = delta.sqrMagnitude > 0.0001f ? delta.normalized : Vector2.right;
+        from = transform.position;
+
+        // 마지막 돌진이었다면 도착한 자리에서 폭발합니다.
+        goal = end = from + (Vector3)direction * Mathf.Max(delta.magnitude, MinEmptyDash);
+        Face(direction);
+    }
+
+    // 날아가는 방향으로 몸을 돌립니다.
+    private void Face(Vector2 direction)
+    {
+        body.flipX = direction.x < 0f;
+        Vector2 facing = body.flipX ? -direction : direction;
+        float angle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg;
+        body.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     private void Sweep(Vector3 destination)
@@ -134,12 +159,6 @@ public class ThunderPhoenix : SummonSkill
 
     protected override void Animate(float elapsed)
     {
-        if (finished)
-        {
-            pool.Despawn(transform);
-            return;
-        }
-
         if (rushing)
         {
             float progress = (Mathf.Repeat(elapsed, 1f) * 12f - 4f) / 5f;

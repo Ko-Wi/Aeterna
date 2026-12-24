@@ -8,6 +8,11 @@ public class AstralBit : MonoBehaviour
 
     [SerializeField] private AstralMissile missile;
     [SerializeField] private Vector2 offset = new Vector2(0.74f, 0.27f);
+
+    [Header("효과음")]
+    [SerializeField] private AudioClip shootSound;                  // 0.5초마다 마력탄을 쏠 때
+    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.5f;
+
     private const float FireInterval = 0.5f;
     private Transform crystal;
     private Transform flash;
@@ -81,5 +86,8 @@ public class AstralBit : MonoBehaviour
         double damage = manager.GetSkillDamage(SkillType.AstralBit);
         var projectile = pool.Spawn(missile.transform, crystal.position, Quaternion.identity);
         projectile.GetComponent<AstralMissile>().Fire(manager, pool, enemy, damage);
+
+        if (shootSound != null)
+            SoundManager.Instance.SoundSfx(shootSound, shootVolume);
     }
 }

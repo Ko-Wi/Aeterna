@@ -43683,6 +43683,10 @@ MonoBehaviour:
   effectEndDelay: 2.85
   slowPercent: 20
   slowEffectPrefab: {fileID: 8939606733744295089, guid: 69b2683f763c5594c9761f428701efd8, type: 3}
+  castSound: {fileID: 8300000, guid: 07532e25ab2bf0e4e9520610dfe2e0ce, type: 3}
+  castVolume: 0.55
+  hitSound: {fileID: 8300000, guid: df0ec39bb7429284fb2f1c3413e68098, type: 3}
+  hitVolume: 0.45
 --- !u!58 &674001910481151827
 CircleCollider2D:
   m_ObjectHideFlags: 0

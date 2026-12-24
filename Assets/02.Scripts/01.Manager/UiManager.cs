@@ -108,6 +108,7 @@ public class UiManager : MonoBehaviour
 
     // 이번 보스가 등장했을 때 확정된 제한 시간
     private float bossTime; // 이번 보스전의 남은 시간
+    private float bossTimeLimit; // 이번 보스전의 제한 시간 (스테이지와 던전이 다릅니다)
     private bool bossTimerRunning = false;
     private int displayedBossSeconds = -1;
 
@@ -410,12 +411,15 @@ public class UiManager : MonoBehaviour
         bool hasBoss = currentBoss != null && currentBoss.SpawnVersion == currentBossSpawnVersion 
             && currentBoss._enemyCategory == EnemyCategory.Boss && currentBoss.IsTargetable;
 
-        // 몬스터 Cnt & 보스 UI 중 하나만 표시
-        if (StageCntBar != null && StageCntBar.activeSelf != !hasBoss)
-            StageCntBar.SetActive(!hasBoss);
+        // 던전에서는 보스를 잡거나 시간이 끝나도, 맵에서 나올 때까지 보스 UI를 유지합니다.
+        bool showBoss = hasBoss || DungeonManager.Instance.IsInDungeon;
 
-        if (BossHpBar != null && BossHpBar.activeSelf != hasBoss)
-            BossHpBar.SetActive(hasBoss);
+        // 몬스터 Cnt & 보스 UI 중 하나만 표시
+        if (StageCntBar != null && StageCntBar.activeSelf != !showBoss)
+            StageCntBar.SetActive(!showBoss);
+
+        if (BossHpBar != null && BossHpBar.activeSelf != showBoss)
+            BossHpBar.SetActive(showBoss);
 
         if (hasBoss)
         {
@@ -423,6 +427,10 @@ public class UiManager : MonoBehaviour
         }
         else
         {
+            // 던전 보스가 죽은 순간의 체력(0)을 마지막으로 한 번 표시합니다.
+            if (showBoss && currentBoss != null)
+                RefreshBossHealth();
+
             // 사망하거나 회수된 보스 참조 해제
             currentBoss = null;
             RefreshMonsterCount();
@@ -497,12 +505,13 @@ public class UiManager : MonoBehaviour
                 : 0f;
         }
 
+        // 체력이 커져도 읽기 쉽도록 골드와 같은 단위로 줄여서 표시합니다.
         if (bossHealthText != null)
-            bossHealthText.text = $"{hp:0} / {maximum:0}";
+            bossHealthText.text = $"{hp.ToCurrencyString()} / {maximum.ToCurrencyString()}";
     }
 
     // 보스 소환이 완료된 직후 한 번 호출
-    public void RegisterBoss(MonsterController boss)
+    public void RegisterBoss(MonsterController boss, float timeLimit)
     {
         currentBoss = boss;
         currentBossSpawnVersion = boss != null ? boss.SpawnVersion : 0;
@@ -511,8 +520,8 @@ public class UiManager : MonoBehaviour
         displayedBossHp = double.NaN;
         displayedBossMaxHp = double.NaN;
 
-        // 마스터리가 반영된 제한 시간을 가져옴
-        bossTime = myChar.BossTimeLimit;
+        bossTimeLimit = timeLimit;
+        bossTime = timeLimit;
 
         bossTimerRunning = boss != null && boss.IsTargetable;
 
@@ -523,8 +532,8 @@ public class UiManager : MonoBehaviour
             bossTimerSlider.wholeNumbers = false;
         }
 
-        // 등장 직후 60초와 가득 찬 타이머 표시
-        RefreshBossTimer(bossTimerRunning ? myChar.BossTimeLimit : 0f);
+        // 등장 직후 전체 시간과 가득 찬 타이머 표시
+        RefreshBossTimer(bossTimerRunning ? bossTimeLimit : 0f);
     }
     private void UpdateBossTimer()
     {
@@ -644,7 +653,7 @@ public class UiManager : MonoBehaviour
         if (bossTimerSlider != null)
         {
             // 60초일 때 1, 0초일 때 0
-            bossTimerSlider.value = remainingTime / myChar.BossTimeLimit;
+            bossTimerSlider.value = remainingTime / bossTimeLimit;
         }
 
         // 59.8초는 60으로 표시하고, 0초가 되면 0으로 표시

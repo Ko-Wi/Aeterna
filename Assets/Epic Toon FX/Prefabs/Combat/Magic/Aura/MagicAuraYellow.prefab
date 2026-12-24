@@ -9481,6 +9481,7 @@ GameObject:
   - component: {fileID: 415402}
   - component: {fileID: 19819302}
   - component: {fileID: 19968172}
+  - component: {fileID: 5120034417782290316}
   m_Layer: 0
   m_Name: MagicAuraYellow
   m_TagString: Untagged
@@ -14198,3 +14199,17 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &5120034417782290316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d354971e89982005ae784b0bf9caec1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillSound
+  castSound: {fileID: 8300000, guid: 78c1c4dd7e76e0944aa2ce64e5aca494, type: 3}
+  castVolume: 0.9

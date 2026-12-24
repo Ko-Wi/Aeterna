@@ -34055,6 +34055,10 @@ MonoBehaviour:
   hitCount: 2
   hitInterval: 0.15
   effectEndDelay: 0.3
+  castSound: {fileID: 0}
+  castVolume: 0.5
+  hitSound: {fileID: 8300000, guid: 79c3cb7a26813d146b07c293b0324039, type: 3}
+  hitVolume: 0.6
 --- !u!1 &8350537243533690897
 GameObject:
   m_ObjectHideFlags: 0

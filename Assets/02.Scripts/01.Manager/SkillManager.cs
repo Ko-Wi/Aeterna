@@ -55,6 +55,13 @@ public class SkillManager : MonoBehaviour
     [Tooltip("체크하면 모든 스킬을 한 번 종료한 뒤 자동으로 해제됩니다.")]
     public bool resetAllSkills;
 
+    [Header("스킬 테스트")]
+    [Tooltip("켜면 모든 스킬을 1레벨로 시작하고, 키를 누를 때마다 쿨타임 없이 사용합니다. 에디터에서만 동작합니다.")]
+    [SerializeField] private bool skillTestMode = true;
+
+    // 체크를 켠 채로 빌드해도 실제 게임에는 적용되지 않습니다.
+    private bool IsSkillTest => skillTestMode && Application.isEditor;
+
     #region 스킬 공통 관리
 
     private void Awake()
@@ -69,6 +76,19 @@ public class SkillManager : MonoBehaviour
             skillPool = PoolManager.Pools["Skill"];
         else
             skillPool = PoolManager.Pools.Create("SkillPool");
+    }
+
+    private void Start()
+    {
+        if (!IsSkillTest)
+            return;
+
+        // 테스트 중에는 아직 없는 스킬을 모두 1레벨로 얻고 시작합니다.
+        for (int i = 0; i < myChar.SkillLevels.Length; i++)
+        {
+            if (myChar.SkillLevels[i] <= 0)
+                myChar.AddSkill((SkillType)i);
+        }
     }
 
     private void OnEnable()
@@ -106,24 +126,24 @@ public class SkillManager : MonoBehaviour
         // 장착된 스킬 자동 사용
         AutoCastSkills();
 
-        //if (Input.GetKeyUp(KeyCode.C)) ChainLightning();
-        //if (Input.GetKeyUp(KeyCode.W)) WaterBolt();
-        //if (Input.GetKeyUp(KeyCode.E)) EarthExplosion();
-        //if (Input.GetKeyDown(KeyCode.Alpha1)) CastIceField();
-        //if (Input.GetKeyDown(KeyCode.Alpha2)) Starfall();
-        //if (Input.GetKeyDown(KeyCode.Alpha3)) MagicPotion();
-        //if (Input.GetKeyDown(KeyCode.Alpha4)) CastDice();
-        //if (Input.GetKeyDown(KeyCode.Alpha5)) CastSpaceShatter();
-        //if (Input.GetKeyDown(KeyCode.Alpha6)) CastCrystalVolley();
-        //if (Input.GetKeyDown(KeyCode.Alpha7)) CastInferno();
-        //if (Input.GetKeyDown(KeyCode.Alpha8)) CastMagicClaw();
-        //if (Input.GetKeyDown(KeyCode.Alpha9)) MagicOverdrive();
-        //if (Input.GetKeyDown(KeyCode.F)) CastFireWhale();
-        //if (Input.GetKeyDown(KeyCode.G)) CastThunderPhoenix();
-        //if (Input.GetKeyDown(KeyCode.H)) CastShadowDevourer();
-        //if (Input.GetKeyDown(KeyCode.J)) CastArcaneBuster();
-        //if (Input.GetKeyDown(KeyCode.K)) CastAstralBit();
-        //if (Input.GetKeyDown(KeyCode.L)) CastEclipse();
+        if (Input.GetKeyUp(KeyCode.C)) ChainLightning();
+        if (Input.GetKeyUp(KeyCode.W)) WaterBolt();
+        if (Input.GetKeyUp(KeyCode.E)) EarthExplosion();
+        if (Input.GetKeyDown(KeyCode.Alpha1)) CastIceField();
+        if (Input.GetKeyDown(KeyCode.Alpha2)) Starfall();
+        if (Input.GetKeyDown(KeyCode.Alpha3)) MagicPotion();
+        if (Input.GetKeyDown(KeyCode.Alpha4)) CastDice();
+        if (Input.GetKeyDown(KeyCode.Alpha5)) CastSpaceShatter();
+        if (Input.GetKeyDown(KeyCode.Alpha6)) CastCrystalVolley();
+        if (Input.GetKeyDown(KeyCode.Alpha7)) CastInferno();
+        if (Input.GetKeyDown(KeyCode.Alpha8)) CastMagicClaw();
+        if (Input.GetKeyDown(KeyCode.Alpha9)) MagicOverdrive();
+        if (Input.GetKeyDown(KeyCode.F)) CastFireWhale();
+        if (Input.GetKeyDown(KeyCode.G)) CastThunderPhoenix();
+        if (Input.GetKeyDown(KeyCode.H)) CastShadowDevourer();
+        if (Input.GetKeyDown(KeyCode.J)) CastArcaneBuster();
+        if (Input.GetKeyDown(KeyCode.K)) CastAstralBit();
+        if (Input.GetKeyDown(KeyCode.L)) CastEclipse();
     }
 
     // 장착된 스킬을 확인하고 자동으로 사용합니다.
@@ -293,7 +313,18 @@ public class SkillManager : MonoBehaviour
         int index = (int)type;
         cooldown = cooldowns[index];
 
-        if (myChar.SkillLevels[index] <= 0 || cooldown.IsCasting || cooldown.Remaining > 0f)
+        // 테스트 중에는 시전 상태를 새로 만들어, 이전 시전이나 쿨타임이 남아 있어도 바로 사용합니다.
+        // 장착한 스킬의 자동 사용은 AutoCastSkills에서 먼저 걸러지므로 원래 쿨타임을 지킵니다.
+        if (IsSkillTest)
+        {
+            cooldown = new SkillCooldown(myChar.SkillDataMgr.GetTemplate(index));
+        }
+        else if (cooldown.IsCasting || cooldown.Remaining > 0f)
+        {
+            return false;
+        }
+
+        if (myChar.SkillLevels[index] <= 0)
             return false;
 
         CollectTargetsInRange();
@@ -301,6 +332,7 @@ public class SkillManager : MonoBehaviour
             return false;
 
         // 발동 시에는 중복 시전만 막고 쿨타임은 종료 시점에 계산합니다.
+        cooldowns[index] = cooldown;
         cooldown.Begin();
         return true;
     }
@@ -609,6 +641,9 @@ public class SkillManager : MonoBehaviour
 
         var skill = myChar.SkillDataMgr.GetTemplate((int)SkillType.MagicPotion);
         myChar.ApplyMagicPotion(skill.GetSkillValue(myChar.SkillLevels[skill.Index]), skill.DuringCasting);
+
+        // 마력 포션을 마시는 소리입니다. 클립과 음량은 MagicPotionEffect 프리팹에서 바꿉니다.
+        magicPotionEffect.GetComponent<SkillSound>().PlayCastSound();
     }
 
     #endregion
@@ -785,6 +820,9 @@ public class SkillManager : MonoBehaviour
         magicOverdriveStart.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         magicOverdriveStart.Play(true);
         magicOverdriveEffect.SetActive(true);
+
+        // 마력 폭주 소리입니다. 클립과 음량은 MagicAuraYellow 프리팹에서 바꿉니다.
+        magicOverdriveEffect.GetComponent<SkillSound>().PlayCastSound();
     }
 
     #endregion

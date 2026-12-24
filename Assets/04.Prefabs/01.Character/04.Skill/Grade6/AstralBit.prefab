@@ -5282,6 +5282,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AstralBit
   missile: {fileID: 5393203911404155966, guid: ba949640db6a23a49a67ac495d78028c, type: 3}
   offset: {x: 0.74, y: 0.27}
+  shootSound: {fileID: 8300000, guid: b45b19776b2e15e48947a75b76ccca86, type: 3}
+  shootVolume: 0.15
   damageScale: 1
 --- !u!1 &9079084506101964052
 GameObject:

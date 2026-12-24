@@ -10,6 +10,15 @@ public class ShadowDevourer : SummonSkill
     [SerializeField] private ParticleSystem shadowPool;
     [SerializeField] private ParticleSystem biteEffect;
     [SerializeField] private ParticleSystem vanishSmoke;
+
+    [Header("효과음")]
+    [SerializeField] private AudioClip castSound;                   // 늑대가 그림자에서 나타날 때마다
+    [SerializeField, Range(0f, 1f)] private float castVolume = 0.5f;
+    [SerializeField] private AudioClip biteSound;                   // 물어뜯을 때
+    [SerializeField, Range(0f, 1f)] private float biteVolume = 0.5f;
+
+    // 한 번 시전했을 때 이어서 물 수 있는 최대 횟수입니다. 바꾸면 스킬 설명(TextTable 413)도 함께 고칩니다.
+    private const int MaxBites = 3;
     private int biteNumber;
     private MonsterController prey;
     private uint version;
@@ -29,6 +38,9 @@ public class ShadowDevourer : SummonSkill
         biteEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         vanishSmoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         shadowPool.Play(true);
+
+        if (castSound != null)
+            SoundManager.Instance.SoundSfx(castSound, castVolume);
     }
 
     protected override void OnFrame(int cycle, int frame)
@@ -40,9 +52,11 @@ public class ShadowDevourer : SummonSkill
             return;
 
         biteEffect.Play(true);
+        if (biteSound != null)
+            SoundManager.Instance.SoundSfx(biteSound, biteVolume);
         // 실제 물어뜯기 한 번으로 처치한 적이 여러 마리여도 후속 소환은 하나입니다.
         bool killed = HitArea(transform.position, radius, damage * damageScale);
-        if (biteNumber >= 5)
+        if (biteNumber >= MaxBites)
         {
             cooldown.Finish();
             return;

@@ -24,6 +24,14 @@ public class ArcaneBuster : MonoBehaviour
     [SerializeField, Min(0)] private float returnDamage = 1f;
     [SerializeField, Min(0)] private float recallDamage = 1f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip shootSound;                  // 마력구를 발사할 때
+    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.5f;
+    [SerializeField] private AudioClip splitSound;                  // 터지면서 8발로 갈라질 때
+    [SerializeField, Range(0f, 1f)] private float splitVolume = 0.5f;
+    [SerializeField] private AudioClip recallSound;                 // 마력탄이 돌아와 다시 폭발할 때
+    [SerializeField, Range(0f, 1f)] private float recallVolume = 0.5f;
+
     public float SplitRadius => splitRadius;
     private const float TurnTime = 0.58f;
     private const float RecallTime = 1.15f;
@@ -70,6 +78,9 @@ public class ArcaneBuster : MonoBehaviour
             particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             particle.Play(false);
         }
+
+        if (shootSound != null)
+            SoundManager.Instance.SoundSfx(shootSound, shootVolume);
     }
 
     private void Update()
@@ -112,6 +123,8 @@ public class ArcaneBuster : MonoBehaviour
         if (previous < RecallTime && elapsed >= RecallTime)
         {
             ReturnShards();
+            if (recallSound != null)
+                SoundManager.Instance.SoundSfx(recallSound, recallVolume);
             Explode(recallRadius, recallDamage);
             cooldown.Finish();
         }
@@ -129,6 +142,9 @@ public class ArcaneBuster : MonoBehaviour
             particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
 
         burst = pool.Spawn(splitBurst, center, splitBurst.rotation);
+        if (splitSound != null)
+            SoundManager.Instance.SoundSfx(splitSound, splitVolume);
+
         for (int i = 0; i < shards.Length; i++)
         {
             shards[i] = pool.Spawn(arcaneShard, center, arcaneShard.rotation);

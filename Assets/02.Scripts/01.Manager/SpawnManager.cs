@@ -324,7 +324,7 @@ public class SpawnManager : MonoBehaviour
             // 초기화가 완료된 보스만 UI에 등록
             if (isBoss)
             {
-                uiManger.RegisterBoss(controller);
+                uiManger.RegisterBoss(controller, myChar.BossTimeLimit);
             }
         }
 
@@ -511,6 +511,13 @@ public class SpawnManager : MonoBehaviour
             return;
         }
 
+        // 던전 보스의 시간 초과는 스테이지 후퇴가 아니라 던전 실패로 처리합니다.
+        if (DungeonManager.Instance.IsInDungeon)
+        {
+            DungeonManager.Instance.OnBossTimeout();
+            return;
+        }
+
         uiManger.TransitionArea.SetActive(true);
         //RetreatStage();
     }
@@ -590,6 +597,14 @@ public class SpawnManager : MonoBehaviour
     // 강제 회수나 시간 초과는 보스 처치로 인정하지 않습니다.
     public void OnBossDefeated()
     {
+        // 던전 보스를 잡았을 때는 스테이지 클리어로 넘어가지 않습니다.
+        // 보스 UI는 맵에서 나갈 때 ClearBattlefield()에서 정리합니다.
+        if (DungeonManager.Instance.IsInDungeon)
+        {
+            DungeonManager.Instance.OnBossDefeated();
+            return;
+        }
+
         if (!bossSpawnAttempted)
             return;
 
@@ -597,6 +612,47 @@ public class SpawnManager : MonoBehaviour
 
         // 보스를 잡았으므로 제한 시간과 보스 UI를 정리합니다.
         uiManger.ClearBoss();
+    }
+
+    // 던전에 들어가거나 나올 때 전장을 비웁니다. 스테이지와 웨이브 기록은 바꾸지 않습니다.
+    public void ClearBattlefield()
+    {
+        StopSpawning();
+
+        // 스킬이 몬스터를 참조하고 있으므로 몬스터보다 먼저 정리합니다.
+        var skillManager = FindFirstObjectByType<SkillManager>();
+        if (skillManager != null)
+            skillManager.ResetAllSkills();
+
+        uiManger.ClearBoss();
+
+        if (monsterPool != null)
+            monsterPool.DespawnAll();
+
+        bossDefeated = false;
+        myChar.ResetMonsterCount();
+    }
+
+    // 던전 보스를 지정한 자리에 한 마리 소환합니다.
+    public bool SpawnDungeonBoss(GameObject prefab, Vector3 position, float scale, double hp, float timeLimit)
+    {
+        if (!PrepareMonsterPool(prefab, 1, true))
+            return false;
+
+        Transform boss = monsterPool.Spawn(prefab.transform, position, Quaternion.identity);
+        if (boss == null)
+            return false;
+
+        boss.localScale = Vector3.one * scale;
+
+        var controller = boss.GetComponent<MonsterController>();
+        controller._enemyCategory = EnemyCategory.Boss;
+        controller.maxHp = hp;
+        controller.InitStationary(monsterPool);
+
+        // 보스 체력바와 타이머는 스테이지 보스와 같은 UI를 사용합니다.
+        uiManger.RegisterBoss(controller, timeLimit);
+        return true;
     }
 
     // 설정된 시간 간격마다 일반 몬스터 반복 소환

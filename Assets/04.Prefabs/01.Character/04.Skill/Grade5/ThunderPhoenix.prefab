@@ -38986,6 +38986,10 @@ MonoBehaviour:
   dashEffects: {fileID: 4736363001762635392}
   explosionRadius: 1
   passDistance: 1
+  dashSound: {fileID: 8300000, guid: 715780c44280b5a478739a8d5c7221ce, type: 3}
+  dashVolume: 0.45
+  explosionSound: {fileID: 8300000, guid: b1acecdf352627048b995eca86c0f8ec, type: 3}
+  explosionVolume: 0.65
 --- !u!1 &3708007592757042569
 GameObject:
   m_ObjectHideFlags: 0

@@ -14643,6 +14643,10 @@ MonoBehaviour:
   lifeTime: 3
   hiatEffect: {fileID: 0}
   rotateTowardsTarget: 1
+  shootSound: {fileID: 8300000, guid: e1d80fc70013ecb4a95ed2547a8372e3, type: 3}
+  shootVolume: 0.5
+  hitSound: {fileID: 8300000, guid: 459917b52688dc34096745c5a94db379, type: 3}
+  hitVolume: 0.4
 --- !u!50 &5950386960993620520
 Rigidbody2D:
   serializedVersion: 5

@@ -112,7 +112,7 @@ public class SkillPanelUI : MonoBehaviour
     {
         string description = myChar.GetLocalizedText(400 + (int)type);   // 400~417: 스킬 설명
         if (IsBuffSkill(type))
-            return string.Format(description, skillValue.ToString("N0"));
+            return string.Format(description, skillValue.ToCurrencyString());
 
         // 잠깐 적용되는 마력 포션 효과는 빼고, 평소 공격력으로 계산합니다.
         double damage = myChar.TotalAttack * skillValue / 100d;
@@ -343,7 +343,7 @@ public class SkillPanelUI : MonoBehaviour
         double value = skill.GetSkillValue(shownLevel);
         infoDescText.text = GetSkillDescription(selectedSkill, value);
         infoValueText.text = IsBuffSkill(selectedSkill)
-            ? string.Format(myChar.GetLocalizedText(205), value.ToString("N0"))
+            ? string.Format(myChar.GetLocalizedText(205), value.ToCurrencyString())
             : string.Format(myChar.GetLocalizedText(204), value.ToString("0.#"));
         infoPassiveText.text = string.Format(myChar.GetLocalizedText(206), skill.GetRetentionValue(shownLevel).ToCurrencyString());
 

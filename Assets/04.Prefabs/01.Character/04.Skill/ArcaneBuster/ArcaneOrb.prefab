@@ -24636,6 +24636,12 @@ MonoBehaviour:
   outwardDamage: 1
   returnDamage: 1
   recallDamage: 1
+  shootSound: {fileID: 8300000, guid: 9c62c93deb5774144a661cff013c5171, type: 3}
+  shootVolume: 0.6
+  splitSound: {fileID: 8300000, guid: 235db7e7f6d982140a4a5ac56629e519, type: 3}
+  splitVolume: 0.5
+  recallSound: {fileID: 8300000, guid: 2d99c166c2da2b14f835eb0d6d418369, type: 3}
+  recallVolume: 0.65
 --- !u!198 &4572022485588884168
 ParticleSystem:
   m_ObjectHideFlags: 0

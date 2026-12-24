@@ -19,6 +19,12 @@ public class AreaDamageSkill : MonoBehaviour
     [Header("이동속도 감소")]
     [SerializeField, Range(0f, 100f)] private float slowPercent = 0f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip castSound;                // 장판을 설치할 때
+    [SerializeField, Range(0f, 1f)] private float castVolume = 0.5f;
+    [SerializeField] private AudioClip hitSound;                 // 범위 피해를 줄 때마다
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     private SpawnPool skillPool;
     private LayerMask targetLayer;
 
@@ -49,6 +55,10 @@ public class AreaDamageSkill : MonoBehaviour
 
     private void DamageEnemiesInRange(double damagePerHit, LayerMask targetLayer, float radius)
     {
+        // 맞은 몬스터 수와 상관없이 타격 한 번에 한 번만 재생합니다.
+        if (hitSound != null)
+            SoundManager.Instance.SoundSfx(hitSound, hitVolume);
+
         // 다음 타격에서는 같은 몬스터도 다시 맞을 수 있게 기록을 비웁니다.
         hitMonsters.Clear();
 
@@ -111,6 +121,9 @@ public class AreaDamageSkill : MonoBehaviour
         // 풀에서 재사용할 때 이전 폭발 파티클이 타격으로 집계되지 않도록 초기화합니다.
         explosion.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         explosion.Play(false);
+
+        if (castSound != null)
+            SoundManager.Instance.SoundSfx(castSound, castVolume);
 
         StartCoroutine(IceFieldAttackRoutine(explosion, damagePerHit));
     }

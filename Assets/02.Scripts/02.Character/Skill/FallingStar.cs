@@ -6,6 +6,10 @@ public class FallingStar : MonoBehaviour
     [SerializeField] private float fallSpeed = 18f;
     [SerializeField] private TrailRenderer trail;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip hitSound;                 // 별이 땅에 떨어졌을 때
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     private SpawnPool skillPool;
     private MonsterController target;
     private uint targetSpawnVersion;
@@ -40,6 +44,10 @@ public class FallingStar : MonoBehaviour
 
         if (transform.position != landingPosition)
             return;
+
+        // 적이 먼저 사라져도 별은 떨어지므로 착지할 때마다 재생합니다.
+        if (hitSound != null)
+            SoundManager.Instance.SoundSfx(hitSound, hitVolume);
 
         if (canHit)
             target.AttackHit(damage);

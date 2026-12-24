@@ -19578,6 +19578,10 @@ MonoBehaviour:
   curveWidth: 1.5
   laneSpacing: 0.65
   rotationOffset: 0
+  shootSound: {fileID: 8300000, guid: 101106cd810615041bb13f121e59a2d7, type: 3}
+  shootVolume: 0.6
+  hitSound: {fileID: 0}
+  hitVolume: 0.4
 --- !u!1 &8995675505933722535
 GameObject:
   m_ObjectHideFlags: 0

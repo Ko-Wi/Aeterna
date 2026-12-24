@@ -20,6 +20,13 @@ public class Dice : MonoBehaviour
     [SerializeField] private AreaDamageSkill earthExplosion;
     [SerializeField, Min(0f)] private float explosionRadius = 2f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip landSound;                // 주사위가 바닥에 떨어졌을 때
+    [SerializeField, Range(0f, 1f)] private float landVolume = 0.5f;
+    [SerializeField] private AudioClip lightningSound;           // 홀수 번개가 칠 때마다
+    [SerializeField, Range(0f, 1f)] private float lightningVolume = 0.5f;
+    // 짝수 폭발음은 자식인 Earth_Explosion의 효과음을 그대로 사용합니다.
+
     private const int LightningHitCount = 8;
     private const float LightningEffectTime = 0.8f;
 
@@ -76,6 +83,9 @@ public class Dice : MonoBehaviour
 
         // 주사위 이미지만 튀고, 스킬 효과는 착지와 동시에 시작합니다.
         StartCoroutine(BounceOnLanding());
+
+        if (landSound != null)
+            SoundManager.Instance.SoundSfx(landSound, landVolume);
 
         if (result % 2 == 0)
         {
@@ -146,6 +156,9 @@ public class Dice : MonoBehaviour
             particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             particles.Play(true);
             pool.Despawn(strike, LightningEffectTime);
+
+            if (lightningSound != null)
+                SoundManager.Instance.SoundSfx(lightningSound, lightningVolume);
 
             // 마지막으로 생성한 번개가 풀에 반환될 시각입니다.
             lastStrikeEndTime = Time.time + LightningEffectTime;

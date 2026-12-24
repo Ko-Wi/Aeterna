@@ -36,6 +36,12 @@ public class MyObject : MonoBehaviour
     public int Orihalcon = 100;
     public int SkillBook;
 
+    [Header("던전")]
+    // 던전 순서는 BackgroundManager의 Dungeon Maps와 같습니다.
+    public const int DungeonMaxKey = 2;     // 던전마다 가질 수 있는 열쇠 수
+    public int[] DungeonFloors = { 1 };     // 지금 도전할 층. 클리어하면 1씩 오릅니다.
+    public int[] DungeonKeys = { DungeonMaxKey };   // 남은 열쇠. 보상을 받을 때만 1개 줄어듭니다.
+
     public int LanguageNum = 0;
     [Header("스테이지")]
     [SerializeField] private int currentMonsterCount;           // 현재 살아 있는 몬스터 수

@@ -52,6 +52,10 @@ MonoBehaviour:
   effectEndDelay: 0.3
   slowPercent: 0
   slowEffectPrefab: {fileID: 0}
+  castSound: {fileID: 0}
+  castVolume: 0.5
+  hitSound: {fileID: 8300000, guid: a7afb83373df6164d96478fc3ca41e4f, type: 3}
+  hitVolume: 0.4
 --- !u!114 &8342119513315848694
 MonoBehaviour:
   m_ObjectHideFlags: 0

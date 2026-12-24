@@ -16,6 +16,12 @@ public class VolleyProjectile : MonoBehaviour
     // 파티클 머리가 비행 방향과 어긋나면 Inspector에서 맞춥니다.
     [SerializeField] private float rotationOffset;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip shootSound;               // 6발을 발사할 때
+    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.5f;
+    [SerializeField] private AudioClip hitSound;                 // 6발이 도착했을 때
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     private ParticleSystem projectileEffect;
     private ParticleSystem[] particles;
 
@@ -31,7 +37,17 @@ public class VolleyProjectile : MonoBehaviour
         projectileEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         projectileEffect.Play(true);
 
+        if (IsSoundLeader(side, lane) && shootSound != null)
+            SoundManager.Instance.SoundSfx(shootSound, shootVolume);
+
         StartCoroutine(Fly(pool, target, damage, side, lane));
+    }
+
+    // 6발이 같은 순간에 출발하고 도착하므로 첫 번째 탄만 소리를 냅니다.
+    // 모두 재생하면 같은 소리가 6번 겹쳐 지나치게 커집니다.
+    private bool IsSoundLeader(int side, int lane)
+    {
+        return side < 0 && lane == 0;
     }
 
     private IEnumerator Fly(SpawnPool pool, MonsterController target, double damage, int side, int lane)
@@ -68,6 +84,9 @@ public class VolleyProjectile : MonoBehaviour
 
             yield return null;
         }
+
+        if (IsSoundLeader(side, lane) && hitSound != null)
+            SoundManager.Instance.SoundSfx(hitSound, hitVolume);
 
         if (target != null && target.IsTargetable)
         {

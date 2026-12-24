@@ -13,6 +13,10 @@ public class ChainLightning : MonoBehaviour
     [SerializeField, Min(0.01f)] private float arcLifetime = 0.2f;
     [SerializeField, Min(0.01f)] private float arcWidth = 0.5f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip hitSound;                 // 번개가 적에게 닿을 때마다
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     // UV.xy는 구간 내 위치, UV.z는 파티클의 진행률입니다.
     private static readonly List<ParticleSystemVertexStream> arcStreams = new List<ParticleSystemVertexStream>
     {
@@ -62,6 +66,10 @@ public class ChainLightning : MonoBehaviour
 
             // 줄기가 넘어가는 순서를 읽을 수 있게 타격점에만 작은 섬광을 남깁니다.
             ShowContact(end);
+
+            // 전이될 때마다 한 번씩, 최대 3번 재생합니다.
+            if (hitSound != null)
+                SoundManager.Instance.SoundSfx(hitSound, hitVolume);
 
             target.AttackHit(damage);
             if (hitMonsters.Count == 3)

@@ -4911,3 +4911,5 @@ MonoBehaviour:
   jumpDelay: 0.16
   arcLifetime: 0.35
   arcWidth: 0.9
+  hitSound: {fileID: 8300000, guid: 715780c44280b5a478739a8d5c7221ce, type: 3}
+  hitVolume: 0.45

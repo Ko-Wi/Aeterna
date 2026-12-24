@@ -14,6 +14,12 @@ public class SpaceShatterSkill : MonoBehaviour
     // 파티클 재생 후 중앙이 번쩍이는 시점입니다.
     [SerializeField, Min(0f)] private float flashTime = 0.14f;
 
+    [Header("효과음")]
+    [SerializeField] private AudioClip castSound;                // 공간에 금이 갈 때
+    [SerializeField, Range(0f, 1f)] private float castVolume = 0.5f;
+    [SerializeField] private AudioClip hitSound;                 // 섬광과 함께 깨질 때
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
     public float HitRadius => hitRadius;
 
     private ParticleSystem fracture;
@@ -30,6 +36,9 @@ public class SpaceShatterSkill : MonoBehaviour
         fracture.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         fracture.Play(true);
 
+        if (castSound != null)
+            SoundManager.Instance.SoundSfx(castSound, castVolume);
+
         cooldown.SetCastTimeLeft(flashTime);
         StartCoroutine(ShatterRoutine(pool, damage, targetLayer));
     }
@@ -39,6 +48,9 @@ public class SpaceShatterSkill : MonoBehaviour
         // 파티클의 재생 시간을 기준으로 섬광과 피해 타이밍을 맞춥니다.
         while (fracture.time < flashTime && fracture.isPlaying)
             yield return null;
+
+        if (hitSound != null)
+            SoundManager.Instance.SoundSfx(hitSound, hitVolume);
 
         AttackOnce(damage, targetLayer);
         cooldown.Finish();

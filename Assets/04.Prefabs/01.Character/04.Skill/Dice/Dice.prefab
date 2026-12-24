@@ -58,6 +58,10 @@ MonoBehaviour:
   lightningInterval: 0.2
   earthExplosion: {fileID: 3602151079681027448}
   explosionRadius: 1
+  landSound: {fileID: 8300000, guid: 0b6b2414a743aab499291e125dc74537, type: 3}
+  landVolume: 0.9
+  lightningSound: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
+  lightningVolume: 0.35
 --- !u!1 &7404560508509287731
 GameObject:
   m_ObjectHideFlags: 0
